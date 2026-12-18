@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="75.082" height="75.082" viewBox="0 0 3337 3337">
+  <defs>
+    <style>
+      .cls-1, .cls-4, .cls-8 {
+        fill: #412234;
+      }
+
+      .cls-1, .cls-2, .cls-7 {
+        fill-rule: evenodd;
+      }
+
+      .cls-2, .cls-5 {
+        fill: #ead7d7;
+      }
+
+      .cls-3 {
+        stroke: #412234;
+        stroke-linejoin: round;
+        stroke-width: 20px;
+      }
+
+      .cls-6, .cls-7 {
+        fill: #f9f5e4;
+      }
+
+      .cls-8 {
+        font-size: 500px;
+        text-anchor: middle;
+        font-family: "Book Antiqua";
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+    </style>
+    <image id="image" width="166" height="118" xlink:href="data:img/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAYAAAC09K7GAAAAPklEQVQImQEzAMz/AHRqaorn2tro6dzc6Xlvb48B//X1//bt7QD+/v4ADBYWAAHs2dlC/f39ggAAAAEDAwOBL5gblqlIYUkAAAAASUVORK5CYII="/>
+  </defs>
+  <path id="Ellipse_2_copy" data-name="Ellipse 2 copy" class="cls-1" d="M1668.5-.317c921.66,0,1668.82,747.013,1668.82,1668.5s-747.16,1668.5-1668.82,1668.5S-0.317,2589.67-.317,1668.18,746.838-.317,1668.5-0.317Z"/>
+  <path class="cls-2" d="M1668.5,99.6c866.48,0,1568.9,702.017,1568.9,1568s-702.42,1568-1568.9,1568S99.6,2533.58,99.6,1667.6,802.019,99.6,1668.5,99.6Z"/>
+  <g id="BOOK">
+    <rect class="cls-4" x="364.812" y="1115.34" width="232" height="1120" rx="116" ry="116"/>
+    <rect class="cls-5" x="364.812" y="1115.34" width="232" height="300" rx="116" ry="116"/>
+    <rect class="cls-6" x="416.812" y="1459.34" width="129" height="120.63"/>
+    <path id="Triangle_1" data-name="Triangle 1" class="cls-1" d="M481.312,1524.97l64.5,56.37h-129Z"/>
+    <rect class="cls-4" x="364.812" y="1136.34" width="33" height="257" rx="16" ry="16"/>
+    <rect id="Rectangle_4_copy" data-name="Rectangle 4 copy" class="cls-4" x="563.812" y="1136.34" width="33" height="257" rx="16" ry="16"/>
+    <use id="Ellipse_1" data-name="Ellipse 1" x="398" y="2117" xlink:href="#image"/>
+  </g>
+  <g id="BOOK_copy" data-name="BOOK copy">
+    <path class="cls-1" d="M1664.08,1098.95a116.006,116.006,0,0,1,116,116v888a116,116,0,0,1-232,0v-888A116,116,0,0,1,1664.08,1098.95Z"/>
+    <path class="cls-2" d="M1664.08,1098.95a116.006,116.006,0,0,1,116,116v68a116,116,0,0,1-232,0v-68A116,116,0,0,1,1664.08,1098.95Z"/>
+    <path class="cls-7" d="M1600.08,1442.95h129v120.63h-129V1442.95Z"/>
+    <path id="Triangle_1-2" data-name="Triangle 1" class="cls-1" d="M1664.59,1508.56l64.5,56.38h-129Z"/>
+    <path class="cls-1" d="M1564.08,1119.95h1a16,16,0,0,1,16,16v225a16,16,0,0,1-16,16h-1a16,16,0,0,1-16-16v-225A16,16,0,0,1,1564.08,1119.95Z"/>
+    <path id="Rectangle_4_copy-2" data-name="Rectangle 4 copy" class="cls-1" d="M1763.08,1119.95h1a16,16,0,0,1,16,16v225a16,16,0,0,1-16,16h-1a16,16,0,0,1-16-16v-225A16,16,0,0,1,1763.08,1119.95Z"/>
+    <use id="Ellipse_1-2" data-name="Ellipse 1" x="1582" y="2101" xlink:href="#image"/>
+  </g>
+  <g id="BOOK_STYLE_2" data-name="BOOK STYLE 2">
+    <path class="cls-1" d="M1462.17,1120.34h0.29a29.008,29.008,0,0,1,29,29V2162.06a9,9,0,0,1-9,9h-50.29V1150.34A30,30,0,0,1,1462.17,1120.34Z"/>
+    <rect class="cls-5" x="1352.81" y="1166.34" width="79" height="1006"/>
+    <path id="Rectangle_7_copy" data-name="Rectangle 7 copy" class="cls-2" d="M676.383,1424.33l58.471-53.13,676.5,744.58-58.47,53.12Z"/>
+    <path id="Rectangle_5_copy" data-name="Rectangle 5 copy" class="cls-1" d="M607.962,1397.8l0.732-.67a30.014,30.014,0,0,1,42.391,1.86l715.865,781.55a9.017,9.017,0,0,1-.56,12.72l-32.45,29.7a9,9,0,0,1-12.72-.56L606.035,1441.59A30.988,30.988,0,0,1,607.962,1397.8Z"/>
+    <path class="cls-1" d="M1278.81,2171.08h205a10.994,10.994,0,0,1,11,11v31.98a10.994,10.994,0,0,1-11,11h-205a11,11,0,0,1-11-11v-31.98A11,11,0,0,1,1278.81,2171.08Z"/>
+  </g>
+  <g id="BOOKSTYLE_3" data-name="BOOKSTYLE 3">
+    <path id="Rectangle_7_copy_3" data-name="Rectangle 7 copy 3" class="cls-2" d="M2995.85,2214.46l-0.08,1.26a2.016,2.016,0,0,1-2.13,1.87l-1019.89-66.56a2.008,2.008,0,0,1-1.86-2.13l1.32-20.22a84.992,84.992,0,0,1,90.35-79.28l835.28,54.51A104,104,0,0,1,2995.85,2214.46Z"/>
+    <path id="Rectangle_7_copy_2" data-name="Rectangle 7 copy 2" class="cls-2" d="M1895.99,1165.34h79v1006h-79v-1006Z"/>
+    <path class="cls-2" d="M1970.86,2124.34h54.26v52h-54.26v-52Z"/>
+    <path id="Rectangle_6_copy" data-name="Rectangle 6 copy" class="cls-1" d="M1847.99,2169.08h205a10.994,10.994,0,0,1,11,11v31.98a10.994,10.994,0,0,1-11,11h-205a11,11,0,0,1-11-11v-31.98A11,11,0,0,1,1847.99,2169.08Z"/>
+    <path id="Rectangle_5_copy_2" data-name="Rectangle 5 copy 2" class="cls-1" d="M1866.35,1120.34h0.29a29.008,29.008,0,0,1,29,29V2171.06h-44.29a14.993,14.993,0,0,1-15-15V1150.34A30,30,0,0,1,1866.35,1120.34Z"/>
+    <path id="Rectangle_5_copy_3" data-name="Rectangle 5 copy 3" class="cls-1" d="M3065.31,2210.68l-0.02.29a29.013,29.013,0,0,1-30.85,27.03l-1019.5-67.37,2.92-44.2a15.013,15.013,0,0,1,15.96-13.98l1003.53,66.32A30,30,0,0,1,3065.31,2210.68Z"/>
+  </g>
+  <text id="NOVELITE" class="cls-8" transform="translate(1668.5 2620.873) scale(0.839)"><tspan x="0">nOVELITE</tspan></text>
+  <path class="cls-1" d="M390.694,2271.6h2556a18,18,0,0,1,18,18v1a17.989,17.989,0,0,1-18,18h-2556a17.994,17.994,0,0,1-18-18v-1A18,18,0,0,1,390.694,2271.6Z"/>
+</svg>

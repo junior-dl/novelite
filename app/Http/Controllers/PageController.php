@@ -1,0 +1,324 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Session;
+
+// Models
+use App\Models\Collection_Page;
+use App\Models\SubjectCategory;
+use App\Models\Books_Page;
+use App\Models\Book;
+use App\Models\BorrowedBook;
+use App\Models\User;
+use App\Models\ToReadList;
+
+
+
+class PageController extends Controller
+{
+    //HOMEPAGE
+    public function home()
+    {
+        $trending_books = Book::orderByDesc('download_count')->limit(8)->get();
+        $arts_books = Book::whereHas('subjectCategories', fn ($q) => $q->where('category', 'arts'))->limit(8)->get();
+        $fiction_books = Book::whereHas('subjectCategories', fn ($q) => $q->where('category', 'fiction'))->limit(8)->get();
+
+        return view('home', compact('trending_books', 'arts_books', 'fiction_books'));
+    }
+
+    //CONTACT US PAGE
+    public function contact()
+    {
+        return view('contact');
+    }
+
+    //ABOUT US PAGE
+    public function aboutUs()
+    {
+        return view('about_us');
+    }
+
+    //LOGIN PAGE
+    public function login()
+    {
+        return view('login');
+    }
+
+    //SIGNUP PAGE
+    public function signup()
+    {
+        return view('signup');
+    }
+
+    //POPULAR/TRENDING BOOKS PAGE
+    public function trending_books()
+    {
+        $trending_books = Book::orderByDesc('download_count')->limit(8)->get();
+
+        return view('trending_page', compact('trending_books'));
+    }
+
+    //Handle Login
+    public function handleLogin(Request $request)
+    {
+        $request->validate([
+            'email' => 'required|email',
+            'password' => 'required',
+        ]);
+
+        $credentials = $request->only('email', 'password');
+
+        if (Auth::attempt($credentials)) {
+            $request->session()->regenerate();
+            return redirect()->route('home')->with('success', 'You are logged in!');
+        }
+
+        return back()->withErrors([
+            'email' => 'Invalid login credentials.',
+        ]);
+    }
+
+    //Handle Signup
+    public function handleSignup(Request $request)
+    {
+        
+        $request->validate([
+            'username' => 'required|string|unique:users',
+            'email' => 'required|email|unique:users',
+            'password' => 'required|min:6|confirmed',
+        ]);
+
+        $user = User::create([
+            'username' => $request->username,
+            'email' => $request->email,
+            'password' => Hash::make($request->password),
+            'times_borrowed' => 0, //Manually set the default value for new users
+            'profile_picture_path' => 'https://placehold.co/550x550',
+        ]);
+
+        Auth::login($user);
+        $request->session()->regenerate();
+
+        return redirect()->route('home')->with('success', 'Account created and logged in');
+
+        //catch any exceptions and return an error message
+        return back()->withErrors(['signup_error'  => 'An error occurred while creating your account. Please Try again later']);
+        
+    }
+
+    //Handle logout
+    public function logout(Request $request)
+    {
+        Auth::logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect()->route('login')->with('success', 'Logged out successfully');
+    }
+
+    //ADVANCED SEARCH PAGE
+    // public function advancedSearch()
+    // {
+    //     return view('advanced_search');
+    // }
+
+    public function accountPage()
+    {
+        $user = Auth::user();
+        // $user = User::find(1);
+
+        return view('user_account_page', compact('user'));
+    }
+
+    public function advancedSearch(Request $request)
+    {
+        $books = collect(); // Initialize an empty collection of books
+        $searchTerm = $request->input('q');
+
+        if ($searchTerm) {
+            $books = Book::where('title', 'like', '%' . $searchTerm . '%')->paginate(12);
+        }
+
+        // Fetch all unique formats for the filter
+        $formats = Book::distinct('format')->pluck('format')->toArray();
+
+        // Fetch all unique languages for the filter
+        $languages = Book::distinct('language')->pluck('language')->toArray();
+
+        // Fetch all subject categories for the filter
+        $subjects = SubjectCategory::query()
+            ->join('book_related_subjects', 'subject_category.subject_cat_id', '=', 'book_related_subjects.subject_cat_id')
+            ->select('subject_category.*')
+            ->distinct()
+            ->get();
+
+        return view('advanced_search', compact('books', 'formats', 'languages', 'subjects', 'searchTerm'));
+    }
+
+    //FREQUENTLY ASKED QUESTIONS PAGE
+    public function faq()
+    {
+        return view('faq');
+    }
+
+    //REQUEST A BOOK PAGE
+    public function request_book()
+    {
+        return view('request_book');
+    }
+
+
+    // COLLECTION -> COLLECTION RESULTS -> BOOK PAGE
+
+    //COLLECTION SUBJECTS PAGE
+    public function collection()
+    {
+        $subjects = Collection_Page::all();
+        return view('collection', compact('subjects'));
+    }
+
+    // COLLECTION RESULTS
+    public function showBooksBySubjectBySlug(string $slug)
+    {
+        $subject = Collection_Page::with('books')->where('slug', $slug)->firstOrFail();
+        return view('collectionPage', compact('subject'));
+    }
+
+    // BOOK PAGE
+    // public function bookPage(string $slug, Request $request)
+    // {
+    //     if (Auth::check()) {
+    //         Log::info('User is logged in:', ['user_id' => Auth::id()]);
+    //     } else {
+    //         Log::info('No user is logged in.');
+    //     }
+
+    //     // Get the book with its related categories and reviews
+    //     $book = Book::where('slug', $slug)
+    //         ->with(['subjectCategories', 'reviews'])
+    //         ->firstOrFail();
+
+    //     // Extract the reviews (required for the compact call)
+    //     $reviews = $book->reviews;
+
+    //     // Initialize the currentSubject variable
+    //     $currentSubject = SubjectCategory::find($request->query('sid')) ?? new SubjectCategory();
+
+    //     // Get related subjects based on the book's category
+    //     $relatedSubjects = $book->subjectCategories;
+
+    //     // Get book recommendations based on related subjects
+    //     $recommendations = Book::whereHas('subjectCategories', function ($query) use ($book) {
+    //         $subjectIds = $book->subjectCategories->pluck('subject_cat_id');
+    //         $query->whereIn('book_related_subjects.subject_cat_id', $subjectIds);
+    //     })
+    //         ->where('book_id', '!=', $book->book_id)
+    //         ->inRandomOrder()
+    //         ->limit(10)
+    //         ->get();
+
+    //     // Get the authenticated user
+    //     $user = Auth::user();
+    //     $user_id = Auth::id();
+
+    //     $userHasBorrowed = false;
+    //     $alreadyInWishlist = false;
+
+    //     if ($user) {
+    //         $userHasBorrowed = BorrowedBook::where('book_id', $book->book_id)
+    //             ->where('user_id', $user_id)
+    //             ->exists();
+
+    //         $alreadyInWishlist = ToReadList::where('book_id', $book->book_id)
+    //             ->where('user_id', $user_id)
+    //             ->exists();
+    //     }
+
+
+    //     // Return the view with the necessary data
+    //     return view('book_page', compact(
+    //         'book',
+    //         'relatedSubjects',
+    //         'recommendations',
+    //         'currentSubject',
+    //         'reviews',
+    //         'userHasBorrowed',
+    //         'alreadyInWishlist'
+    //     ));
+    // }
+
+    public function bookPage(string $slug, Request $request)
+    {
+        if (Auth::check()) {
+            Log::info('User is logged in:', ['user_id' => Auth::id()]);
+        } else {
+            Log::info('No user is logged in.');
+        }
+
+        // Get the book with its related categories and reviews, explicitly selecting slug for subjectCategories
+        $book = Book::where('slug', $slug)
+            ->with(['subjectCategories:subject_cat_id,slug,subject_name', 'reviews'])
+            ->firstOrFail();
+
+        // Extract the reviews (required for the compact call)
+        $reviews = $book->reviews;
+
+        // Set the currentSubject, prioritizing sid if present
+        $currentSubject = SubjectCategory::find($request->query('sid')) ?? $book->subjectCategories->first() ?? new SubjectCategory();
+
+        // Get related subjects based on the book's category
+        $relatedSubjects = $book->subjectCategories;
+
+        // Get book recommendations based on related subjects
+        $recommendations = Book::whereHas('subjectCategories', function ($query) use ($book) {
+            $subjectIds = $book->subjectCategories->pluck('subject_cat_id');
+            $query->whereIn('book_related_subjects.subject_cat_id', $subjectIds);
+        })
+            ->where('book_id', '!=', $book->book_id)
+            ->inRandomOrder()
+            ->limit(10)
+            ->get();
+
+        // Get the authenticated user
+        $user = Auth::user();
+        $user_id = Auth::id();
+
+        $userHasBorrowed = false;
+        $alreadyInWishlist = false;
+
+        if ($user) {
+            $userHasBorrowed = BorrowedBook::where('book_id', $book->book_id)
+                ->where('user_id', $user_id)
+                ->exists();
+
+            $alreadyInWishlist = ToReadList::where('book_id', $book->book_id)
+                ->where('user_id', $user_id)
+                ->exists();
+        }
+
+
+        // Return the view with the necessary data
+        return view('book_page', compact(
+            'book',
+            'relatedSubjects',
+            'recommendations',
+            'currentSubject',
+            'reviews',
+            'userHasBorrowed',
+            'alreadyInWishlist'
+        ));
+    }
+
+
+    // public function showSubjects()
+    // {
+    //     // Retrieve all subjects
+    //     $subjects = Collection_Page::all();
+    //     return view('collection', compact('subjects'));
+    // }
+}

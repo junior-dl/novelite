@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>NoveLite</title>
+
+    <link rel="icon" type="image/svg+xml" href="{{ asset('assets/logo.svg') }}">
+
+    <link href="/css/main.css" rel="stylesheet">
+    <link href="/css/fonts.css" rel="stylesheet">
+</head>
+
+@php
+    $theme = session('theme') ?? request()->cookie('theme', 'default');
+@endphp
+
+<body class="theme-{{$theme}}">
+
+    @include('layouts.header')
+
+    @yield('content')
+
+    @include('layouts.footer')
+</body>
+
+</html>

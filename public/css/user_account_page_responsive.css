@@ -1,0 +1,99 @@
+/* ============================================= */
+/* RESPONSIVE MEDIA QUERIES */
+/* ============================================= */
+
+/* Mobile screens (up to 600px) */
+@media screen and (max-width: 600px) {
+    /* Styles specific to mobile devices */
+    div.section1 {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    div.section1 .ss1 {
+        width: 100%;
+        align-items: center;
+        padding: 10px;
+    }
+
+    div.section1 .ss1 .image {
+        width: 120px;
+        height: 120px;
+    }
+
+    div.section1 .ss2 {
+        padding: 10px;
+    }
+
+    div.section1 .ss2 .header {
+        font-size: 1.3em;
+    }
+
+    div.section2 {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    div.section2 > div {
+        flex-basis: 100%;
+    }
+
+    div.section2 .toReadList .card,
+    div.section2 .borrowedBooks .card {
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 10px;
+    }
+
+    div.section2 .toReadList .card .image,
+    div.section2 .borrowedBooks .card .image {
+        height: 80%;
+    }
+
+    div.section2 .toReadList .card .details button {
+        width: 100%;
+    }
+}
+
+/* Tablet screens (601px to 992px) */
+@media screen and (min-width: 601px) and (max-width: 992px) {
+    /* Styles specific to tablet devices */
+    div.section1 {
+        gap: 30px;
+    }
+
+    div.section1 .ss1 {
+        width: 200px;
+    }
+
+    div.section2 {
+        gap: 30px;
+    }
+
+    div.section2 > div {
+        flex-basis: calc(50% - 15px); /* Adjust for gap */
+    }
+
+    div.section2 .toReadList .card,
+    div.section2 .borrowedBooks .card {
+        gap: 15px;
+        padding: 12px;
+    }
+
+    div.section2 .toReadList .card .image,
+    div.section2 .borrowedBooks .card .image {
+        width: 90px;
+        height: 90px;
+    }
+}
+
+/* Small laptop screens (993px to 1200px) - Optional */
+@media screen and (min-width: 993px) and (max-width: 1200px) {
+    /* You can add specific styles for this range if needed */
+}
+
+/* Desktop screens (1201px and larger) - Generally, your base styles will handle this */
+@media screen and (min-width: 1201px) {
+    /* You might add minor adjustments for larger screens here */
+}

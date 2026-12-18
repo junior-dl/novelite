@@ -1,0 +1,181 @@
+/* Media Queries */
+
+/* 0-768px (Mobile and tablets) */
+@media (max-width: 768px) {
+    .search-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .search-header h1 {
+        margin-bottom: 5px;
+        font-size: 22px;
+    }
+
+    .search-header .searchBar {
+        max-width: 100%;
+        margin-bottom: 15px;
+    }
+
+    .search-header .searchBar button.menu {
+        display: flex; /* Show menu button on mobile */
+    }
+
+    .main-content {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .filter-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 15px;
+        background: #fff;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        flex-shrink: 0;
+    }
+
+    .sidebar .filter-options {
+        display: none; /* Initially hide filter options on smaller screens */
+    }
+
+    .sidebar .filter-section h2.filter::after {
+        display: block; /* Ensure the plus/minus icon is visible */
+    }
+
+    .sidebar .filter-section h2.filter.active::after {
+        display: block;
+    }
+
+    .book-collections {
+        justify-content: center;
+    }
+
+    .book-collections a {
+        flex: 1 1 140px;
+        max-width: 160px;
+    }
+
+    .book-details h1 {
+        font-size: 15px;
+        height: 38px;
+    }
+
+    /* SEARCH BAR */
+
+    .search-header .searchBar,
+    .search-header img {
+        display: block;
+    }
+
+    .search-header .searchBar {
+        height: 50px;
+        display: flex;
+        margin-bottom: 20px;
+    }
+
+    .search-header .searchBar form {
+        display: flex;
+        flex-grow: 1;
+        height: 100%;
+    }
+
+    .search-header .searchBar input {
+        /* LAYOUT */
+        max-width: 80%;
+        width: 100%;
+        height: 100%;
+        display: inline-block;
+        /* STYLE */
+        padding: 20px 4px;
+        background-color: #ece6f0;
+        border: none;
+        /* TYPOGRAPHY */
+        color: #49454f;
+        font-family: "Roboto";
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 400;
+    }
+
+    .search-header .searchBar input:focus {
+        outline: none;
+    }
+
+    .search-header .searchBar button {
+        display: flex;
+        height: 100%;
+        width: 56px;
+        padding: 15px;
+        align-items: center;
+        justify-content: center;
+        border: none;
+        background-color: #ece6f0;
+        cursor: pointer;
+    }
+
+    .search-header .searchBar button.menu {
+        border-radius: 20px 0px 0px 20px;
+        display: inline-block;
+    }
+
+    .search-header .searchBar button.search {
+        border-radius: 0px 20px 20px 0px;
+        display: inline-block;
+    }
+}
+
+/* 481-768px (Tablets) */
+@media (min-width: 481px) and (max-width: 768px) {
+    .book-collections a {
+        flex: 1 1 150px;
+        max-width: 170px;
+    }
+}
+
+/* 769-1024px (Small laptops) */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .sidebar {
+        width: 240px;
+        padding: 12px;
+    }
+
+    .sidebar .filter-options {
+        display: flex !important; /* Show filter options on larger screens */
+    }
+
+    .sidebar .filter-section h2.filter::after {
+        display: none; /* Hide the toggle icon on larger screens */
+    }
+
+    .book-collections a {
+        flex: 1 1 150px;
+        max-width: 170px;
+    }
+}
+
+/* 1025px+ (Large laptops and desktops) */
+@media (min-width: 1025px) {
+    .search-header{
+        margin-right: 54px;
+    }
+
+    .book-collections {
+        justify-content: flex-start;
+    }
+
+    .sidebar .filter-options {
+        display: flex !important; /* Show filter options on larger screens */
+    }
+
+    .sidebar .filter-section h2.filter::after {
+        display: none; /* Hide the toggle icon on larger screens */
+    }
+}

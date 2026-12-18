@@ -1,0 +1,131 @@
+.category_page{
+    margin-top: 25px;
+    width: auto;
+}
+/*Themes for category page */
+body.theme-default .category_page{color:#412234}
+body.theme-calm .category_page{color: #006D77;}
+body.theme-cozy .category_page{color: #A35D25;}
+
+.category_page h1{
+    margin-bottom: 10px;
+}
+.category_page .swiper .swiper-slide {
+    color: white;
+}
+.category_page .swiper .swiper-slide h3{
+    max-width: 200px;
+    word-wrap: break-word;
+    text-align: center;
+    margin-top: 8px;
+}
+/*This is the margin for each category after the "Trending" category */
+.category_page:nth-of-type(n+2) {
+    margin-top: 25px;
+}
+.swiper{
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    padding-left: 100px;
+    overflow: hidden;
+}
+/*Themes for swiper */
+body.theme-default .swiper{background-color: #6D466B;}
+body.theme-calm .swiper{background-color: #447372;}
+body.theme-cozy .swiper{background-color: #99664C;}
+
+.swiper-slide{
+    padding-top: 30px;
+}
+.swiper-slide img{
+    width: 200px;
+    height: 300px;
+}
+.swiper-slide a{
+    text-decoration: none;
+    color: white;
+}
+.swiper-button-next, .swiper-button-prev{
+    width: 40px; /*Adjust width*/
+    height: 40px; /*Adjust height*/
+    font-size: 18px; /*Adjust icon size*/
+    z-index: 10;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: white;
+}
+.swiper-button-next{
+    right: 50px; /*Change this to adjust the position of the right arrow of carousel */
+
+}
+.swiper-button-prev{
+    /* left: -10px - Change this to adjust the position of the left arrow of carousel*/
+}
+.swiper-wrapper{
+    padding-bottom: 45px;
+}
+.swiper-pagination{
+    bottom: 10px !important;
+    z-index: 10;
+}
+
+/*Themes for the pagination for swiper */
+body.theme-default .swiper-pagination-bullet-active{background-color: #ead7d7;}
+body.theme-calm .swiper-pagination-bullet-active{background-color: #EADDCF;}
+body.theme-cozy .swiper-pagination-bullet-active{background-color: #D7E5E4;}
+
+/*Responsive design - for mobile*/
+@media (max-width: 1024px)
+{
+  .swiper {
+    padding-left: 10px;
+  }
+
+  .swiper-slide img {
+    width: 150px;
+    height: 225px;
+  }  
+}
+@media (max-width: 600px)
+{
+  .swiper img{
+    width: 120px;
+    height: 180px;
+  }
+
+  .swiper-button-next, .swiper-button-prev {
+    display: none; /* Hide navigation arrows for small screens */
+  }
+
+  .swiper {
+    padding-left: 0;
+  }
+
+  .swiper-slide{
+    display: flex;
+    justify-content: center;
+  }
+
+  .card-container{
+    display: flex;
+    flex-direction: column;
+    align-items: center; /*centers the image and text */
+    text-align: center;
+  }
+}
+
+/*Responsive design - for larger screens */
+@media (min-width: 769px) {
+    .swiper-slide{
+        display: block;
+        justify-content: flex-start;
+        text-align: left;
+   }
+   .card-container{
+        display: block;
+        align-items: unset;
+        text-align: left;
+   }
+}

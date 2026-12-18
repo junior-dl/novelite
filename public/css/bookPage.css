@@ -1,0 +1,409 @@
+.main_section {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+}
+
+/* main book details --------------- */
+.main_book_details {
+    padding-top: 52px;
+    display: flex;
+    gap: 50px;
+    /* align-items: center; */
+    justify-content: center;
+}
+
+.main_book_details .book_cover_image img {
+    width: 253.021px;
+    height: 323.135px;
+    object-fit: contain;
+    border: 1px solid black;
+    padding: 0;
+}
+
+.main_book_details .book_details {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+}
+
+.book-title {
+    color: #000;
+    font-family: Inter;
+    font-size: 32px;
+    font-style: normal;
+    font-weight: 400;
+}
+
+.author {
+    color: #484646;
+    font-family: Roboto;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 24px; /* 150% */
+    letter-spacing: 0.15px;
+}
+
+.author .authorName {
+    color: #000;
+    font-family: Roboto;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 400;
+    letter-spacing: 0.15px;
+}
+
+/* PRODUCT DETAILS ------------- */
+.product-details {
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.product-details h2 {
+    color: #000;
+    font-family: Roboto;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.product-details .detail-item {
+    display: flex;
+    padding-left: 10px;
+    /* margin: 0.5em 0; */
+}
+
+.product-details table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.product-details table th {
+    padding: 5px 0;
+    padding-left: 10px;
+    padding-right: 20px;
+    text-align: initial;
+
+    color: #525252;
+    font-family: Roboto;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+}
+
+/* 
+.product-details dl {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.product-details .detail-item dt {
+    color: #525252;
+    font-family: Roboto;
+    font-size: 14px;
+    font-weight: 400;
+    width: 150px;
+}
+
+.product-details .detail-item dd {
+    color: #000;
+    font-family: Roboto;
+    font-size: 16px;
+    font-weight: 400;
+} */
+
+/* BORROW AND ADD TO WISHLIST ACTION BUTTONS */
+.actions {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.actions .btn.borrow-btn {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #2c2c2c;
+    background-color: #e7d8d7;
+    color: #54313f;
+    font-family: Inter;
+    font-weight: 400;
+    text-decoration: none;
+}
+
+.actions .btn.btn.borrow-btn:hover {
+    color: #e7d8d7;
+    background-color: #54313f;
+}
+
+.actions .btn.download-btn {
+    width: auto;
+    padding: 8px 15px;
+    border-radius: 8px;
+    border: 1px solid #54313f;
+    background-color: #e7d8d7;
+    color: #54313f;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.actions .btn.download-btn:hover {
+    color: #e7d8d7;
+    background-color: #54313f;
+}
+
+.actions .btn.added_to_wishlist,
+.actions .btn.add_to_wishlist {
+    padding: 12px;
+    justify-content: center;
+    align-items: center;
+    border: 0;
+    background-color: transparent;
+
+    /* button text */
+    color: #2c2c2c;
+    background-color: transparent;
+    font-family: Inter;
+    font-weight: 400;
+    text-decoration: none;
+}
+
+/* OTHER GENERAL */
+.description h2,
+.related-subjects h2,
+.recommendations h2,
+.review-form h2,
+.reviews h2 {
+    color: #000;
+    font-family: Roboto;
+    font-size: 32px;
+    font-style: italic;
+    font-weight: 700;
+    line-height: 24px;
+    letter-spacing: 0.15px;
+}
+
+/* DESCRIPTION --------------- */
+.description {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    align-self: stretch;
+}
+
+.description p {
+    white-space: pre-line;
+    display: flex;
+    padding: 15px;
+    margin: 0px 15px;
+    align-items: center;
+    gap: 10px;
+    align-self: stretch;
+    border: 1px solid #8a8a8a;
+
+    /* typography */
+    color: #000;
+    font-family: Roboto;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 24px;
+    letter-spacing: 0.15px;
+}
+
+/* RELATED SUBJECTS ------------------ */
+.related-subjects {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    align-self: stretch;
+}
+
+.related-subjects .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.related-subjects button {
+    display: inline-flex;
+    width: 289px;
+    height: 48px;
+    padding: 0 15px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+    border: 1px solid #2c2c2c;
+    background-color: #ffffff;
+    justify-content: space-between;
+    cursor: pointer;
+
+    /* typography */
+    color: #1e1e1e;
+    font-weight: 400;
+}
+
+.related-subjects table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.related-subjects td {
+    padding: 10px;
+    border: 1px solid #ddd;
+}
+
+/* RECOMMENDATIONS --------------- */
+.recommendations h2 {
+    margin-bottom: 20px;
+}
+
+/* other scripts in book_page_carousel.css */
+
+/* RATINGS AND REVIEW */
+.review-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 10px;
+}
+
+.review-form .review-container {
+    width: 100%;
+    display: flex;
+    justify-content: left;
+}
+
+.review-container form {
+    width: 100%;
+    max-width: 500px; /* Adjust to your liking */
+}
+
+.review-form .review {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: start;
+    padding-left: 40px;
+}
+
+/* Custom styles for the star icons */
+.review-form .star-rating {
+    /* text-align: center; */
+    font-size: 24px;
+    margin-bottom: 1rem;
+}
+
+.review-form .star-rating input {
+    display: none;
+}
+
+.review-form .star-rating label {
+    cursor: pointer;
+    font-size: 50px;
+    color: #ddd;
+    transition: color 0.2s;
+}
+
+#star-rating .star {
+    font-size: 2rem;
+    cursor: pointer;
+    margin: 0 2px;
+    color: #d97a2c;
+}
+
+.review-form textarea {
+    width: 100%;
+    padding: 10px;
+    height: 100px;
+    resize: vertical;
+    font-family: inherit;
+}
+
+.review-form .btn.btn-primary {
+    display: block;
+    width: 120px;
+    padding: 10px;
+    border-radius: 10px;
+    margin-top: 1rem;
+    background-color: #e7d8d7;
+    color: #54313f;
+    border: 1px solid #54313f;
+    /* justify-self: end; */
+}
+
+/* CUSTOMER REVIEWS ---------------------- */
+.reviews {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.reviews .review-item {
+    display: flex;
+    min-width: 240px;
+    padding: 24px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 17px;
+    align-self: stretch;
+
+    border-radius: 8px;
+    border: 1px solid #d9d9d9;
+}
+
+.review-item .review-header {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.review-header .review-details {
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+}
+
+.avatar-image img {
+    width: 45px;
+    height: 45px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 9999px;
+}
+
+.review-details .details {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 2px;
+    flex: 1 0 0;
+}
+
+.review-details .reviewer-name {
+    color: #000;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 140%; /* 22.4px */
+}
+
+.review-details .star-rating i {
+    color: #d97a2c;
+    /* color: #ffd047; */
+}
+
+.review-header .review-date {
+    color: #757575;
+    font-style: normal;
+    line-height: 140%;
+}
+
+.review-text p {
+    white-space: pre-wrap; /* Preserve whitespace and wrap */
+    padding-left: 50px;
+}

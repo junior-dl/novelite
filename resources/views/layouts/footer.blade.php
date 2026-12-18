@@ -1,0 +1,33 @@
+<html>
+<head>
+        
+    <link href="/css/footer.css" rel="stylesheet">
+    <link href="/css/fonts.css" rel="stylesheet">
+    <link href="/css/main.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <footer>
+        <div class="container">
+            <div class="logo_container">
+                <img src="/assets/logo2.svg" alt="Logo" class="logo">
+            </div>
+            <div class="footer_third">
+                <h1>Discover</h1>
+                <a href="{{route('home')}}">Home</a>
+                <a a href="{{route('collection')}}">Collection Subjects</a>
+                <a href="{{route('advancedSearch')}}">Advanced Search</a>
+            </div>
+            <div class="footer_third">
+                <h1>About</h1>
+                <a href="{{route('contact')}}">Contact</a>
+                <a href="{{route('aboutUs')}}">About Us</a>
+            </div>
+            <div class="footer_third">
+                <h1>Help</h1>
+                <a href="{{route('faq')}}">FAQs</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

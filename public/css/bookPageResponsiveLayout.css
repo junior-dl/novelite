@@ -1,0 +1,205 @@
+@media (max-width: 640px) {
+    main * {
+        word-break: break-word;
+    }
+
+    .main_book_details {
+        padding-top: 52px;
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+        /* align-items: center; */
+        justify-content: center;
+    }
+
+    .book_cover_image,
+    .book-title,
+    .author,
+    .product-details {
+        align-self: center;
+    }
+
+    .description p {
+        padding: 0;
+        margin: 0;
+        border: none;
+    }
+
+    /* BORROW AND ADD TO WISHLIST ACTION BUTTONS */
+    .actions {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        align-items: center;
+    }
+
+    .actions .btn.borrow-btn {
+        width: 200px;
+        text-align: center;
+    }
+
+    .actions .btn.wishlist-btn {
+        padding: 12px;
+        justify-content: center;
+        align-items: center;
+        border: 0;
+        background-color: transparent;
+
+        /* button text */
+        color: #2c2c2c;
+        font-family: Inter;
+        font-weight: 400;
+        text-decoration: none;
+    }
+
+    .book_details .book-title {
+        font-size: large;
+    }
+
+    .book_details .author {
+        font-size: small;
+    }
+
+    .book_details .author .authorName {
+        font-size: medium;
+    }
+
+    .review-item .review-header {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .review-date {
+        text-align: left;
+        margin-bottom: 20px;
+        padding-left: 58px;
+    }
+
+    .review-header .review-details {
+        display: flex;
+        flex-direction: row;
+        gap: 12px;
+    }
+
+    .reviews .review-item {
+        min-width: 100%;
+    }
+
+    .review-text p {
+        padding-left: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .description h2,
+    .related-subjects h2,
+    .recommendations h2,
+    .review-form h2,
+    .reviews h2 {
+        font-size: larger;
+    }
+
+    /* RELATED SUBJECTS */
+
+    .related-subjects .buttons {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .related-subjects .buttons button {
+        width: 100%;
+    }
+
+    /* PRODUCT DETAILS */
+
+    .product-details {
+        width: 100%;
+    }
+
+    .product-details th {
+        display: none;
+    }
+
+    .product-details td {
+        padding: 10px 0;
+    }
+
+    .product-details dl {
+        display: flex;
+        flex-direction: column;
+        /* gap: 1px; */
+    }
+
+    /* MAIN BOOK DETAILS */
+
+    .book_cover_image,
+    .book_cover_image .image {
+        width: 90% !important;
+        height: auto !important;
+    }
+
+    .main_book_details .actions {
+        width: 100%;
+        padding: 0;
+        margin: 0;
+    }
+
+    .main_book_details .actions .btn.borrow-btn {
+        width: 5rem;
+        margin: 0;
+        border: 2px solid black;
+    }
+
+    .book-title {
+        font-size: larger;
+    }
+
+    .author {
+        font-size: medium;
+    }
+
+    .author .authorName {
+        font-size: large;
+    }
+
+    /*  SWIPER ------------------------------------- */
+
+    .swiper {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .swiper-button-next,
+    .swiper-button-prev {
+        display: none;
+    }
+
+    .swiper-wrapper {
+        flex-grow: 1;
+        width: 100% !important;
+        height: auto !important;
+        justify-self: auto;
+    }
+
+    .swiper-wrapper .swiper-slide {
+        width: 100%;
+    }
+
+    .swiper img {
+        width: 80% !important;
+        margin: 0 auto;
+        height: auto !important;
+    }
+
+    .c-description .c-title {
+        font-size: large;
+    }
+
+    .c-description .c-author {
+        font-size: medium;
+    }
+}

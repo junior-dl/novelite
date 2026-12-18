@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NoveLite</title>
+
+    <link href="/css/trending_page.css" rel="stylesheet" /> 
+</head>
+<body>
+    @extends('layouts.layout')
+
+    @section('content')
+        <main>
+            <div class="container">
+                <div class="breadcrumbs">
+                <a href="{{ route('home') }}">Home</a>
+                    <span> / </span>
+                <a><b>Popular Trending Books</b></a>
+                </div>
+                <div class="main_section">
+                    <div class="trending_header">
+                        <h1>Popular/Trending Books</h1>
+                        <div class="searchBar">
+                            <button class="menu"><i class="fa-solid fa-bars"></i></button>
+                            <form action="{{ route('advancedSearch') }}" method="GET">
+                                <input type="text" placeholder="Search by Book Title" name="q"
+                                    value="{{ $searchTerm ?? '' }}">
+                                    
+                                <button type="submit" class="search"><i class="fa-solid fa-magnifying-glass"></i></button>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="trending_content">
+
+                        <!--This can be looped similar to that of a collectionPage but under the Popular category -->
+                        
+                        @foreach($trending_books as $book)
+                        <a href="{{ route('bookPage', ['slug' => $book->slug]) }}?sid={{ $book->subjectCategories->first()->subject_cat_id ?? '' }}" class="book-link">
+                            <div class="card-container" title="{{ $book->title }}">
+                                <div class="book-details">
+                                    <img src="{{ Str::startsWith($book->cover_file_path, ['http://', 'https://']) ? $book->cover_file_path : asset('storage/books/' . $book->cover_file_path) }}"
+                                        alt=" cover" class="image">
+
+                                        <h1>{{ $book->title }}</h1>
+                                    </div>
+                                    
+                                    <!-- <div class="action-buttons">
+                                        <button class="b-btn" title="Borrow">Borrow</button>
+                                    </div> -->
+                                </div>
+                            </a>
+                        @endforeach
+                    </div>
+                </div>
+            </div>
+        </main>
+
+    @endsection
+</body>
+</html>

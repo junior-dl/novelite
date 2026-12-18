@@ -1,0 +1,217 @@
+main .section1 {
+    display: flex;
+    gap: 20px;
+    width: 100%;
+}
+
+main .s1-1, main .s1-2 {
+    width: 50%;
+    justify-content: center;
+    justify-items: center;
+    align-items: center;
+    flex: 1;
+}
+body.theme-default main .s1-1, body.theme-default main .s1-2{color:#412234;}
+body.theme-calm main .s1-1, body.theme-calm main .s1-2{color:#006D77;}
+body.theme-cozy main .s1-1, body.theme-cozy main .s1-2{color:#A35D25;}
+
+main .s1-1 {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  border: 1px solid black;
+  background-color: #F2F2F2;
+  height: 450px;
+  width: 100%;;
+}
+
+/* IMAGES */
+main .s1-1 video {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    top: 0;
+    left: 0;
+    background-color: black;
+}
+
+main .s1-2 img {
+    width: 525px;
+    height: auto;
+    object-fit: cover;
+}
+
+/* SEARCH BAR */
+
+main .s1-2 .searchBar {
+    height: 50px;
+    display: flex;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+main .s1-2 .searchBar form {
+    display: flex;
+    align-items: flex-start;
+    flex-grow: 1;
+    height: 100%;
+}
+
+main .searchBar input {
+    /* LAYOUT */
+    max-width: 80%;
+    width: 100%;
+    height: 100%;
+    display: inline-block;
+    /* STYLE */
+    padding: 20px 4px;
+    border: none;
+    /* TYPOGRAPHY */
+    font-family: "Roboto";
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+}
+
+main .searchBar button {
+    display: flex;
+    height: 100%;
+    width: 56px; 
+    padding: 15px;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    cursor: pointer; 
+}
+
+/*Default theme for searchbar */
+body.theme-default main .searchBar input{background-color: #ece6f0;color: #49454f;}
+body.theme-default main .searchBar button{background-color: #ece6f0;}
+
+/*Default theme for searchbar */
+body.theme-calm main .searchBar input{background-color: #e0ecec;color: #49454f;}
+body.theme-calm main .searchBar button{background-color: #e0ecec;}
+
+/*Cozy theme for searchbar */
+body.theme-cozy main .searchBar input{background-color: #f0e8e0;color: #49454f;}
+body.theme-cozy main .searchBar button{background-color: #f0e8e0;}
+
+main .searchBar input:focus {
+    outline: none;
+}
+
+
+main .searchBar button.menu {
+    border-radius: 20px 0px 0px 20px;
+}
+
+main .searchBar button.search {
+    border-radius: 0px 20px 20px 0px;
+}
+
+/*Quick genre explorer CSS */
+.genres-section {
+    flex: 1;
+  }
+  
+  .genres-section h2 {
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+  }
+  
+  .genres-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+  }
+
+  .genres-grid a{
+    text-decoration: none;
+  }
+  
+  .genre-card {
+    padding: 12px;
+    border-radius: 8px;
+    transition: box-shadow 0.2s;
+  }
+  /*Themes for genre card */
+  body.theme-default .genre-card{background: #f5f5f5;}
+  body.theme-calm .genre-card {background: #e8f3f3;}
+  body.theme-cozy .genre-card {background: #fceee8;}
+
+  
+  .genre-card:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+  
+  .genre-card .emoji {
+    font-size: 1.5rem;
+  }
+  
+  .genre-card h3 {
+    margin: 8px 0 4px;
+    font-size: 1rem;
+  }
+  
+  .genre-card p {
+    font-size: 0.85rem;
+    color: #555;
+  }
+
+@media (max-width: 1024px) {
+  main .section1 {
+    margin-top: 35px;
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  main .s1-1,
+  main .s1-2 {
+    width: 100%;
+    flex: unset;
+  }
+
+   main .s1-1 {
+    height: 300px;
+  }
+
+  main .s1-2 .searchBar {
+    width: 100%;
+    flex-direction: column;
+    flex-wrap: wrap;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+
+  main .searchBar form{
+    flex-direction: row;
+    width: 100%;
+    display: flex;
+    max-width: 80%;
+    box-sizing: border-box;
+  }
+
+  main .searchBar input {
+    flex: 1;
+    width: 100%;
+    font-size: 14px;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 12px 8px;
+  }
+  main .s1-2 .searchBar button {
+      width: auto;
+      box-sizing: border-box;
+  }
+
+}
+@media (max-width: 600px)
+{
+  
+  .genres-grid{
+    grid-template-columns: 1fr;
+  }
+}

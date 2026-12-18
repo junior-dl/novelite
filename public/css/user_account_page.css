@@ -1,0 +1,489 @@
+/* ============================================= */
+/* SECTION 1: User Profile Information */
+/* ============================================= */
+div.section1 {
+    display: flex;
+    flex-direction: row;
+    gap: 50px;
+    align-items: flex-start; /* Changed to align items at the top */
+    margin-bottom: 30px; /* Added some margin below the section */
+}
+
+/* --------------------------------------------- */
+/* SECTION 1 - SUBSECTION 1: Profile Image & Actions */
+/* --------------------------------------------- */
+div.section1 .ss1 {
+    display: flex;
+    padding: 16px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 19px;
+    width: 250px;
+    flex-shrink: 0; /* Prevent shrinking below content width */
+}
+
+div.section1 .ss1 .image {
+    position: relative; /* For overlay positioning */
+    width: 180px;
+    height: 180px;
+    border-radius: 999px; /* Creates a circular shape */
+    overflow: hidden; /* Hides content outside the border-radius */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+div.section1 .ss1 .image .profile_image {
+    display: block; /* Prevents extra space below the image */
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensures the image covers the area without distortion */
+    transition: opacity 0.3s ease; /* Smooth transition for potential opacity changes */
+}
+
+div.section1 .ss1 .image:hover .edit-profile-picture-overlay {
+    opacity: 1; /* Show overlay on hover */
+}
+
+div.section1 .ss1 .edit-profile-picture-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent black */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0; /* Hidden by default */
+    transition: opacity 0.3s ease;
+    border-radius: 50%;
+}
+
+div.section1 .ss1 .edit-profile-picture-overlay .edit-btn {
+    margin: 0;
+    width: 100px;
+    background-color: #e7d8d7;
+    color: #54313f;
+}
+
+div.section1 .ss1 .edit-profile-picture-overlay .edit-btn:hover {
+    color: #e7d8d7;
+    background-color: #54313f;
+}
+
+div.section1 .ss1 .user_name {
+    color: #000;
+    font-family: Roboto;
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0.015em;
+    text-align: center;
+    margin-bottom: 10px; /* Added some margin below username */
+}
+
+div.section1 .ss1 #usernameSection #usernameForm {
+    display: none; /* Initially hidden */
+    margin-top: 10px;
+}
+
+div.section1 .ss1 #usernameSection #usernameForm .usernameInput {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1em;
+    margin-bottom: 5px;
+    width: 100%; /* Make input full width */
+    box-sizing: border-box; /* Include padding and border in width */
+}
+
+div.section1 .ss1 #usernameSection .edit-btn {
+    background-color: #e7d8d7;
+    color: #54313f;
+    margin: 5px 0;
+    width: 100%; /* Make buttons full width */
+}
+
+div.section1 .ss1 #usernameSection .edit-btn:hover {
+    color: #e7d8d7;
+    background-color: #54313f;
+}
+
+div.section1 .ss1 button {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    border: none;
+    font-family: inherit;
+    font-size: 1em;
+    text-align: center;
+    box-sizing: border-box; /* Include padding in width */
+}
+
+div.section1 .ss1 button.logOut {
+    color: white;
+    background-color: black;
+}
+
+div.section1 .ss1 button.deleteAccount {
+    color: #c00f0c;
+    background-color: white;
+    border: 2px solid #412234;
+}
+
+div.section1 .ss1 .theme-select{
+    padding: 0.5rem 1rem;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background-color: #fff;
+    color: #333;
+    font-size: 1rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.theme-select:focus {
+    outline: none;
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.5);
+}
+
+/* --------------------------------------------- */
+/* SECTION 1 - SUBSECTION 2: Personal Information Fields */
+/* --------------------------------------------- */
+div.section1 .ss2 {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 20px;
+    flex-grow: 1; /* Allow it to take remaining space */
+}
+
+div.section1 .ss2 .header {
+    font-size: 1.5em;
+    margin-bottom: 15px;
+}
+
+div.section1 .ss2 .field_header {
+    color: #000;
+    font-family: Roboto;
+    font-size: 1em;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.015em;
+    padding: 8px 0;
+    width: auto;
+}
+
+div.section1 .ss2 .email,
+div.section1 .ss2 .password {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+div.section1 .ss2 .email #emailDisplay,
+div.section1 .ss2 .password #passwordDisplay {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+div.section1 .ss2 .email #emailDisplay .emailField p,
+div.section1 .ss2 .password #passwordDisplay .passwordField p {
+    margin: 0; /* Remove default paragraph margins */
+}
+
+div.section1 .ss2 input[type="text"],
+div.section1 .ss2 input[type="email"],
+div.section1 .ss2 input[type="password"] {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 1em;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 5px;
+}
+
+div.section1 .ss2 button.edit-btn {
+    width: auto;
+    padding: 8px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    border: none;
+    background-color: #e7d8d7;
+    color: #54313f;
+    font-family: inherit;
+    font-size: 0.9em;
+    text-align: center;
+}
+
+div.section1 .ss2 button.edit-btn:hover {
+    color: #e7d8d7;
+    background-color: #54313f;
+}
+
+div.section1 .ss2 form {
+    display: none; /* Initially hidden */
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+div.section1 .ss2 form p.field_header {
+    margin-bottom: 5px;
+}
+
+div.section1 .ss2 form button.edit-btn {
+    /* width: 100%; */
+    margin-top: 10px;
+    width: 100px;
+    background-color: #e7d8d7;
+    color: #54313f;
+}
+
+div.section1 .ss2 form button.edit-btn:hover {
+    color: #e7d8d7;
+    background-color: #54313f;
+}
+
+/* ============================================= */
+/* SECTION 2: User Library Lists */
+/* ============================================= */
+div.section2 {
+    display: flex;
+    flex-direction: row;
+    gap: 44px;
+    align-items: flex-start; /* Align items to the top of the containers */
+    margin-bottom: 30px; /* Added some margin below the section */
+    flex-wrap: wrap; /* Allow lists to wrap on smaller screens */
+}
+
+div.section2 > div {
+    flex: 1 1 300px; /* Distribute space and set a minimum width */
+}
+
+div.section2 * a {
+    text-decoration: none;
+    color: inherit; /* Inherit text color from parent */
+}
+
+div.section2 .toReadList,
+div.section2 .borrowedBooks {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%; /* Default to full width */
+}
+
+div.section2 .toReadList .header,
+div.section2 .borrowedBooks .header {
+    font-size: 1.5em;
+    margin-bottom: 15px;
+}
+
+div.section2 .toReadList .card,
+div.section2 .borrowedBooks .card {
+    box-sizing: border-box; /* Include padding and border in the element's total width and height */
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #d9d9d9;
+    border-radius: 8px;
+    margin-bottom: 10px; /* Space between cards */
+    align-items: center; /* Vertically align image and details */
+}
+
+div.section2 .toReadList .card .image,
+div.section2 .borrowedBooks .card .image {
+    flex-shrink: 0; /* Prevent image from shrinking */
+    width: 100px;
+    height: 100px;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+div.section2 .toReadList .card .image img,
+div.section2 .borrowedBooks .card .image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* Preserve aspect ratio, fit within the container */
+}
+
+div.section2 .borrowedBooks .card .details,
+div.section2 .toReadList .card .details {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex-grow: 1; /* Allow details to take remaining space */
+}
+
+div.section2 .borrowedBooks .card .details .title,
+div.section2 .toReadList .card .details .title {
+    font-family: Inter;
+    font-size: 1.2em;
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: 5px;
+}
+
+div.section2 .toReadList .card .details .author,
+div.section2 .borrowedBooks .card .details .author {
+    font-family: Inter;
+    font-weight: 400;
+    color: #757575;
+    line-height: 1.5;
+    font-size: 0.9em;
+}
+
+div.section2 .toReadList .card .details button {
+    width: auto;
+    padding: 8px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    border: none;
+    background-color: #e7d8d7;
+    color: #54313f;
+    font-family: inherit;
+    font-size: 0.9em;
+    text-align: center;
+    align-self: flex-start; /* Align button to the start of the details */
+}
+
+div.section2 .toReadList .card .details button:hover {
+    color: #e7d8d7;
+    background-color: #54313f;
+}
+
+/* ============================================= */
+/* MODAL STYLES (For Profile Picture Upload) */
+/* ============================================= */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed; /* Stay in place */
+    z-index: 1; /* Sit on top */
+    left: 0;
+    top: 0;
+    width: 100%; /* Full width */
+    height: 100%; /* Full height */
+    overflow: auto; /* Enable scroll if needed */
+    background-color: rgba(0, 0, 0, 0.4); /* Black w/ opacity */
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 15% auto; /* 15% from the top and centered */
+    padding: 20px;
+    border: 1px solid #888;
+    width: 90%; /* Adjust width for better mobile experience */
+    max-width: 500px; /* Maximum width on larger screens */
+    border-radius: 8px;
+    position: relative;
+}
+
+.close-button {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    text-decoration: none; /* Prevent default link underline */
+}
+
+.close-button:hover,
+.close-button:focus {
+    color: black;
+    cursor: pointer;
+}
+
+.modal-content h2 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    text-align: center;
+    font-size: 1.3em;
+}
+
+.modal-content div {
+    margin-bottom: 15px;
+}
+
+.modal-content label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    font-size: 1em;
+}
+
+.modal-content input[type="file"],
+.modal-content input[type="text"] {
+    width: calc(100% - 12px); /* Adjust for padding and border */
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box; /* Ensure padding and border are inside the element's dimensions */
+    font-family: inherit;
+    font-size: 1em;
+}
+
+.modal-content .edit-btn {
+    margin-right: 10px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    border: none;
+    background-color: #e7d8d7;
+    color: #54313f;
+    padding: 10px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 1em;
+    width: auto !important;
+    display: inline-block;
+}
+
+.modal-content .edit-btn:last-child {
+    margin-right: 0; /* Remove right margin from the last button */
+}
+
+.modal-content .edit-btn:hover {
+    color: #e7d8d7;
+    background-color: #54313f;
+}
+
+#profile_picture_upload {
+    /* Basic text styles */
+    font-family: inherit;
+    font-size: 1em;
+    color: #333; /* Text color */
+
+    /* Limited background and border styles */
+    /* Some browsers might ignore these or render them minimally */
+    background-color: #f0f0f0;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 5px 10px;
+}
+
+#profile_picture_upload::-webkit-file-upload-button {
+    background-color: #e7d8d7;
+    color: #54313f;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+#profile_picture_upload::-moz-focus-inner {
+    border: 0; /* Remove default focus outline in Firefox */
+}

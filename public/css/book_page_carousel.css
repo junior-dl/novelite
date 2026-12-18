@@ -1,0 +1,79 @@
+.swiper-slide {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.swiper-button-prev,
+.swiper-button-next {
+    color: #000;
+}
+
+.swiper-slide {
+    list-style: none;
+}
+
+.swiper-slide .card-link {
+    width: 230px;
+    display: flex;
+    flex-direction: column;
+    gap: 19px;
+    background-color: #fff;
+    padding: 10px;
+    border-radius: 10px;
+    text-decoration: none;
+    border: 2px solid #fff;
+    margin: 0 auto;
+}
+
+.swiper-slide .card-link:hover h2 {
+    text-decoration: underline;
+}
+
+.card-link .card-image {
+    /* width: 100%; */
+    width: 210px;
+    height: 266px;
+    object-fit: contain;
+    border-radius: 12px;
+    border: 1px solid black;
+}
+
+.card-link .c-description {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.card-link .c-title {
+    color: #000;
+    font-family: Roboto;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 400;
+    margin: 0;
+    padding: 0;
+}
+
+.card-link .c-author {
+    color: #767676;
+    font-family: Roboto;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    margin: 0;
+    padding: 0;
+}
+
+.swiper-pagination-bullet {
+    background-color: #ccc; /* Default inactive color */
+    opacity: 1; /* Ensure they are visible */
+}
+
+.swiper-pagination-bullet-active {
+    background-color: black; /* Active bullet color */
+}
+
+@media (max-width: 768px) {
+}

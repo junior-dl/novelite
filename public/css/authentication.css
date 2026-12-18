@@ -1,0 +1,200 @@
+.auth_container{
+    padding: 20px 20px 0 20px;
+    justify-content: center;
+    height: auto;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+}
+.authentication_section {
+    display: flex;
+    justify-content: center;
+    height: 100%;
+    width: 80%;
+    min-height: 480px;
+    background-color: #fff;
+    border-radius: 0px 120px 0px 0px;
+    overflow: hidden;
+}
+
+.left_side {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    flex-direction: column;
+    text-align: left;
+    background-color: #f6f2f2;
+    color: #412234;
+    flex: 1;
+    padding: 40px;
+}
+body.theme-default .left_side{background-color: #f6f2f2; color: #412234}
+body.theme-calm .left_side{background-color: #eef5f5; color: #006D77}
+body.theme-cozy .left_side{background-color: #f7f2ed; color: #A35D25}
+
+.left_side h1 {
+    font-size: 48px;
+    width: 100%;
+}
+
+.left_side .subtext {
+    font-size: 22px;
+    font-weight: 400;
+    margin-top: 10px;
+}
+
+.right_side {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    color: #412234;
+    flex: 1;
+    margin-left:auto;
+    margin-right: auto;
+}
+body.theme-default .right_side{color: #412234}
+body.theme-calm .right_side{color: #006D77}
+body.theme-cozy .right_side{color: #A35D25}
+
+.right_side form {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    width: 80%;
+    max-width: 400px;
+    justify-content: center;
+}
+.right_side h1{
+    font-size: 38px;
+}
+
+.right_side label {
+    font-size: 20px;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.right_side input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+}
+.right_side button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    border: 1px black solid;
+    border-radius: 5px;
+    font-size: 18px;
+    cursor: pointer;
+}
+body.theme-default .right_side button{background-color: #EAD7D7 ;color: #412234;}
+body.theme-calm .right_side button{background-color: #DCEBEA ;color: #006D77;}
+body.theme-cozy .right_side button{background-color:#F0DFD5 ;color: #A35D25;}
+
+body.theme-default .right_side button:hover {
+    background-color: #5a2f3f;
+    color: white;
+}
+body.theme-calm .right_side button:hover{background-color: #26484a; color: white;}
+body.theme-cozy .right_side button:hover{background-color: #6a3a20; color: white;}
+
+.password-container{
+    position: relative;
+}
+
+.password-container #password, #confirm_password{
+    padding-right: 40px;
+}
+
+.bottom-text {
+    display: block;
+    text-align: center;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.bottom-text a {
+    color: #0000FF;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.bottom-text a:hover {
+    text-decoration: underline;
+}
+
+.error-message {
+    color: #B00020;
+    background-color: #FDECEA;
+    border: 1px solid #F5C6CB;
+    padding: 10px;
+    border-radius: 5px;
+    font-size: 0.95rem;
+    margin-top: 15px;
+}
+
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .authentication_section {
+        flex-direction: column;
+        border-radius: 0;
+        width: 100%;
+    }
+
+    .left_side, .right_side {
+        padding: 20px;
+        text-align: center;
+        align-items: center;
+    }
+
+    .left_side h1 {
+        font-size: 32px;
+    }
+
+    .left_side .subtext {
+        font-size: 18px;
+        margin-top: 10px;
+    }
+
+    .right_side h1 {
+        font-size: 28px;
+    }
+
+    .right_side form {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .right_side label {
+        font-size: 16px;
+        text-align: left;
+        width: 100%;
+    }
+
+    .right_side input {
+        font-size: 16px;
+    }
+
+    .right_side button {
+        font-size: 16px;
+        padding: 10px;
+    }
+
+    .bottom-text {
+        font-size: 13px;
+        padding: 10px 0;
+    }
+
+    .password-container i {
+        right: 10px;
+        top: 50%;
+    }
+}
+
