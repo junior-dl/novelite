@@ -11,9 +11,9 @@
     <link rel="icon" type="image/png" sizes="512x512" href="{{ asset('assets/favicon-512.png') }}">
     <link rel="apple-touch-icon" href="{{ asset('assets/apple-touch-icon.png') }}">
 
-    <link href="/css/main.css" rel="stylesheet">
-    <link href="/css/fonts.css" rel="stylesheet">
-    <link href="/css/site_refresh.css" rel="stylesheet">
+    <link href="/css/main.css?v={{ filemtime(public_path('css/main.css')) }}" rel="stylesheet">
+    <link href="/css/fonts.css?v={{ filemtime(public_path('css/fonts.css')) }}" rel="stylesheet">
+    <link href="/css/site_refresh.css?v={{ filemtime(public_path('css/site_refresh.css')) }}" rel="stylesheet">
 </head>
 
 @php

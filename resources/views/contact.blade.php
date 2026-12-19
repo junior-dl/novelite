@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contact Us | NoveLite</title>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
-    <link href="/css/auth_refresh.css" rel="stylesheet">
-    <link href="/css/pages_refresh.css" rel="stylesheet">
+    <link href="/css/auth_refresh.css?v={{ filemtime(public_path('css/auth_refresh.css')) }}" rel="stylesheet">
+    <link href="/css/pages_refresh.css?v={{ filemtime(public_path('css/pages_refresh.css')) }}" rel="stylesheet">
 </head>
 <body>
     @extends('layouts.layout')

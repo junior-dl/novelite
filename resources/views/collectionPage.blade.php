@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <link rel="stylesheet" href="/css/collectionPage.css">
-    <link href="/css/main.css" rel="stylesheet">
+    <link href="/css/main.css?v={{ filemtime(public_path('css/main.css')) }}" rel="stylesheet">
 </head>
 
 <body>

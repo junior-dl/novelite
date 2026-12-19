@@ -1,9 +1,9 @@
 <html>
 <head>
         
-    <link href="/css/footer.css" rel="stylesheet">
-    <link href="/css/fonts.css" rel="stylesheet">
-    <link href="/css/main.css" rel="stylesheet">
+    <link href="/css/footer.css?v={{ filemtime(public_path('css/footer.css')) }}" rel="stylesheet">
+    <link href="/css/fonts.css?v={{ filemtime(public_path('css/fonts.css')) }}" rel="stylesheet">
+    <link href="/css/main.css?v={{ filemtime(public_path('css/main.css')) }}" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 <body>

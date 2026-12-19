@@ -13,11 +13,11 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
 
 
-    <link href="/css/home.css" rel="stylesheet">
+    <link href="/css/home.css?v={{ filemtime(public_path('css/home.css')) }}" rel="stylesheet">
     <link href="/css/bookPage.css" rel="stylesheet">
     <link href="/css/bookPageResponsiveLayout.css" rel="stylesheet">
-    <link href="/css/book_page_carousel.css" rel="stylesheet">
-    <link href="/css/book_page_refresh.css" rel="stylesheet">
+    <link href="/css/book_page_carousel.css?v={{ filemtime(public_path('css/book_page_carousel.css')) }}" rel="stylesheet">
+    <link href="/css/book_page_refresh.css?v={{ filemtime(public_path('css/book_page_refresh.css')) }}" rel="stylesheet">
 
     <title>{{ $book->title }} | NoveLite</title>
 </head>

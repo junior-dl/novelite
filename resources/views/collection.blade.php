@@ -6,8 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NoveLite</title>
 
-    <link href="/css/home.css" rel="stylesheet">
-    <link href="/css/collection_subjects.css" rel="stylesheet">
+    <link href="/css/home.css?v={{ filemtime(public_path('css/home.css')) }}" rel="stylesheet">
+    <link href="/css/collection_subjects.css?v={{ filemtime(public_path('css/collection_subjects.css')) }}" rel="stylesheet">
 </head>
 
 <body>
