@@ -137,36 +137,60 @@ class PageController extends Controller
 
     public function advancedSearch(Request $request)
     {
-        $books = collect(); // Initialize an empty collection of books
-        $searchTerm = $request->input('q');
-        $subject = is_string($request->input('subject')) ? $request->input('subject') : null;
+        $searchTerm = trim((string) $request->input('q', ''));
+        $subject = is_string($request->input('subject')) ? $request->input('subject') : null; // exact Gutenberg subject
+        $genreIds = array_values(array_filter(array_map('intval', (array) $request->input('genres', []))));
+        $language = is_string($request->input('language')) ? $request->input('language') : null;
+        $sort = in_array($request->input('sort'), ['popular', 'title', 'author', 'borrowed'], true) ? $request->input('sort') : 'popular';
 
+        $query = Book::query();
+
+        if ($searchTerm !== '') {
+            // Title or author, case-insensitive
+            $query->where(fn ($q) => $q->where('title', 'ilike', "%{$searchTerm}%")
+                ->orWhere('author', 'ilike', "%{$searchTerm}%"));
+        }
         if ($subject) {
-            // Exact Gutenberg subject heading, e.g. "Dragons -- Fiction"
-            $books = Book::whereRaw('subjects @> ?::jsonb', [json_encode([$subject])])
-                ->orderByDesc('download_count')
-                ->paginate(12)
-                ->withQueryString();
-        } elseif ($searchTerm) {
-            $books = Book::where('title', 'ilike', '%' . $searchTerm . '%')
-                ->paginate(12)
-                ->withQueryString();
+            $query->whereRaw('subjects @> ?::jsonb', [json_encode([$subject])]);
+        }
+        if ($genreIds) {
+            $query->whereHas('subjectCategories', fn ($q) => $q->whereIn('subject_category.subject_cat_id', $genreIds));
+        }
+        if ($language) {
+            $query->where('language', $language);
         }
 
-        // Fetch all unique formats for the filter
-        $formats = Book::distinct('format')->pluck('format')->toArray();
+        match ($sort) {
+            'title' => $query->orderBy('title'),
+            'author' => $query->orderBy('author'),
+            'borrowed' => $query->orderByDesc('times_borrowed')->orderByDesc('download_count'),
+            default => $query->orderByDesc('download_count'),
+        };
 
-        // Fetch all unique languages for the filter
-        $languages = Book::distinct('language')->pluck('language')->toArray();
+        $books = $query->paginate(24)->withQueryString();
 
-        // Fetch all subject categories for the filter
-        $subjects = SubjectCategory::query()
-            ->join('book_related_subjects', 'subject_category.subject_cat_id', '=', 'book_related_subjects.subject_cat_id')
-            ->select('subject_category.*')
-            ->distinct()
+        // Sidebar data: genres grouped with counts, and the languages that actually exist
+        $genreGroups = SubjectCategory::query()
+            ->whereNotNull('group_name')
+            ->withCount('books')
+            ->orderBy('sort_order')
+            ->get()
+            ->filter(fn ($g) => $g->books_count > 0)
+            ->groupBy('group_name');
+
+        $languages = Book::query()
+            ->select('language')
+            ->selectRaw('count(*) as total')
+            ->groupBy('language')
+            ->orderByDesc('total')
             ->get();
 
-        return view('advanced_search', compact('books', 'formats', 'languages', 'subjects', 'searchTerm', 'subject'));
+        $selectedGenres = SubjectCategory::whereIn('subject_cat_id', $genreIds)->get();
+
+        return view('advanced_search', compact(
+            'books', 'searchTerm', 'subject', 'genreIds', 'language', 'sort',
+            'genreGroups', 'languages', 'selectedGenres'
+        ));
     }
 
     //FREQUENTLY ASKED QUESTIONS PAGE
