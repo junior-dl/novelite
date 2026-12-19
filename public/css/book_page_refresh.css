@@ -629,3 +629,273 @@ main .main_section .book-facts li a:hover {
         justify-content: center;
     }
 }
+
+/* =========================================================
+   Review form (logged in) + review list
+   ========================================================= */
+main .main_section .review-flash {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 1rem;
+    padding: 0.8rem 1rem;
+    font-size: 0.95rem;
+    color: #1f6b43;
+    background: #e8f5ee;
+    border: 1px solid #bfe3cd;
+    border-radius: 12px;
+}
+
+main .main_section .review-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    max-width: 760px;
+    padding: 1.5rem;
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+}
+
+main .main_section .review-card__head {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+}
+
+main .main_section .review-card__avatar {
+    width: 44px;
+    height: 44px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid var(--accent-color);
+    box-shadow: 0 0 0 1px var(--line);
+}
+
+main .main_section .review-card__name {
+    margin: 0;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+main .main_section .review-card__hint {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--muted);
+}
+
+/* Stars: radios in reverse order so ~ can highlight "this and below" */
+main .main_section .rate {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 1rem;
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+main .main_section .rate legend {
+    float: left;
+    width: 100%;
+    margin-bottom: 0.35rem;
+    padding: 0;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+main .main_section .rate__stars {
+    display: inline-flex;
+    flex-direction: row-reverse;
+    gap: 0.15rem;
+}
+
+main .main_section .rate__stars input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+main .main_section .rate__stars label {
+    font-size: 1.75rem;
+    line-height: 1;
+    color: color-mix(in srgb, var(--primary-color) 18%, transparent);
+    cursor: pointer;
+    transition: color 0.12s, transform 0.12s;
+}
+
+main .main_section .rate__stars label:hover,
+main .main_section .rate__stars label:hover ~ label,
+main .main_section .rate__stars input:checked ~ label {
+    color: #e0a526;
+}
+
+main .main_section .rate__stars label:hover {
+    transform: scale(1.12);
+}
+
+main .main_section .rate__stars input:focus-visible + label {
+    outline: 2px solid var(--secondary-color);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+main .main_section .rate__label {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--secondary-color);
+}
+
+main .main_section .review-card__label {
+    margin-bottom: -0.45rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+main .main_section .review-card textarea {
+    width: 100%;
+    min-height: 130px;
+    padding: 0.9rem 1rem;
+    font: inherit;
+    line-height: 1.55;
+    color: var(--primary-color);
+    background: var(--accent-color);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    resize: vertical;
+}
+
+main .main_section .review-card textarea:focus {
+    outline: none;
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--secondary-color) 14%, transparent);
+}
+
+main .main_section .review-card__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+main .main_section .review-card__count {
+    font-size: 0.82rem;
+    color: var(--muted);
+}
+
+main .main_section .review-submit {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    font: inherit;
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--accent-color);
+    background: var(--primary-color);
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.12s;
+}
+
+main .main_section .review-submit:hover {
+    background: var(--secondary-color);
+    transform: translateY(-1px);
+}
+
+main .main_section .review-error {
+    margin: -0.4rem 0 0;
+    font-size: 0.85rem;
+    color: #b03a2e;
+}
+
+/* Summary + list */
+main .main_section .reviews-summary {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+}
+
+main .main_section .reviews-summary__score {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--primary-color);
+}
+
+main .main_section .reviews-summary__stars,
+main .main_section .review-item .star-rating {
+    color: #e0a526;
+}
+
+main .main_section .reviews-summary__count {
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+main .main_section .review-item {
+    margin-bottom: 0.9rem;
+    padding: 1.1rem 1.25rem;
+    background: var(--accent-color);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+}
+
+main .main_section .review-item .review-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+main .main_section .review-item .review-details {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+main .main_section .review-item .profile_image {
+    width: 42px;
+    height: 42px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+main .main_section .review-item .reviewer-name {
+    margin: 0 0 0.15rem;
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+main .main_section .review-item .star-rating {
+    display: flex;
+    align-items: center;
+    gap: 0.15rem;
+    font-size: 0.85rem;
+}
+
+main .main_section .review-item .star-rating span {
+    display: none;
+}
+
+main .main_section .review-item .review-date {
+    font-size: 0.82rem;
+    white-space: nowrap;
+    color: var(--muted);
+}
+
+main .main_section .review-item p,
+main .main_section .review-item .review-text {
+    margin: 0.75rem 0 0;
+    line-height: 1.6;
+    color: color-mix(in srgb, var(--primary-color) 88%, transparent);
+}

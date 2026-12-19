@@ -219,32 +219,47 @@
 
                         @auth
                             @if (session('success'))
-                                <div class="alert alert-success">{{ session('success') }}</div>
+                                <div class="review-flash" role="status">
+                                    <i class="fa-solid fa-circle-check"></i> Thanks! Your review is posted below.
+                                </div>
                             @endif
-                            <div class="review-container">
 
-                                <form method="POST" action="{{ route('books.reviews.submit', ['book' => $book->book_id]) }}">
-                                    @csrf
-                                    <!-- Rating system with stars -->
-                                    {{-- <label for="rating">Rating</label> --}}
-                                    <div id="star-rating" class="star-rating">
-                                        <!-- Empty stars will be filled on click -->
-                                        <span class="star" data-value="1">&#9734;</span>
-                                        <span class="star" data-value="2">&#9734;</span>
-                                        <span class="star" data-value="3">&#9734;</span>
-                                        <span class="star" data-value="4">&#9734;</span>
-                                        <span class="star" data-value="5">&#9734;</span>
+                            <form class="review-card" method="POST" action="{{ route('books.reviews.submit', ['book' => $book->book_id]) }}">
+                                @csrf
+                                <div class="review-card__head">
+                                    @php
+                                        $me = Auth::user();
+                                        $pp = $me->profile_picture_path;
+                                    @endphp
+                                    <img class="review-card__avatar" src="{{ filter_var($pp, FILTER_VALIDATE_URL) ? $pp : asset($pp) }}" alt="">
+                                    <div>
+                                        <p class="review-card__name">{{ $me->username }}</p>
+                                        <p class="review-card__hint">Reviewing <em>{{ $book->main_title }}</em></p>
                                     </div>
+                                </div>
 
-                                    <!-- Hidden input to store the selected rating -->
-                                    <input type="hidden" id="rating" name="rating" value="" required>
+                                <fieldset class="rate">
+                                    <legend>Your rating</legend>
+                                    <div class="rate__stars">
+                                        @for ($i = 5; $i >= 1; $i--)
+                                            <input type="radio" id="rate-{{ $i }}" name="rating" value="{{ $i }}" @checked(old('rating') == $i) required>
+                                            <label for="rate-{{ $i }}" title="{{ $i }} {{ Str::plural('star', $i) }}"><i class="fa-solid fa-star"></i></label>
+                                        @endfor
+                                    </div>
+                                    <span class="rate__label" data-default="Tap a star">Tap a star</span>
+                                </fieldset>
+                                @error('rating') <p class="review-error">Please pick a star rating.</p> @enderror
 
-                                    {{-- <label for="review">Review</label> --}}
-                                    <textarea id="review" name="review" required></textarea>
+                                <label class="review-card__label" for="review">Your review</label>
+                                <textarea id="review" name="review" rows="5" maxlength="2000" required
+                                    placeholder="What did you like or dislike? Would you recommend it?">{{ old('review') }}</textarea>
+                                @error('review') <p class="review-error">{{ $message }}</p> @enderror
 
-                                    <button type="submit" class="btn btn-primary">Submit Review</button>
-                                </form>
-                            </div>
+                                <div class="review-card__foot">
+                                    <span class="review-card__count"><span id="review-count">0</span> / 2000</span>
+                                    <button type="submit" class="review-submit"><i class="fa-solid fa-paper-plane"></i> Post review</button>
+                                </div>
+                            </form>
                         @else
                             <div class="empty-card">
                                 <div class="empty-icon"><i class="fa-regular fa-pen-to-square"></i></div>
@@ -267,6 +282,18 @@
                     {{-- CUSTOMER REVIEWS ----------------------- --}}
                     <div class="reviews">
                         <h2>Reader Reviews</h2>
+                        @if ($reviews && $reviews->count() > 0)
+                            @php $avg = round($reviews->avg('rating_score'), 1); @endphp
+                            <div class="reviews-summary">
+                                <span class="reviews-summary__score">{{ number_format($avg, 1) }}</span>
+                                <span class="reviews-summary__stars">
+                                    @for ($i = 1; $i <= 5; $i++)
+                                        <i class="{{ $i <= round($avg) ? 'fa-solid' : 'fa-regular' }} fa-star"></i>
+                                    @endfor
+                                </span>
+                                <span class="reviews-summary__count">{{ $reviews->count() }} {{ Str::plural('review', $reviews->count()) }}</span>
+                            </div>
+                        @endif
 
                         @if ($reviews && $reviews->count() > 0)
                             @foreach ($book->reviews->sortByDesc('created_at') as $review)
@@ -307,7 +334,7 @@
                                         {{-- REVIEW DATE --}}
                                         <div class="review-date">
                                             @if ($review->created_at)
-                                                {{ \Carbon\Carbon::parse($review->created_at)->format('d F Y h:m a') }}
+                                                <span title="{{ \Carbon\Carbon::parse($review->created_at)->format('j F Y, g:i a') }}">{{ \Carbon\Carbon::parse($review->created_at)->diffForHumans() }}</span>
                                             @else
                                                 <p>No date available</p>
                                             @endif
@@ -369,46 +396,6 @@
         });
     </script>
 
-    {{-- Script to submit review --}}
-    {{-- TODO: still needs to be linked to the database --}}
-    <script>
-        const submitButton = document.getElementById('submit-review');
-        const reviewText = document.getElementById('review-text');
-        const starRatingInputs = document.querySelectorAll('input[name="rating"]');
-
-        submitButton.addEventListener('click', () => {
-            let rating = 0;
-            starRatingInputs.forEach(input => {
-                if (input.checked) {
-                    rating = parseInt(input.value);
-                }
-            });
-
-            const reviewContent = reviewText.value.trim();
-
-            if (rating === 0) {
-                alert('Please select a star rating.');
-                return;
-            }
-
-            if (reviewContent === '') {
-                alert('Please write a review.');
-                return;
-            }
-
-            // Here, you would typically send the data to a server
-            console.log('Rating:', rating);
-            console.log('Review:', reviewContent);
-            alert('Thank you for your review!'); // Simple feedback
-
-            // Clear the form after submission (optional)
-            starRatingInputs.forEach(input => {
-                input.checked = false;
-            });
-            reviewText.value = '';
-        });
-    </script>
-
     {{-- SCRIPT TO BORROW BOOK --}}
     <script>
         function borrowBook() {
@@ -420,51 +407,36 @@
             document.getElementById('downloadButton').style.display = 'inline-block';
         }
     </script>
-
-    {{-- SCRIPT FOR REVIEWS --}}
+    {{-- REVIEW FORM: rating words + character count --}}
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const stars = document.querySelectorAll('#star-rating .star');
-            const ratingInput = document.getElementById('rating');
-
-            stars.forEach(star => {
-                star.addEventListener('click', function() {
-                    const value = this.getAttribute('data-value');
-                    ratingInput.value = value; // Update the hidden input with the selected rating
-
-                    // Update the star display (add filled stars)
-                    stars.forEach(star => {
-                        star.innerHTML = '&#9734;'; // Empty star by default
-                        if (star.getAttribute('data-value') <= value) {
-                            star.innerHTML = '&#9733;'; // Filled star
-                        }
-                    });
+        (function () {
+            const words = ['', 'Didn’t like it', 'It was okay', 'Liked it', 'Really liked it', 'Loved it'];
+            const label = document.querySelector('.rate__label');
+            const inputs = document.querySelectorAll('.rate input');
+            const labels = document.querySelectorAll('.rate__stars label');
+            if (label) {
+                const current = () => {
+                    const c = document.querySelector('.rate input:checked');
+                    return c ? words[c.value] : label.dataset.default;
+                };
+                inputs.forEach((i) => i.addEventListener('change', () => (label.textContent = current())));
+                labels.forEach((l) => {
+                    const v = document.getElementById(l.htmlFor).value;
+                    l.addEventListener('mouseenter', () => (label.textContent = words[v]));
+                    l.addEventListener('mouseleave', () => (label.textContent = current()));
                 });
-
-                // Optional: hover effect to show the rating preview
-                star.addEventListener('mouseover', function() {
-                    const value = this.getAttribute('data-value');
-                    stars.forEach(star => {
-                        star.innerHTML = '&#9734;';
-                        if (star.getAttribute('data-value') <= value) {
-                            star.innerHTML = '&#9733;';
-                        }
-                    });
-                });
-
-                // Reset the stars when mouse leaves
-                star.addEventListener('mouseout', function() {
-                    const value = ratingInput.value;
-                    stars.forEach(star => {
-                        star.innerHTML = '&#9734;';
-                        if (star.getAttribute('data-value') <= value) {
-                            star.innerHTML = '&#9733;';
-                        }
-                    });
-                });
-            });
-        });
+                label.textContent = current();
+            }
+            const ta = document.getElementById('review');
+            const count = document.getElementById('review-count');
+            if (ta && count) {
+                const upd = () => (count.textContent = ta.value.length);
+                ta.addEventListener('input', upd);
+                upd();
+            }
+        })();
     </script>
+
 </body>
 
 </html>
