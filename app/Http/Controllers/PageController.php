@@ -24,9 +24,9 @@ class PageController extends Controller
     //HOMEPAGE
     public function home()
     {
-        $trending_books = Book::orderByDesc('download_count')->limit(18)->get();
-        $arts_books = Book::whereHas('subjectCategories', fn ($q) => $q->where('category', 'arts'))->orderByDesc('download_count')->limit(18)->get();
-        $fiction_books = Book::whereHas('subjectCategories', fn ($q) => $q->where('category', 'fiction'))->orderByDesc('download_count')->limit(18)->get();
+        $trending_books = Book::with('subjectCategories:subject_category.subject_cat_id')->orderByDesc('download_count')->limit(18)->get();
+        $arts_books = Book::with('subjectCategories:subject_category.subject_cat_id')->whereHas('subjectCategories', fn ($q) => $q->where('category', 'arts'))->orderByDesc('download_count')->limit(18)->get();
+        $fiction_books = Book::with('subjectCategories:subject_category.subject_cat_id')->whereHas('subjectCategories', fn ($q) => $q->where('category', 'fiction'))->orderByDesc('download_count')->limit(18)->get();
 
         return view('home', compact('trending_books', 'arts_books', 'fiction_books'));
     }
@@ -83,7 +83,7 @@ class PageController extends Controller
     //POPULAR/TRENDING BOOKS PAGE
     public function trending_books()
     {
-        $trending_books = Book::orderByDesc('download_count')->limit(24)->get();
+        $trending_books = Book::with('subjectCategories:subject_category.subject_cat_id')->orderByDesc('download_count')->limit(24)->get();
 
         return view('trending_page', compact('trending_books'));
     }
@@ -344,7 +344,7 @@ class PageController extends Controller
 
         // Get the book with its related categories and reviews, explicitly selecting slug for subjectCategories
         $book = Book::where('slug', $slug)
-            ->with(['subjectCategories:subject_cat_id,slug,subject_name', 'reviews'])
+            ->with(['subjectCategories:subject_cat_id,slug,subject_name', 'reviews.user'])
             ->firstOrFail();
 
         // Extract the reviews (required for the compact call)
@@ -365,9 +365,12 @@ class PageController extends Controller
             $query->whereIn('book_related_subjects.subject_cat_id', $subjectIds);
         })
             ->where('book_id', '!=', $book->book_id)
-            ->inRandomOrder()
-            ->limit(10)
-            ->get();
+            ->with('subjectCategories:subject_category.subject_cat_id')
+            ->orderByDesc('download_count')
+            ->limit(30)
+            ->get()
+            ->shuffle()
+            ->take(10);
 
         // Get the authenticated user
         $user = Auth::user();
