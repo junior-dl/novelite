@@ -1,0 +1,29 @@
+# Copies main to the public, read-only mirror (junior-dl/novelite) on every push.
+# Needs a repo secret MIRROR_TOKEN: a fine-grained token with Contents: read & write
+# on junior-dl/novelite only. Without it, the job skips itself.
+name: Mirror to public repo
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    env:
+      MIRROR_TOKEN: ${{ secrets.MIRROR_TOKEN }}
+    steps:
+      - name: Skip if the token isn't set yet
+        if: env.MIRROR_TOKEN == ''
+        run: echo "MIRROR_TOKEN is not set, skipping mirror."
+
+      - uses: actions/checkout@v4
+        if: env.MIRROR_TOKEN != ''
+        with:
+          fetch-depth: 0
+
+      - name: Push main to the public mirror
+        if: env.MIRROR_TOKEN != ''
+        run: |
+          git push --force "https://x-access-token:${MIRROR_TOKEN}@github.com/junior-dl/novelite.git" HEAD:main
