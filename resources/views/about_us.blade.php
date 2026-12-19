@@ -32,15 +32,19 @@
                                 @endguest
                             </div>
                         </div>
-                        <img src="{{ asset('assets/video-poster.jpg') }}" alt="" class="ab-hero__art">
+                        <div class="ab-covers" aria-hidden="true">
+                            @foreach ($covers as $i => $cover)
+                                <img src="{{ $cover->cover_file_path }}" alt="" class="ab-cover ab-cover--{{ $i + 1 }}">
+                            @endforeach
+                        </div>
                     </section>
 
                     {{-- Live numbers --}}
                     <section class="ab-stats" aria-label="NoveLite in numbers">
-                        <div class="ab-stat"><strong>{{ number_format($stats['books']) }}</strong><span>Books in the library</span></div>
-                        <div class="ab-stat"><strong>{{ number_format($stats['readers']) }}</strong><span>{{ Str::plural('Reader', $stats['readers']) }}</span></div>
-                        <div class="ab-stat"><strong>{{ number_format($stats['borrows']) }}</strong><span>Books borrowed</span></div>
-                        <div class="ab-stat"><strong>{{ number_format($stats['reviews']) }}</strong><span>{{ Str::plural('Review', $stats['reviews']) }} written</span></div>
+                        <div class="ab-stat"><strong>{{ number_format($stats['books']) }}</strong><span>free books</span></div>
+                        <div class="ab-stat"><strong>{{ $stats['genres'] }}</strong><span>genres to explore</span></div>
+                        <div class="ab-stat"><strong>{{ $stats['languages'] }}</strong><span>languages</span></div>
+                        <div class="ab-stat"><strong>₱0</strong><span>to borrow, always</span></div>
                     </section>
 
                     {{-- What / where from --}}

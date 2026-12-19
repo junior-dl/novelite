@@ -42,9 +42,8 @@ class PageController extends Controller
     {
         return [
             'books' => Book::count(),
-            'readers' => User::count(),
-            'borrows' => BorrowedBook::count(),
-            'reviews' => \App\Models\Review::count(),
+            'genres' => SubjectCategory::has('books')->count(),
+            'languages' => Book::distinct()->count('language'),
         ];
     }
 
@@ -52,7 +51,8 @@ class PageController extends Controller
     public function aboutUs()
     {
         $stats = $this->siteStats();
-        return view('about_us', compact('stats'));
+        $covers = $this->authCovers();
+        return view('about_us', compact('stats', 'covers'));
     }
 
     //LOGIN PAGE

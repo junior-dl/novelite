@@ -276,27 +276,56 @@ main .ab-actions {
     gap: 0.6rem;
 }
 
-main .ab-hero__art {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-    border-radius: 20px;
-    box-shadow: 0 24px 50px -26px color-mix(in srgb, var(--primary-color) 70%, transparent);
+/* Fanned covers instead of a big image block */
+main .ab-covers {
+    position: relative;
+    height: clamp(260px, 30vw, 380px);
 }
 
+main .ab-covers::before {
+    content: "";
+    position: absolute;
+    inset: 12% 8% 4%;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--secondary-color) 22%, transparent), transparent);
+    border-radius: 50%;
+}
+
+main .ab-cover {
+    position: absolute;
+    top: 50%;
+    width: 36%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 10px;
+    box-shadow: 0 22px 40px -18px rgba(40, 10, 30, 0.55);
+    transition: transform 0.3s ease;
+}
+
+main .ab-cover--1 { left: 8%;  transform: translateY(-46%) rotate(-10deg); z-index: 1; }
+main .ab-cover--2 { left: 32%; transform: translateY(-54%) rotate(1deg);  z-index: 3; }
+main .ab-cover--3 { left: 56%; transform: translateY(-44%) rotate(11deg); z-index: 2; }
+
+main .ab-hero:hover .ab-cover--1 { transform: translateY(-48%) rotate(-13deg) translateX(-6px); }
+main .ab-hero:hover .ab-cover--3 { transform: translateY(-46%) rotate(14deg) translateX(6px); }
+
+/* One slim strip with dividers instead of four boxes */
 main .ab-stats {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 1rem;
-    margin-bottom: 2.5rem;
+    margin-bottom: 3rem;
+    padding: 1.1rem 0;
+    border-top: 1px solid var(--pg-line);
+    border-bottom: 1px solid var(--pg-line);
 }
 
 main .ab-stat {
-    padding: 1.25rem;
+    padding: 0.4rem 1rem;
     text-align: center;
-    background: color-mix(in srgb, var(--secondary-color) 9%, var(--accent-color));
-    border: 1px solid color-mix(in srgb, var(--secondary-color) 14%, transparent);
-    border-radius: 18px;
+}
+
+main .ab-stat + .ab-stat {
+    border-left: 1px solid var(--pg-line);
 }
 
 main .ab-stat strong {
@@ -314,26 +343,24 @@ main .ab-stat span {
 main .ab-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.25rem;
+    gap: clamp(1.5rem, 4vw, 3.5rem);
     margin-bottom: 2.75rem;
 }
 
+/* Open columns, no boxes */
 main .ab-card {
-    padding: 1.6rem;
-    background: var(--accent-color);
-    border: 1px solid var(--pg-line);
-    border-radius: 18px;
+    padding: 0 0.25rem;
 }
 
 main .ab-card__icon {
     display: inline-grid;
     place-items: center;
-    width: 44px;
-    height: 44px;
-    margin-bottom: 0.9rem;
-    color: var(--accent-color);
-    background: var(--secondary-color);
-    border-radius: 12px;
+    width: 40px;
+    height: 40px;
+    margin-bottom: 0.75rem;
+    color: var(--secondary-color);
+    background: var(--pg-soft);
+    border-radius: 50%;
 }
 
 main .ab-card h2 {
@@ -535,6 +562,11 @@ main .fq-help p {
 
     main .ab-stats {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: 0.75rem;
+    }
+
+    main .ab-stat:nth-child(3) {
+        border-left: none;
     }
 
     main .fq-help {
