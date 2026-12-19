@@ -239,3 +239,32 @@ body header .sidebar button {
         padding-right: 20px !important;
     }
 }
+
+/* ================= Home details ================= */
+@media (max-width: 760px) {
+    main .section1 {
+        margin-top: 8px !important;
+    }
+
+    main .genres-section {
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+    }
+
+    main .category_page .card-container,
+    main .category_page .card-container h3,
+    main .category_page .card-container .card-author {
+        text-align: left !important;
+        align-items: stretch !important;
+    }
+}
+
+/* Dim the page behind the open menu */
+body:has(header .sidebar[style*="flex"])::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgb(20 8 16 / 0.45);
+}
