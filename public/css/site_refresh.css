@@ -619,7 +619,13 @@ main .genre-card p {
 
 /* Carousels: no more solid band, just cards */
 main .category_page {
-    margin-top: 2.5rem;
+    margin-top: 2rem;
+    padding: 1.5rem 1.5rem 0.5rem;
+    background:
+        radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--secondary-color) 16%, var(--accent-color)) 0%, transparent 60%),
+        color-mix(in srgb, var(--secondary-color) 9%, var(--accent-color));
+    border: 1px solid color-mix(in srgb, var(--secondary-color) 14%, transparent);
+    border-radius: 22px;
 }
 
 main .carousel-head {
@@ -654,7 +660,7 @@ main .see-all:hover {
 }
 
 body main .category_page .swiper {
-    padding: 0.25rem 0.25rem 2.5rem !important;
+    padding: 0.25rem 0.25rem 2.25rem !important;
     background: transparent !important;
     border-radius: 0;
 }
@@ -711,8 +717,17 @@ main .category_page .card-container h3 {
     font-size: 0.95rem !important;
     font-weight: 600;
     line-height: 1.3;
-    text-align: left;
+    text-align: left !important;
     color: var(--primary-color) !important;
+}
+
+main .category_page .card-container .card-author {
+    text-align: left !important;
+}
+
+main .category_page .card-container {
+    border-color: transparent;
+    box-shadow: 0 4px 14px -10px color-mix(in srgb, var(--primary-color) 55%, transparent);
 }
 
 /* Round floating arrows */
