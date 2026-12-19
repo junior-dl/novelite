@@ -44,7 +44,7 @@
                         <div class="ab-stat"><strong>{{ number_format($stats['books']) }}</strong><span>free books</span></div>
                         <div class="ab-stat"><strong>{{ $stats['genres'] }}</strong><span>genres to explore</span></div>
                         <div class="ab-stat"><strong>{{ $stats['languages'] }}</strong><span>languages</span></div>
-                        <div class="ab-stat"><strong>₱0</strong><span>to borrow, always</span></div>
+                        <div class="ab-stat"><strong>Free</strong><span>to borrow, always</span></div>
                     </section>
 
                     {{-- What / where from --}}
