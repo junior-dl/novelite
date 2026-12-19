@@ -39,7 +39,9 @@ UPDATE novelite.subject_category s SET keywords = v.k FROM (VALUES
 ) v(slug, k) WHERE s.slug = v.slug;
 UPDATE novelite.subject_category SET heading_only = true
   WHERE slug IN ('design','architecture','music','painting','photography','film','dance','fashion');
-CREATE OR REPLACE VIEW novelite.book_related_subjects AS
+DROP VIEW IF EXISTS novelite.book_related_subjects;
+-- Materialized: regex matching is too slow to run per request. Refresh with `php artisan novelite:refresh-subjects`.
+CREATE MATERIALIZED VIEW novelite.book_related_subjects AS
 SELECT row_number() OVER () AS id, b.id AS book_id, sc.subject_cat_id
 FROM public.books_cache b
 JOIN novelite.subject_category sc ON EXISTS (
@@ -49,13 +51,16 @@ JOIN novelite.subject_category sc ON EXISTS (
   WHERE (CASE WHEN sc.heading_only THEN split_part(subj, ' -- ', 1) ELSE subj END)
         ~* ('(^|[^[:alnum:]])' || regexp_replace(kw, '([.^$*+?()\[\]{}|\\-])', '\\\1', 'g') || '($|[^[:alnum:]])')
 );
+CREATE UNIQUE INDEX book_related_subjects_pk ON novelite.book_related_subjects (book_id, subject_cat_id);
+CREATE INDEX book_related_subjects_subject_idx ON novelite.book_related_subjects (subject_cat_id);
 SQL);
     }
 
     public function down(): void
     {
         DB::unprepared(<<<'SQL'
-CREATE OR REPLACE VIEW novelite.book_related_subjects AS
+DROP MATERIALIZED VIEW IF EXISTS novelite.book_related_subjects;
+CREATE VIEW novelite.book_related_subjects AS
 SELECT row_number() OVER () AS id, b.id AS book_id, sc.subject_cat_id
 FROM public.books_cache b JOIN novelite.subject_category sc
   ON b.subjects::text ILIKE '%' || sc.subject_name || '%';
