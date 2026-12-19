@@ -40,7 +40,7 @@
                         <div class="book-collections">
 
                             @foreach ($subject->books as $book)
-                                <a href="{{ route('bookPage', ['slug' => $book->slug]) }}??sid={{ $subject->subject_cat_id }}"
+                                <a href="{{ route('bookPage', ['slug' => $book->slug]) }}?sid={{ $subject->subject_cat_id }}"
                                     class="book-link">
                                     <div class="card-container" title="{{ $book->title }}">
                                         <div class="book-details">
@@ -48,6 +48,7 @@
                                                 alt="{{ $book->title }} cover" class="image">
 
                                             <h1>{{ $book->main_title }}</h1>
+                                            <p class="card-author">{{ $book->author }}</p>
                                         </div>
 
                                         {{-- <div class="action-buttons">

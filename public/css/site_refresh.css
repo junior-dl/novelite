@@ -1,0 +1,139 @@
+/* =========================================================
+   Site-wide refresh — book grids (collections, trending,
+   search). Same palette via the theme variables in main.css.
+   Loaded from the layout, after page stylesheets.
+   ========================================================= */
+
+:root {
+    --nl-radius: 14px;
+    --nl-soft: color-mix(in srgb, var(--secondary-color) 8%, transparent);
+    --nl-line: color-mix(in srgb, var(--primary-color) 12%, transparent);
+    --nl-muted: color-mix(in srgb, var(--primary-color) 62%, transparent);
+}
+
+/* ---------- Grid ---------- */
+main .book-collections,
+main .trending_content {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 1.5rem 1.25rem;
+    align-items: start;
+    width: 100%;
+    padding: 0;
+}
+
+main .book-collections > a,
+main .trending_content > a {
+    display: block;
+    width: auto;
+    min-width: 0;
+    margin: 0;
+    text-decoration: none;
+}
+
+/* ---------- Card ---------- */
+main .book-collections .card-container,
+main .trending_content .card-container {
+    width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: var(--accent-color);
+    border: 1px solid var(--nl-line);
+    border-radius: var(--nl-radius);
+    box-shadow: none;
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+main .book-collections a:hover .card-container,
+main .trending_content a:hover .card-container {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px -14px color-mix(in srgb, var(--primary-color) 50%, transparent);
+}
+
+main .book-collections .book-details,
+main .trending_content .book-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    width: 100%;
+    height: auto;
+    padding: 0;
+}
+
+main .book-collections .book-details .image,
+main .trending_content .book-details .image {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2 / 3;
+    object-fit: contain;
+    margin: 0;
+    background: var(--nl-soft);
+    border: none;
+    border-radius: 0;
+}
+
+main .book-collections .book-details h1,
+main .trending_content .book-details h1 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin: 0;
+    padding: 0.75rem 0.9rem 0.15rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.3;
+    text-align: left;
+    color: var(--primary-color);
+}
+
+main .book-collections a:hover h1,
+main .trending_content a:hover h1 {
+    color: var(--secondary-color);
+    text-decoration: none;
+}
+
+main .card-author {
+    overflow: hidden;
+    margin: 0;
+    padding: 0 0.9rem 0.85rem;
+    font-size: 0.82rem;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    text-align: left;
+    color: var(--nl-muted);
+}
+
+/* ---------- Page headings & breadcrumbs ---------- */
+main .breadcrumbs {
+    font-size: 0.95rem;
+}
+
+main .breadcrumbs a {
+    color: var(--secondary-color);
+    text-decoration: none;
+}
+
+main .breadcrumbs a:hover {
+    text-decoration: underline;
+}
+
+/* ---------- Empty results ---------- */
+main .no-results {
+    padding: 2rem;
+    text-align: center;
+    color: var(--nl-muted);
+    border: 1px dashed var(--nl-line);
+    border-radius: var(--nl-radius);
+}
+
+@media (max-width: 520px) {
+    main .book-collections,
+    main .trending_content {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem 0.75rem;
+    }
+}

@@ -40,9 +40,10 @@
                             <div class="card-container" title="{{ $book->title }}">
                                 <div class="book-details">
                                     <img src="{{ Str::startsWith($book->cover_file_path, ['http://', 'https://']) ? $book->cover_file_path : asset('storage/books/' . $book->cover_file_path) }}"
-                                        alt=" cover" class="image">
+                                        alt="{{ $book->title }} cover" class="image">
 
                                         <h1>{{ $book->main_title }}</h1>
+                                            <p class="card-author">{{ $book->author }}</p>
                                     </div>
                                     
                                     <!-- <div class="action-buttons">

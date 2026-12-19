@@ -11,6 +11,7 @@
 
     <link href="/css/main.css" rel="stylesheet">
     <link href="/css/fonts.css" rel="stylesheet">
+    <link href="/css/site_refresh.css" rel="stylesheet">
 </head>
 
 @php
