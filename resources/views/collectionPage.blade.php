@@ -47,7 +47,7 @@
                                             <img src="{{ Str::startsWith($book->cover_file_path, ['http://', 'https://']) ? $book->cover_file_path : asset('storage/books/' . $book->cover_file_path) }}"
                                                 alt="{{ $book->title }} cover" class="image">
 
-                                            <h1>{{ $book->title }}</h1>
+                                            <h1>{{ $book->main_title }}</h1>
                                         </div>
 
                                         {{-- <div class="action-buttons">

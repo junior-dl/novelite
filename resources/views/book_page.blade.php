@@ -39,7 +39,7 @@
                     @else
                         <span>Subject not Found</span>
                     @endif
-                    <span> / {{ $book->title }}</span>
+                    <span> / </span><span class="breadcrumb-current" title="{{ $book->title }}">{{ $book->main_title }}</span>
                 </div>
 
                 {{-- MAIN SECTION ------------------------- --}}
@@ -53,7 +53,10 @@
 
                         {{-- BOOK DETAILS ------------------ --}}
                         <div class="book_details">
-                            <h1 class="book-title">{{ $book->title }}</h1>
+                            <h1 class="book-title">{{ $book->main_title }}</h1>
+                            @if ($book->subtitle)
+                                <p class="book-subtitle">{{ $book->subtitle }}</p>
+                            @endif
                             <div class="author">by <span class="authorName">{{ $book->author }}</span></div>
 
                             {{-- PRODUCT DETAILS ---------- --}}
@@ -186,7 +189,7 @@
                                                 <img src="{{ Str::startsWith($recommendedBook->cover_file_path, ['http://', 'https://']) ? $recommendedBook->cover_file_path : asset('storage/books/' . $recommendedBook->cover_file_path) }}"
                                                     alt="{{ $recommendedBook->title }} cover" class="card-image">
                                                 <div class="c-description">
-                                                    <h2 class="c-title">{{ $recommendedBook->title }}</h2>
+                                                    <h2 class="c-title">{{ $recommendedBook->main_title }}</h2>
                                                     <p class="c-author">{{ $recommendedBook->author }}</p>
                                                 </div>
                                             </a>

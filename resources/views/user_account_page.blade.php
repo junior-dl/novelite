@@ -177,7 +177,7 @@
                                     </div>
                                     <div class="details">
                                         <div class="book_details">
-                                            <p class="title">{{ $toRead->book->title }}</p>
+                                            <p class="title">{{ $toRead->book->main_title }}</p>
                                             <p class="author">{{ $toRead->book->author }}</p>
                                         </div>
                                         {{-- <button>Borrow</button> --}}
@@ -199,7 +199,7 @@
                                     <img src="{{ asset($borrowed->book->cover_file_path) }}" alt="">
                                 </div>
                                 <div class="details">
-                                    <p class="title">{{ $borrowed->book->title }}</p>
+                                    <p class="title">{{ $borrowed->book->main_title }}</p>
                                     <p class="author">{{ $borrowed->book->author }}</p>
                                 </div>
                             </div>

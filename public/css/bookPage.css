@@ -407,3 +407,11 @@
     white-space: pre-wrap; /* Preserve whitespace and wrap */
     padding-left: 50px;
 }
+
+/* Long Gutenberg titles: one-line breadcrumb + subtitle under the heading */
+.breadcrumbs { display: flex; align-items: baseline; flex-wrap: nowrap; gap: 0.35em; min-width: 0; }
+.breadcrumbs > * { flex-shrink: 0; }
+.breadcrumbs .breadcrumb-current {
+    flex-shrink: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.book-subtitle { margin-top: 0.25rem; font-size: 1rem; line-height: 1.4; opacity: 0.75; }

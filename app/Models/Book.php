@@ -66,6 +66,18 @@ class Book extends Model
     {
         return $this->belongsToMany(SubjectCategory::class, 'book_related_subjects', 'book_id', 'subject_cat_id');
     }
+    /** Gutenberg titles pack series/subtitles in; show the part before the first ":" or ";". */
+    public function getMainTitleAttribute(): string
+    {
+        return trim(preg_split('/\s*[:;]\s+/', $this->title ?? '', 2)[0]);
+    }
+
+    public function getSubtitleAttribute(): ?string
+    {
+        $parts = preg_split('/\s*[:;]\s+/', $this->title ?? '', 2);
+        return isset($parts[1]) ? trim($parts[1]) : null;
+    }
+
     public function reviews(): HasMany
     {
         return $this->hasMany(Review::class, 'book_id', 'book_id');

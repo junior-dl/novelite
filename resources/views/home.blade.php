@@ -106,7 +106,7 @@
                                         <div class="card-container" title ="{{ $book->title }}">
                                             <img src="{{ Str::startsWith($book->cover_file_path, ['http://', 'https://']) ? $book->cover_file_path : asset('storage/books/' . $book->cover_file_path) }}"
                                             alt=" cover">
-                                            <h3>{{ $book->title }}</h3>
+                                            <h3>{{ $book->main_title }}</h3>
                                         </div>
                                     </a>
                                 </div>
@@ -128,7 +128,7 @@
                                             <div class="card-container" title ="{{ $book->title }}">
                                                 <img src="{{ Str::startsWith($book->cover_file_path, ['http://', 'https://']) ? $book->cover_file_path : asset('storage/books/' . $book->cover_file_path) }}"
                                                 alt=" cover">
-                                                <h3>{{ $book->title }}</h3>
+                                                <h3>{{ $book->main_title }}</h3>
                                             </div>
                                         </a>
                                     </div>
@@ -150,7 +150,7 @@
                                             <div class="card-container" title ="{{ $book->title }}">
                                                 <img src="{{ Str::startsWith($book->cover_file_path, ['http://', 'https://']) ? $book->cover_file_path : asset('storage/books/' . $book->cover_file_path) }}"
                                                 alt=" cover">
-                                                <h3>{{ $book->title }}</h3>
+                                                <h3>{{ $book->main_title }}</h3>
                                             </div>
                                         </a>
                                     </div>
