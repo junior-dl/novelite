@@ -54,7 +54,7 @@
                             <h2>Our mission</h2>
                             <p>Make classic literature easy to find and pleasant to read, with no paywalls and no clutter.</p>
                             <ul>
-                                <li>Every book is free to borrow and download</li>
+                                <li>Public-domain classics, free to borrow and download</li>
                                 <li>Simple genres instead of library jargon</li>
                                 <li>Reviews from real readers, not algorithms</li>
                             </ul>
@@ -62,7 +62,7 @@
                         <article class="ab-card">
                             <span class="ab-card__icon"><i class="fa-solid fa-scroll"></i></span>
                             <h2>Where the books come from</h2>
-                            <p>NoveLite shares its catalogue with <strong>Bookverse</strong>, our sister reading app. Book details are gathered from <a href="https://www.gutenberg.org" target="_blank" rel="noopener">Project Gutenberg</a>, Open Library and Google Books, and the collection grows as readers there discover new titles.</p>
+                            <p>NoveLite started out with books from <a href="https://www.gutenberg.org" target="_blank" rel="noopener">Project Gutenberg</a> only. The library has since grown, with book details now drawn from Open Library and Google Books as well.</p>
                             <p>Free downloads come from Project Gutenberg and the Internet Archive. A few listed books are still under copyright, so you can read about them, save them and review them, but not borrow them.</p>
                             <p>Missing something? <a href="{{ route('request_book') }}">Request a book</a> and we'll look for it.</p>
                         </article>
@@ -71,7 +71,7 @@
                     {{-- Team --}}
                     <section class="ab-team">
                         <h2>The team</h2>
-                        <p class="ab-team__sub">NoveLite started as our school project (CCS8). We've kept improving it since.</p>
+                        <p class="ab-team__sub">NoveLite started as our school project. We've kept improving it since.</p>
                         <div class="ab-team__grid">
                             @foreach ([
                                 ['Jon Patric Garganian', 'Team lead', 'profile1.jpg'],
