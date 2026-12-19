@@ -268,3 +268,20 @@ body:has(header .sidebar[style*="flex"])::after {
     z-index: 999;
     background: rgb(20 8 16 / 0.45);
 }
+
+/* Old responsive sheet pins the Borrow button to 5rem, clipping its label */
+main .main_section .actions .btn.borrow-btn,
+main .main_section .actions .btn.download-btn,
+main .main_section .actions .btn.unavailable-btn {
+    width: auto !important;
+    min-width: 0 !important;
+    white-space: nowrap;
+    border: 0 !important;
+}
+
+@media (max-width: 960px) {
+    body header .container {
+        padding-left: 18px !important;
+        padding-right: 12px !important;
+    }
+}
