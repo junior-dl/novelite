@@ -286,3 +286,20 @@ body header .sidebar .dropdown_container > p {
     cursor: pointer;
     user-select: none;
 }
+
+/* Sub-menu inside the slide-out menu: flat list, not the desktop's floating card */
+body header .sidebar .bb_dropdown,
+body header .sidebar .bb_dropdown ul {
+    position: static !important;
+    width: 100% !important;
+    transform: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    padding-top: 0 !important;
+}
+
+body header .sidebar .bb_dropdown li {
+    background: transparent !important;
+}
