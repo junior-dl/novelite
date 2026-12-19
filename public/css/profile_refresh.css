@@ -56,7 +56,12 @@ main .pf-hero {
         radial-gradient(110% 160% at 0% 0%, color-mix(in srgb, var(--secondary-color) 16%, var(--accent-color)) 0%, transparent 60%),
         color-mix(in srgb, var(--secondary-color) 9%, var(--accent-color));
     border: 1px solid color-mix(in srgb, var(--secondary-color) 14%, transparent);
-    border-radius: 22px;
+    /* follow the white panel's 120px top-right curve (panel padding ≈ 30px) */
+    border-radius: 22px 92px 22px 22px;
+}
+
+@media (max-width: 1024px) {
+    main .pf-hero { border-radius: 22px; }
 }
 
 main .pf-avatar {
