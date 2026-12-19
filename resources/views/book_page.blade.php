@@ -213,6 +213,7 @@
                         </div>
                     @endif
 
+                    <div class="reviews-row">
                     {{-- RATINGS AND REVIEW --------------------- --}}
                     <div class="review-form mt-5">
                         <h2>Leave a Review</h2>
@@ -362,6 +363,7 @@
                             </div>
                         @endif
                     </div>
+                    </div>{{-- /reviews-row --}}
                 </div>
             </div>
         </main>

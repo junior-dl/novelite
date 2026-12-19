@@ -899,3 +899,38 @@ main .main_section .review-item .review-text {
     line-height: 1.6;
     color: color-mix(in srgb, var(--primary-color) 88%, transparent);
 }
+
+/* Review form + reviews side by side on wide screens */
+main .main_section .reviews-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 3vw, 3rem);
+    align-items: start;
+}
+
+main .main_section .reviews-row > .review-form,
+main .main_section .reviews-row > .reviews {
+    margin-top: 0 !important;
+    margin-bottom: 2.75rem;
+}
+
+main .main_section .reviews-row .review-card {
+    max-width: none;
+}
+
+main .main_section .reviews-row .reviews {
+    max-height: 640px;
+    overflow: auto;
+    padding-right: 0.25rem;
+}
+
+@media (max-width: 1000px) {
+    main .main_section .reviews-row {
+        grid-template-columns: 1fr;
+    }
+
+    main .main_section .reviews-row .reviews {
+        max-height: none;
+        overflow: visible;
+    }
+}
