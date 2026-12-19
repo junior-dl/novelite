@@ -905,13 +905,46 @@ main .main_section .reviews-row {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: clamp(1.5rem, 3vw, 3rem);
-    align-items: start;
+    align-items: stretch;
+    margin-bottom: 2.75rem;
+}
+
+/* Both columns: heading on top, card fills the rest so the two line up */
+main .main_section .reviews-row > .review-form,
+main .main_section .reviews-row > .reviews {
+    display: flex;
+    flex-direction: column;
+}
+
+main .main_section .reviews-row > .review-form > .review-card,
+main .main_section .reviews-row > .review-form > .empty-card,
+main .main_section .reviews-row > .reviews > .empty-card {
+    flex: 1;
+}
+
+/* Empty "No reviews yet" becomes a centred panel the height of the form */
+main .main_section .reviews-row > .reviews > .empty-card--quiet {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    padding: 2.5rem 2rem;
+}
+
+main .main_section .reviews-row > .reviews > .empty-card--quiet .empty-icon {
+    width: 64px;
+    height: 64px;
+    font-size: 1.5rem;
+}
+
+main .main_section .reviews-row > .reviews > .empty-card--quiet .empty-text {
+    flex: 0 0 auto;
+    max-width: 34ch;
 }
 
 main .main_section .reviews-row > .review-form,
 main .main_section .reviews-row > .reviews {
     margin-top: 0 !important;
-    margin-bottom: 2.75rem;
+    margin-bottom: 0;
 }
 
 main .main_section .reviews-row .review-card {
