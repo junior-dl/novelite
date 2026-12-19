@@ -304,7 +304,8 @@ main .main_section .recommendations .card-image {
     display: block;
     width: 100%;
     width: 100% !important;
-    aspect-ratio: 2 / 3;
+    height: auto !important;
+    aspect-ratio: 20 / 21;
     object-fit: cover;
     object-position: top center;
     background: var(--soft);
