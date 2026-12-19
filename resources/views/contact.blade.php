@@ -3,134 +3,120 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <meta name="csrf-token" content="{{ csrf_token() }}">
-    <link href="/css/contact.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
     <title>Contact Us | NoveLite</title>
-
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link href="/css/auth_refresh.css" rel="stylesheet">
+    <link href="/css/pages_refresh.css" rel="stylesheet">
 </head>
 <body>
     @extends('layouts.layout')
-
     @section('content')
-        <main class="contact-us-page">
+        <main>
             <div class="container">
-                <nav aria-label="Breadcrumb" class="breadcrumbs">
-                    <ol>
-                        <li><a href="/">Home</a></li>
-                        <span>/</span>
-                        <li aria-current="page">Contact Us</li>
-                    </ol>
-                </nav>
+                <div class="breadcrumbs">
+                    <a href="{{ route('home') }}">Home</a>
+                    <span> / </span>
+                    <span class="breadcrumb-current">Contact Us</span>
+                </div>
 
-                <div class="main_section">
-                    <div class="header">
-                        <h1>Connect with Novelite!</h1>
-                        <p>We're here to listen and provide the support you need. Reach out to us through any of the following ways!</p>
+                <div class="main_section pg">
+                    <header class="pg-head">
+                        <h1>Get in touch</h1>
+                        <p>Questions, feedback or a bug to report? Pick the quickest route below.</p>
+                    </header>
+
+                    {{-- Quick routes (all real, on-site) --}}
+                    <div class="pg-routes">
+                        <a href="{{ route('faq') }}" class="pg-route">
+                            <span class="pg-route__icon"><i class="fa-solid fa-circle-question"></i></span>
+                            <span>
+                                <strong>Check the FAQs</strong>
+                                <small>Accounts, borrowing, downloads and more</small>
+                            </span>
+                            <i class="fa-solid fa-arrow-right pg-route__arrow"></i>
+                        </a>
+                        <a href="{{ route('request_book') }}" class="pg-route">
+                            <span class="pg-route__icon"><i class="fa-solid fa-book-medical"></i></span>
+                            <span>
+                                <strong>Request a book</strong>
+                                <small>Ask us to add a title to the library</small>
+                            </span>
+                            <i class="fa-solid fa-arrow-right pg-route__arrow"></i>
+                        </a>
+                        <a href="#message" class="pg-route">
+                            <span class="pg-route__icon"><i class="fa-solid fa-paper-plane"></i></span>
+                            <span>
+                                <strong>Send a message</strong>
+                                <small>Anything else, we read every one</small>
+                            </span>
+                            <i class="fa-solid fa-arrow-down pg-route__arrow"></i>
+                        </a>
                     </div>
 
-                    <div class="contact-section">
-                        <!-- Slider main container -->
-                        <div class="swiper contact-swiper">
-                            <!-- Additional required wrapper -->
-                            <div class="swiper-wrapper">
-                                <!-- Slides -->
-                                <div class="swiper-slide">
-                                    <div class="contact-method">
-                                        <h2>Email us</h2>
-                                        <p>For inquiries, feedback, or just to say hello, our inbox is always open for you.</p>
-                                        <button id="email_button" class="btn" onclick="window.location.href='mailto:info@NoveLite.com'">info@NoveLite.com</button>
-                                    </div>
-                                </div>
-                                
-                                <div class="swiper-slide">
-                                    <div class="contact-method">
-                                        <h2>Call us Anytime!</h2>
-                                        <p>Questions or concerns? Our dedicated support team is available 24/7.</p>
-                                        <button id="phone_button" class="btn" onclick="window.location.href='tel:{{ config('app.contact_phone') }}'">+639*********</button>
-                                    </div>
-                                </div>
-                                
-                                <div class="swiper-slide">
-                                    <div class="contact-method">
-                                        <h2>Stay In The Loop</h2>
-                                        <p>Follow us on social media for updates, news, and community engagement.</p>
-                                        <button id="facebook" class="soc-btn" onclick="window.location.href='https://www.facebook.com/NoveLite'">Facebook</button>
-                                        <button id="instagram" class="soc-btn" onclick="window.location.href='https://www.instagram.com/NoveLite'">Instagram</button>
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- If we need pagination -->
-                            <div class="swiper-pagination"></div>
-                            
-                            <!-- If we need navigation buttons -->
-                            <div class="swiper-button-next"></div>
-                            <div class="swiper-button-prev"></div>
-                        </div>
-                    </div>
-
-                    <div class="help-section">
-                        <div class="help-section-header">
-                            <h2>We're here to help!</h2>
-                            <p>Have questions, need support, or just want to share some feedback? We value your input and are here to assist you. Reach out to us, and we'll get back to you promptly.</p>
+                    {{-- Message form --}}
+                    <section class="pg-form" id="message">
+                        <div class="pg-form__intro">
+                            <h2>Send us a message</h2>
+                            <p>We'll reply to the email you give us. Usually within a few days.</p>
                         </div>
 
-                        <form id="contactForm">
-                            <div class="form-group">
-                                <label for="name">Your Name</label>
-                                <input type="text" id="name" name="name" placeholder="John Doe" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="email">Email Address</label>
-                                <input type="email" id="email" name="email" placeholder="your@email.com" required>
-                            </div>
-                            <div class="form-group full-width">
-                                <label for="subject">Subject</label>
-                                <input type="text" id="subject" name="subject" placeholder="Regarding my order" required>
-                            </div>
-                            <div class="form-group full-width">
-                                <label for="message">Message</label>
-                                <textarea id="message" name="message" placeholder="How can we help you?" required></textarea>
-                            </div>
-                            <button type="submit" class="send-btn">Send Message</button>
-                        </form>
-                    </div>
+                        <div class="auth-form pg-form__body">
+                            @if (session('success'))
+                                <div class="rq-success" role="status">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    <span>{{ session('success') }}</span>
+                                </div>
+                            @endif
+
+                            <form method="POST" action="{{ route('contact.send') }}#message" novalidate>
+                                @csrf
+                                <div class="auth-row">
+                                    <div class="auth-field">
+                                        <label for="name">Your name</label>
+                                        <div class="auth-input @error('name') has-error @enderror">
+                                            <i class="fa-regular fa-user"></i>
+                                            <input id="name" type="text" name="name" value="{{ old('name', Auth::user()->username ?? '') }}" placeholder="Your name" required>
+                                        </div>
+                                        @error('name') <p class="auth-error">{{ $message }}</p> @enderror
+                                    </div>
+                                    <div class="auth-field">
+                                        <label for="email">Email</label>
+                                        <div class="auth-input @error('email') has-error @enderror">
+                                            <i class="fa-regular fa-envelope"></i>
+                                            <input id="email" type="email" name="email" value="{{ old('email', Auth::user()->email ?? '') }}" placeholder="you@example.com" required>
+                                        </div>
+                                        @error('email') <p class="auth-error">{{ $message }}</p> @enderror
+                                    </div>
+                                </div>
+
+                                <div class="auth-field">
+                                    <label for="subject">Subject</label>
+                                    <div class="auth-input @error('subject') has-error @enderror">
+                                        <i class="fa-solid fa-tag"></i>
+                                        <input id="subject" type="text" name="subject" value="{{ old('subject') }}" list="pg-subjects" placeholder="What's it about?" required>
+                                        <datalist id="pg-subjects">
+                                            <option value="Feedback">
+                                            <option value="Problem with my account">
+                                            <option value="A book won't download">
+                                            <option value="Report a bug">
+                                        </datalist>
+                                    </div>
+                                    @error('subject') <p class="auth-error">{{ $message }}</p> @enderror
+                                </div>
+
+                                <div class="auth-field">
+                                    <label for="message">Message</label>
+                                    <textarea id="message" name="message" rows="5" class="rq-textarea" placeholder="How can we help?" required>{{ old('message') }}</textarea>
+                                    @error('message') <p class="auth-error">{{ $message }}</p> @enderror
+                                </div>
+
+                                <button type="submit" class="auth-submit"><i class="fa-solid fa-paper-plane"></i> Send message</button>
+                            </form>
+                        </div>
+                    </section>
                 </div>
             </div>
         </main>
     @endsection
-
-    <!-- Scripts -->
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-    <script>
-    document.addEventListener("DOMContentLoaded", function() {
-        const contactSwiper = new Swiper('.contact-swiper', {
-            slidesPerView: 1,
-            spaceBetween: 20,
-            navigation: {
-                nextEl: '.swiper-button-next',
-                prevEl: '.swiper-button-prev',
-            },
-            pagination: {
-                el: '.swiper-pagination',
-                clickable: true,
-            },
-            breakpoints: {
-                640: {
-                    slidesPerView: 2,
-                },
-                1024: {
-                    slidesPerView: 3,
-                    spaceBetween: 30
-                }
-            },
-            a11y: {
-                prevSlideMessage: 'Previous contact method',
-                nextSlideMessage: 'Next contact method',
-            }
-        });
-    });
-    </script>
 </body>
 </html>

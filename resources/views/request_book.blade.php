@@ -1,78 +1,101 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NoveLite</title>
-
-    <link href="/css/request_book.css" rel="stylesheet" />
+    <title>Request a Book | NoveLite</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link href="/css/auth_refresh.css" rel="stylesheet">
+    <link href="/css/pages_refresh.css" rel="stylesheet">
 </head>
-
 <body>
     @extends('layouts.layout')
-
     @section('content')
         <main>
-            <div class="request_container">
-                <div class="request_section">
-                    <div class="left_side">
-                        <h1>Help Us Expand Our Collection</h1>
-                        <div class="subtext">
-                            <p>At Novel Library, we're always open to your suggestions and feedback.</p>
-                            <br />
-
-                            <p>Let us know what you'd love to read — your favorite book might be our next addition!</p>
-                        </div>
-                    </div>
-                    <div class="right_side">
-                            <h1>📚 Request a Book</h1>
-    
-                            <form method="POST" action="{{ route('book.request') }}">
-                                @csrf
-                                <label>Book Title/Name <span style="color:red;">*</span></label>
-                                <input type="text" name="title" placeholder="Book Title/Name" required />
-
-                                <label>Book Author <span style="color:red;">*</span></label>
-                                <input type="text" name="author" placeholder="Book Author" required />
-
-                                <label>Book Genre <span style="color:red;">*</span></label>
-                                <input type="text" name="genre" placeholder="Book Genre" required/>
-
-                                <label>Email Address <span style="color:red;">*</span></label>
-                                <input type="email" name="email" placeholder="Your Email Address" required />
-
-                                <label>Additional Info </label>
-                                <textarea name="info" placeholder="Additional Info" rows="4"></textarea>
-
-                                <button type="submit">Submit Request</button>
-                            </form>
+            <div class="auth-wrap">
+                <div class="auth-card">
+                    {{-- Left: why request --}}
+                    <div class="auth-side">
+                        <div class="rq-badge" aria-hidden="true"><i class="fa-solid fa-book-medical"></i></div>
+                        <h1>Help us grow the shelves</h1>
+                        <p class="auth-side__lead">Can't find a book? Tell us what you'd love to read and we'll try to add it.</p>
+                        <ul class="auth-perks">
+                            <li><i class="fa-solid fa-scroll"></i> We add public-domain titles, mostly from Project Gutenberg</li>
+                            <li><i class="fa-solid fa-magnifying-glass"></i> <span><a href="{{ route('advancedSearch') }}">Search first</a> in case it's already here</span></li>
+                            <li><i class="fa-solid fa-envelope-open-text"></i> We'll email you if it gets added</li>
+                        </ul>
                     </div>
 
-                    <!--Thank you modal after successful request -->
-                    @if (session('success'))
-                    <div id="successModal" class="modal-overlay">
-                        <div class="modal-box">
-                            <h2>Thank You!</h2>
-                            <p>{{session('success')}}</p>
-                            <button onclick="closeModal()">Close</button>
-                        </div>
+                    {{-- Right: form --}}
+                    <div class="auth-form">
+                        <h2>Request a book</h2>
+                        <p class="auth-form__sub">Fields marked <span class="rq-req">*</span> are required.</p>
+
+                        @if (session('success'))
+                            <div class="rq-success" role="status">
+                                <i class="fa-solid fa-circle-check"></i>
+                                <span>{{ session('success') }}</span>
+                            </div>
+                        @endif
+
+                        <form method="POST" action="{{ route('book.request') }}" novalidate>
+                            @csrf
+
+                            <div class="auth-field">
+                                <label for="title">Book title <span class="rq-req">*</span></label>
+                                <div class="auth-input @error('title') has-error @enderror">
+                                    <i class="fa-solid fa-book"></i>
+                                    <input id="title" type="text" name="title" value="{{ old('title') }}" placeholder="e.g. Pride and Prejudice" required>
+                                </div>
+                                @error('title') <p class="auth-error">{{ $message }}</p> @enderror
+                            </div>
+
+                            <div class="auth-row">
+                                <div class="auth-field">
+                                    <label for="author">Author <span class="rq-req">*</span></label>
+                                    <div class="auth-input @error('author') has-error @enderror">
+                                        <i class="fa-solid fa-feather"></i>
+                                        <input id="author" type="text" name="author" value="{{ old('author') }}" placeholder="e.g. Jane Austen" required>
+                                    </div>
+                                    @error('author') <p class="auth-error">{{ $message }}</p> @enderror
+                                </div>
+
+                                <div class="auth-field">
+                                    <label for="genre">Genre <span class="rq-req">*</span></label>
+                                    <div class="auth-input @error('genre') has-error @enderror">
+                                        <i class="fa-solid fa-tag"></i>
+                                        <input id="genre" type="text" name="genre" value="{{ old('genre') }}" list="rq-genres" placeholder="e.g. Romance" required>
+                                        <datalist id="rq-genres">
+                                            @foreach ($genres as $g)
+                                                <option value="{{ $g }}">
+                                            @endforeach
+                                        </datalist>
+                                    </div>
+                                    @error('genre') <p class="auth-error">{{ $message }}</p> @enderror
+                                </div>
+                            </div>
+
+                            <div class="auth-field">
+                                <label for="email">Your email <span class="rq-req">*</span></label>
+                                <div class="auth-input @error('email') has-error @enderror">
+                                    <i class="fa-regular fa-envelope"></i>
+                                    <input id="email" type="email" name="email" value="{{ old('email', Auth::user()->email ?? '') }}" placeholder="you@example.com" required>
+                                </div>
+                                @error('email') <p class="auth-error">{{ $message }}</p> @enderror
+                            </div>
+
+                            <div class="auth-field">
+                                <label for="info">Anything else? <span class="rq-optional">Optional</span></label>
+                                <textarea id="info" name="info" rows="3" class="rq-textarea"
+                                    placeholder="Edition, translation, or why you'd like it">{{ old('info') }}</textarea>
+                            </div>
+
+                            <button type="submit" class="auth-submit"><i class="fa-solid fa-paper-plane"></i> Send request</button>
+                        </form>
                     </div>
-
-                    <script>
-                        function closeModal(){
-                            document.getElementById('successModal').style.display = 'none';
-                        }
-
-                        //Auto close the modal after 5 seconds
-                        setTimeout(closeModal, 5000);
-                    </script>
-                    @endif
-
                 </div>
             </div>
         </main>
     @endsection
 </body>
-
 </html>

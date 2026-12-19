@@ -14,12 +14,12 @@ class BookRequestController extends Controller
             'author' => 'required|string|max:255',
             'genre' => 'required|string|max:255',
             'email' => 'required|email',
-            'info' => 'nullable|string',
+            'info' => 'nullable|string|max:2000',
             
         ]);
 
         BookRequest::create($request->only(['title', 'author', 'genre', 'email', 'info']));
 
-        return back()->with('success', 'Your book request has been submitted!');
+        return back()->with('success', 'Request received! We\'ll look for “' . $request->title . '” and add it if it\'s available.');
     }
 }

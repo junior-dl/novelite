@@ -37,10 +37,22 @@ class PageController extends Controller
         return view('contact');
     }
 
+    // Live numbers for the About page (no made-up stats)
+    private function siteStats(): array
+    {
+        return [
+            'books' => Book::count(),
+            'readers' => User::count(),
+            'borrows' => BorrowedBook::count(),
+            'reviews' => \App\Models\Review::count(),
+        ];
+    }
+
     //ABOUT US PAGE
     public function aboutUs()
     {
-        return view('about_us');
+        $stats = $this->siteStats();
+        return view('about_us', compact('stats'));
     }
 
     //LOGIN PAGE
@@ -218,7 +230,8 @@ class PageController extends Controller
     //REQUEST A BOOK PAGE
     public function request_book()
     {
-        return view('request_book');
+        $genres = SubjectCategory::whereNotNull('group_name')->orderBy('sort_order')->pluck('subject_name')->unique()->values();
+        return view('request_book', compact('genres'));
     }
 
 

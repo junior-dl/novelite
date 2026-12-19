@@ -19,7 +19,7 @@ Route::get('/signup', [PageController::class, 'signup'])->name('signup');
 Route::get('/FAQ', [PageController::class, 'faq'])->name('faq');
 Route::get('/request_book', [PageController::class, 'request_book'])->name('request_book');
 Route::get('/popular_trending_books', [PageController::class, 'trending_books'])->name('trending_books');
-Route::post('/contact/send', [ContactController::class, 'send']);
+Route::post('/contact/send', [ContactController::class, 'send'])->name('contact.send');
 
 // Authentication Routes
 Route::post('/login', [PageController::class, 'handleLogin'])->name('handleLogin'); //Handle login form submission

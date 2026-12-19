@@ -2,35 +2,28 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\ContactMessage;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Auth;
 
 class ContactController extends Controller
 {
     public function send(Request $request)
     {
         $validated = $request->validate([
-            'name'    => 'required|string',
-            'email'   => 'required|email',
-            'subject' => 'required|string',
-            'message' => 'required|string',
+            'name'    => 'required|string|max:120',
+            'email'   => 'required|email|max:255',
+            'subject' => 'required|string|max:160',
+            'message' => 'required|string|max:5000',
         ], [
-            'name.required' => 'Please provide your name.',
-            'email.required' => 'We need your email to respond.',
-            'subject.required' => 'Please provide a subject for your message.',
-            'message.required' => 'Your message is required.',
-        ]);        
+            'name.required'    => 'Please tell us your name.',
+            'email.required'   => 'We need your email to reply.',
+            'subject.required' => 'Please add a subject.',
+            'message.required' => 'Your message is empty.',
+        ]);
 
-        $subject = "NOVELITE: {$validated['subject']}";
+        ContactMessage::create($validated + ['user_id' => Auth::id()]);
 
-        $body = "NAME: " . htmlspecialchars($validated['name']) . "\nEMAIL: " . htmlspecialchars($validated['email']) . "\n\nMESSAGE:\n" . htmlspecialchars($validated['message']);
-
-        Mail::raw($body, function ($mail) use ($validated, $subject) {
-            $mail->to('drahcir1109@gmail.com')
-                 ->subject($subject)
-                 ->replyTo($validated['email']);
-        });
-
-        return response()->json(['success' => true]);
+        return back()->with('success', 'Thanks! Your message was sent. We\'ll reply to ' . $validated['email'] . '.');
     }
 }

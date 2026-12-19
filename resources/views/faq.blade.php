@@ -1,156 +1,72 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NoveLite</title>
-
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link href="/css/faq.css" rel="stylesheet">
-
+    <title>FAQs | NoveLite</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link href="/css/pages_refresh.css" rel="stylesheet">
 </head>
-
 <body>
     @extends('layouts.layout')
-
     @section('content')
+        @php
+            $faqs = [
+                'Your account' => [
+                    ['How do I create an account?', 'Click <strong>Create an Account</strong> at the top right, then choose a username, enter your email and pick a password (6+ characters).'],
+                    ['How do I log in?', 'Click <strong>Log In</strong> at the top right and enter your email and password. Tick <em>Keep me logged in</em> to stay signed in on that device.'],
+                    ['How do I change my password, email or username?', 'Open your <strong>Profile</strong> (top right) and scroll to <em>Account settings</em>. Each row has an Edit button. Changing your password asks for your current one first.'],
+                    ['Can I delete my account?', 'Yes. In your <strong>Profile</strong>, scroll to the bottom and use <em>Delete account</em>. You\'ll be asked to confirm, because it permanently removes your reviews, borrowed books and read list.'],
+                ],
+                'Books & reading' => [
+                    ['Are the books really free?', 'Yes. Every book on NoveLite is in the public domain and comes from <a href="https://www.gutenberg.org" target="_blank" rel="noopener">Project Gutenberg</a>, so it\'s free to read and share.'],
+                    ['Do I need an account to read?', 'You can browse, search and read descriptions without one. To <strong>borrow and download</strong> a book, save it to your read list, or leave a review, you\'ll need a free account.'],
+                    ['How do I download a book?', 'Open a book and press <strong>Borrow</strong>. The button turns into <strong>Download</strong> and the book is saved under <em>Borrowed books</em> in your Profile.'],
+                    ['Which file formats are available?', 'Downloads are <strong>EPUB</strong>, which works in Apple Books, Google Play Books, most e-readers and free apps like Calibre.'],
+                    ['How do I save a book for later?', 'Press <strong>Add to read list</strong> on any book page. You\'ll find it under <em>To read</em> in your Profile.'],
+                    ['Can I request a book that isn\'t here?', 'Yes. Use <a href="' . route('request_book') . '">Request a Book</a>. We add public-domain titles, so very recent books usually aren\'t possible.'],
+                ],
+            ];
+        @endphp
         <main>
             <div class="container">
                 <div class="breadcrumbs">
-                    <a href="{{route('home') }}">Home</a>
+                    <a href="{{ route('home') }}">Home</a>
                     <span> / </span>
-                    <a><b>Frequently Asked Questions </b></a>
+                    <span class="breadcrumb-current">FAQs</span>
                 </div>
-                <div class="faq_section">
-                    <div class="page_header">
-                        <h1>Frequently Asked Questions</h1>
-                    </div>
-                    <div class="faq_content">
-                        <div class="faq_item">
-                            <div class="faq_question" onclick="toggleFaq(this)">
-                                <h3>How do I register/create a NoveLite Account?</h3>
-                                <i class="fas fa-chevron-down faq-icon"></i>
-                            </div>
-                            <div class="faq_answer">
-                                <p>Click the Create an Account button located at top right side of the screen.  It will 
-                                    provide you a form to answer needed for you to be able to create an account.
-                                </p>
-                            </div>
+
+                <div class="main_section pg">
+                    <header class="pg-head">
+                        <h1>Frequently asked questions</h1>
+                        <p>Quick answers about accounts, borrowing and downloads.</p>
+                    </header>
+
+                    <div class="fq-layout">
+                        <div class="fq-groups">
+                            @foreach ($faqs as $group => $items)
+                                <section class="fq-group">
+                                    <h2>{{ $group }}</h2>
+                                    @foreach ($items as [$q, $a])
+                                        <details class="fq-item" @if ($loop->parent->first && $loop->first) open @endif>
+                                            <summary>{{ $q }} <i class="fa-solid fa-chevron-down"></i></summary>
+                                            <div class="fq-answer"><p>{!! $a !!}</p></div>
+                                        </details>
+                                    @endforeach
+                                </section>
+                            @endforeach
                         </div>
-                        <div class="faq_item">
-                            <div class="faq_question" onclick="toggleFaq(this)">
-                                <h3>How do I login to my NoveLite Account?</h3>
-                                <i class="fas fa-chevron-down faq-icon"></i>
-                            </div>
-                            <div class="faq_answer">
-                                Remember to click the Login button located at top right side of the website.
-                                There is a form that you will need to fill up with the proper credentials of your account, after which
-                                you should be able to access your NoveLite Account.
-                            </div>
-                        </div>
-                        <div class="faq_item">
-                            <div class="faq_question" onclick="toggleFaq(this)">
-                                <h3>How do I reset my password?</h3>
-                                <i class="fas fa-chevron-down faq-icon"></i>
-                            </div>
-                            <div class="faq_answer">
-                                Go to your account in your My Login page after you have logged in, and click the reset my password
-                                button. It will provide you the necessary steps for us to verify you in order to proceed with the 
-                                password reset.
-                            </div>
-                        </div>
-                        <div class="faq_item">
-                            <div class="faq_question" onclick="toggleFaq(this)">
-                                <h3>Do I need to create an account to access the resources in NoveLite?</h3>
-                                <i class="fas fa-chevron-down faq-icon"></i>
-                            </div>
-                            <div class="faq_answer">
-                                Yes! It is required to create an account before you are given access to the resources offered by our
-                                services.
-                            </div>
-                        </div>
-                        <div class="faq_item">
-                            <div class="faq_question" onclick="toggleFaq(this)">
-                                <h3>Are all the books in NoveLite completely free?</h3>
-                                <i class="fas fa-chevron-down faq-icon"></i>
-                            </div>
-                            <div class="faq_answer">
-                                Yes, it is completely free! The NoveLite Team aims to provide inclusive and convenient access
-                                to all users of our services, as we believe that access to both academic and literary
-                                resources is an important right for everyone.
-                            </div>
-                        </div>
-                        <div class="faq_item">
-                            <div class="faq_question" onclick="toggleFaq(this)">
-                                <h3>Can I download books or only read them online?</h3>
-                                <i class="fas fa-chevron-down faq-icon"></i>
-                            </div>
-                            <div class="faq_answer">
-                                NoveLite allows our users to download books from our services. As of the moment, we are in the grounds for 
-                                implementing services that allows our users to read our books online in the future.
-                            </div>
-                        </div>
-                        <div class="faq_item">
-                            <div class="faq_question" onclick="toggleFaq(this)">
-                                <h3>How do I save or bookmark a book for later?</h3>
-                                <i class="fas fa-chevron-down faq-icon"></i>
-                            </div>
-                            <div class="faq_answer">
-                                NoveLite allows you to save and bookmark books for your own benefit. There will be a button beside
-                                every book that allows you to save that book in your wishlist which you can then access later.
-                            </div>
-                        </div>
-                        <div class="faq_item">
-                            <div class="faq_question" onclick="toggleFaq(this)">
-                                <h3>Which file formats are available (PDF, EPUB, MOBI)?</h3>
-                                <i class="fas fa-chevron-down faq-icon"></i>
-                            </div>
-                            <div class="faq_answer">
-                                NoveLite allows our users to download and borrow books with ePub formats. As of the moment, the integration of 
-                                other file formats such as PDF, MOBI are still under discussion. 
-                            </div>
-                        </div>
-                        <div class="faq_item">
-                            <div class="faq_question" onclick="toggleFaq(this)">
-                                <h3>Can I delete my account?</h3>
-                                <i class="fas fa-chevron-down faq-icon"></i>
-                            </div>
-                            <div class="faq_answer">
-                                NoveLite users are free to delete their account at any time. The delete account button is located at 
-                                their Account Page where you will see a button "Delete Account". It will ask for your credentials to verify
-                                the deletion process
-                            </div>
-                        </div>
-                        <div class="faq_item">
-                            <div class="faq_question" onclick="toggleFaq(this)">
-                                <h3>Can I request a specific book to be added?</h3>
-                                <i class="fas fa-chevron-down faq-icon"></i>
-                            </div>
-                            <div class="faq_answer">
-                                Yes, Novelite allows our users to suggest books to be added into our Novel Library. You can request
-                                a certain book you would like us to integrate through the Request a Book page. You may access the page
-                                through the navigation located at the top-most part of your screen.
-                            </div>
-                        </div>
+
+                        <aside class="fq-help">
+                            <span class="pg-route__icon"><i class="fa-solid fa-life-ring"></i></span>
+                            <h3>Still stuck?</h3>
+                            <p>Send us a message and we'll get back to you.</p>
+                            <a href="{{ route('contact') }}#message" class="pg-btn pg-btn--solid">Contact us</a>
+                        </aside>
                     </div>
                 </div>
             </div>
         </main>
     @endsection
-
-    <script>
-    function toggleFaq(element) {
-        const answer = element.nextElementSibling;
-        const icon = element.querySelector('.faq-icon');
-
-        const isActive = answer.classList.contains("active");
-
-        answer.classList.toggle("active", !isActive);
-        icon.classList.toggle("rotated", !isActive);
-    }
-</script>
-
 </body>
-
 </html>
