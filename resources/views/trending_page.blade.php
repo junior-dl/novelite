@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NoveLite</title>
 
-    <link href="/css/trending_page.css?v={{ filemtime(public_path('css/trending_page.css')) }}" rel="stylesheet" /> 
+    <link href="/css/trending_page.css?v={{ env('VERCEL_GIT_COMMIT_SHA') ? substr(env('VERCEL_GIT_COMMIT_SHA'), 0, 8) : filemtime(public_path('css/trending_page.css')) }}" rel="stylesheet" /> 
 </head>
 <body>
     @extends('layouts.layout')

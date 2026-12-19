@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NoveLite</title>
 
-    <link href="/css/main.css?v={{ filemtime(public_path('css/main.css')) }}" rel="stylesheet">
-    <link href="/css/home.css?v={{ filemtime(public_path('css/home.css')) }}" rel="stylesheet">
-    <link href="/css/fonts.css?v={{ filemtime(public_path('css/fonts.css')) }}" rel="stylesheet">
+    <link href="/css/main.css?v={{ env('VERCEL_GIT_COMMIT_SHA') ? substr(env('VERCEL_GIT_COMMIT_SHA'), 0, 8) : filemtime(public_path('css/main.css')) }}" rel="stylesheet">
+    <link href="/css/home.css?v={{ env('VERCEL_GIT_COMMIT_SHA') ? substr(env('VERCEL_GIT_COMMIT_SHA'), 0, 8) : filemtime(public_path('css/home.css')) }}" rel="stylesheet">
+    <link href="/css/fonts.css?v={{ env('VERCEL_GIT_COMMIT_SHA') ? substr(env('VERCEL_GIT_COMMIT_SHA'), 0, 8) : filemtime(public_path('css/fonts.css')) }}" rel="stylesheet">
 
     <!-- Swiper CSS (For Carousel) -->
     <link href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" rel="stylesheet" />
-    <link href="/css/home_carousel.css?v={{ filemtime(public_path('css/home_carousel.css')) }}" rel="stylesheet">
+    <link href="/css/home_carousel.css?v={{ env('VERCEL_GIT_COMMIT_SHA') ? substr(env('VERCEL_GIT_COMMIT_SHA'), 0, 8) : filemtime(public_path('css/home_carousel.css')) }}" rel="stylesheet">
 </head>
 
 <body>

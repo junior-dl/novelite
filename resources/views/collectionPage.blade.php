@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <link rel="stylesheet" href="/css/collectionPage.css">
-    <link href="/css/main.css?v={{ filemtime(public_path('css/main.css')) }}" rel="stylesheet">
+    <link href="/css/main.css?v={{ env('VERCEL_GIT_COMMIT_SHA') ? substr(env('VERCEL_GIT_COMMIT_SHA'), 0, 8) : filemtime(public_path('css/main.css')) }}" rel="stylesheet">
 </head>
 
 <body>
@@ -36,16 +36,16 @@
                         </div>
                     </div>
 
-                    @if ($subject->books->count() > 0)
+                    @if ($books->count() > 0)
                         <div class="book-collections">
 
-                            @foreach ($subject->books as $book)
+                            @foreach ($books as $book)
                                 <a href="{{ route('bookPage', ['slug' => $book->slug]) }}?sid={{ $subject->subject_cat_id }}"
                                     class="book-link">
                                     <div class="card-container" title="{{ $book->title }}">
                                         <div class="book-details">
                                             <img src="{{ Str::startsWith($book->cover_file_path, ['http://', 'https://']) ? $book->cover_file_path : asset('storage/books/' . $book->cover_file_path) }}"
-                                                alt="{{ $book->title }} cover" class="image">
+                                                alt="{{ $book->title }} cover" class="image" loading="lazy">
 
                                             <h1>{{ $book->main_title }}</h1>
                                             <p class="card-author">{{ $book->author }}</p>
@@ -58,6 +58,22 @@
                                 </a>
                             @endforeach
                         </div>
+
+                        @if ($books->hasPages())
+                            <nav class="nl-pager" aria-label="Pages">
+                                @if ($books->onFirstPage())
+                                    <span class="nl-pager__btn is-disabled"><i class="fa-solid fa-arrow-left"></i> Previous</span>
+                                @else
+                                    <a class="nl-pager__btn" href="{{ $books->previousPageUrl() }}"><i class="fa-solid fa-arrow-left"></i> Previous</a>
+                                @endif
+                                <span class="nl-pager__info">Page {{ $books->currentPage() }} of {{ $books->lastPage() }}</span>
+                                @if ($books->hasMorePages())
+                                    <a class="nl-pager__btn" href="{{ $books->nextPageUrl() }}">Next <i class="fa-solid fa-arrow-right"></i></a>
+                                @else
+                                    <span class="nl-pager__btn is-disabled">Next <i class="fa-solid fa-arrow-right"></i></span>
+                                @endif
+                            </nav>
+                        @endif
                     @else
                         <p>No books found for this category.</p>
                     @endif

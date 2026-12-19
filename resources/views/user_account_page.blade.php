@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Profile | NoveLite</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link href="/css/profile_refresh.css?v={{ filemtime(public_path('css/profile_refresh.css')) }}" rel="stylesheet">
+    <link href="/css/profile_refresh.css?v={{ env('VERCEL_GIT_COMMIT_SHA') ? substr(env('VERCEL_GIT_COMMIT_SHA'), 0, 8) : filemtime(public_path('css/profile_refresh.css')) }}" rel="stylesheet">
 </head>
 
 <body>

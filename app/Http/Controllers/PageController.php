@@ -262,8 +262,13 @@ class PageController extends Controller
     // COLLECTION RESULTS
     public function showBooksBySubjectBySlug(string $slug)
     {
-        $subject = Collection_Page::with('books')->where('slug', $slug)->firstOrFail();
-        return view('collectionPage', compact('subject'));
+        $subject = Collection_Page::where('slug', $slug)->firstOrFail();
+        $books = $subject->books()
+            ->select('book.book_id', 'book.slug', 'book.title', 'book.author', 'book.cover_file_path')
+            ->orderByDesc('book.download_count')
+            ->paginate(24);
+
+        return view('collectionPage', compact('subject', 'books'));
     }
 
     // BOOK PAGE

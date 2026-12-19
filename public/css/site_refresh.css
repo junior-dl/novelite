@@ -834,3 +834,36 @@ body footer {
 main .main_section {
     min-height: 0 !important;
 }
+
+/* ---------- Pager (shared by genre pages) ---------- */
+/* Pager */
+main .nl-pager {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+main .nl-pager__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1.1rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--secondary-color);
+    background: var(--accent-color);
+    border: 1px solid var(--as-line);
+    border-radius: 999px;
+}
+main a.nl-pager__btn:hover {
+    color: var(--accent-color);
+    background: var(--secondary-color);
+}
+main .nl-pager__btn.is-disabled {
+    opacity: 0.4;
+}
+main .nl-pager__info {
+    font-size: 0.9rem;
+    color: var(--as-muted);
+}
