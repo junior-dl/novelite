@@ -22,6 +22,9 @@ jobs:
         if: env.MIRROR_TOKEN != ''
         with:
           fetch-depth: 0
+          # Otherwise checkout's own GITHUB_TOKEN header overrides MIRROR_TOKEN
+          # and the push is rejected as github-actions[bot].
+          persist-credentials: false
 
       - name: Push main to the public mirror
         if: env.MIRROR_TOKEN != ''
