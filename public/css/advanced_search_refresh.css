@@ -53,8 +53,9 @@ main .as-layout {
 /* ---------- Filters ---------- */
 main .as-filters {
     position: sticky;
-    top: 1.25rem;
-    max-height: calc(100vh - 2.5rem);
+    top: var(--nl-sticky-top, 1.25rem);
+    max-height: calc(100vh - var(--nl-sticky-top, 1.25rem) - 1rem);
+    transition: top 0.28s ease, max-height 0.28s ease;
     overflow: auto;
     padding: 1.25rem;
     background: var(--as-soft);

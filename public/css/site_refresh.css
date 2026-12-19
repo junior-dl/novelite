@@ -17,14 +17,15 @@ main .trending_content {
     display: grid !important;
     grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
     gap: 1.5rem 1.25rem;
-    align-items: start;
+    align-items: stretch;
     width: 100%;
     padding: 0;
 }
 
 main .book-collections > a,
 main .trending_content > a {
-    display: block;
+    display: flex;
+    flex-direction: column;
     width: auto;
     min-width: 0;
     margin: 0;
@@ -35,8 +36,9 @@ main .trending_content > a {
 main .book-collections .card-container,
 main .trending_content .card-container {
     display: block;
+    flex: 1;
     width: 100% !important;
-    height: auto;
+    height: 100% !important;
     margin: 0;
     padding: 0;
     overflow: hidden;
@@ -69,7 +71,8 @@ main .trending_content .book-details .image {
     width: 100% !important;
     height: auto !important;
     aspect-ratio: 2 / 3;
-    object-fit: contain;
+    object-fit: cover;
+    object-position: top center;
     margin: 0;
     background: var(--nl-soft);
     border: none;
@@ -288,6 +291,10 @@ body header {
     transition: transform 0.28s ease;
     will-change: transform;
 }
+
+/* Sticky panels sit below the header while it's visible */
+body { --nl-sticky-top: calc(var(--nl-header-h, 130px) + 1rem); }
+body.header-is-hidden { --nl-sticky-top: 1rem; }
 
 /* Hidden while scrolling down, back on scroll up (see header.blade.php) */
 body header.header--hidden {
@@ -700,7 +707,8 @@ main .category_page .card-container img {
     width: 100% !important;
     height: auto !important;
     aspect-ratio: 2 / 3;
-    object-fit: contain;
+    object-fit: cover;
+    object-position: top center;
     margin: 0 !important;
     background: var(--nl-soft);
     border: none !important;

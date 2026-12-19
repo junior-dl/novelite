@@ -469,7 +469,8 @@ main .main_section .description-row .description p {
 
 main .main_section .book-facts {
     position: sticky;
-    top: 1.5rem;
+    top: var(--nl-sticky-top, 1.5rem);
+    transition: top 0.28s ease;
     padding: 1.4rem 1.5rem;
     background: var(--soft);
     border: 1px solid var(--line);

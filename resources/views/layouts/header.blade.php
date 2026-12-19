@@ -139,6 +139,9 @@
             if (!header) return;
             let lastY = window.scrollY;
             let ticking = false;
+            const setH = () => document.body.style.setProperty('--nl-header-h', header.offsetHeight + 'px');
+            setH();
+            window.addEventListener('resize', setH);
 
             window.addEventListener('scroll', () => {
                 if (ticking) return;
@@ -148,8 +151,10 @@
                     const sidebarOpen = document.querySelector('.sidebar')?.style.display === 'flex';
                     if (y > lastY && y > header.offsetHeight && !sidebarOpen) {
                         header.classList.add('header--hidden');
+                        document.body.classList.add('header-is-hidden');
                     } else if (y < lastY - 4 || y <= header.offsetHeight) {
                         header.classList.remove('header--hidden');
+                        document.body.classList.remove('header-is-hidden');
                     }
                     lastY = y;
                     ticking = false;
