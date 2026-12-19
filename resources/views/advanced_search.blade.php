@@ -31,12 +31,12 @@
                     <div class="search-header">
                         <h1>{{ !empty($subject) ? 'Books about “' . $subject . '”' : 'Results' }}</h1>
                         <div class="searchBar">
-                            <button class="menu"><i class="fa-solid fa-bars"></i></button>
+                            <a class="menu" href="{{ route('advancedSearch') }}" title="Advanced search" aria-label="Advanced search"><i class="fa-solid fa-sliders"></i></a>
                             <form action="{{ route('advancedSearch') }}" method="GET">
-                                <input type="text" placeholder="Search by Book Title" name="q"
+                                <input type="search" placeholder="Search books by title…" aria-label="Search books by title" name="q"
                                     value="{{ $searchTerm ?? '' }}">
                                     
-                                <button type="submit" class="search"><i class="fa-solid fa-magnifying-glass"></i></button>
+                                <button type="submit" class="search" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
                             </form>
                         </div>
                     </div>

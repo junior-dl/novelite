@@ -24,9 +24,9 @@ class PageController extends Controller
     //HOMEPAGE
     public function home()
     {
-        $trending_books = Book::orderByDesc('download_count')->limit(8)->get();
-        $arts_books = Book::whereHas('subjectCategories', fn ($q) => $q->where('category', 'arts'))->limit(8)->get();
-        $fiction_books = Book::whereHas('subjectCategories', fn ($q) => $q->where('category', 'fiction'))->limit(8)->get();
+        $trending_books = Book::orderByDesc('download_count')->limit(18)->get();
+        $arts_books = Book::whereHas('subjectCategories', fn ($q) => $q->where('category', 'arts'))->orderByDesc('download_count')->limit(18)->get();
+        $fiction_books = Book::whereHas('subjectCategories', fn ($q) => $q->where('category', 'fiction'))->orderByDesc('download_count')->limit(18)->get();
 
         return view('home', compact('trending_books', 'arts_books', 'fiction_books'));
     }

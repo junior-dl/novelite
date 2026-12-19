@@ -32,12 +32,12 @@
                         </div>
                         <div class="s1-2">
                             <div class="searchBar">
-                                <button class="menu"><i class="fa-solid fa-bars"></i></button>
+                                <a class="menu" href="{{ route('advancedSearch') }}" title="Advanced search" aria-label="Advanced search"><i class="fa-solid fa-sliders"></i></a>
                                 <form action="{{ route('advancedSearch') }}" method="GET">
-                                    <input type="text" placeholder="Search by Book Title" name="q"
+                                    <input type="search" placeholder="Search books by title…" aria-label="Search books by title" name="q"
                                         value="{{ $searchTerm ?? '' }}">
                                         
-                                    <button type="submit" class="search"><i class="fa-solid fa-magnifying-glass"></i></button>
+                                    <button type="submit" class="search" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
                                 </form>
                             </div>
                             <div class="genres-section">
@@ -97,7 +97,7 @@
                         </div>
                     </section>
                     <div class="category_page">
-                        <h1>Trending</h1>
+                        <div class="carousel-head"><h1>Trending</h1><a href="{{ route('trending_books') }}" class="see-all">See all <i class="fa-solid fa-arrow-right"></i></a></div>
                         <div class="swiper swiper-trending">
                             <div class="swiper-wrapper">
                                 @foreach($trending_books as $book)
@@ -105,8 +105,9 @@
                                     <a href="{{ route('bookPage', ['slug' => $book->slug]) }}?sid={{ $book->subjectCategories->first()->subject_cat_id ?? '' }}">
                                         <div class="card-container" title ="{{ $book->title }}">
                                             <img src="{{ Str::startsWith($book->cover_file_path, ['http://', 'https://']) ? $book->cover_file_path : asset('storage/books/' . $book->cover_file_path) }}"
-                                            alt=" cover">
+                                            alt="{{ $book->title }} cover">
                                             <h3>{{ $book->main_title }}</h3>
+                                            <p class="card-author">{{ $book->author }}</p>
                                         </div>
                                     </a>
                                 </div>
@@ -119,7 +120,7 @@
                     </div>
 
                     <div class="category_page">
-                        <h1>Arts</h1>
+                        <div class="carousel-head"><h1>Arts</h1><a href="{{ route('collection') }}" class="see-all">See all <i class="fa-solid fa-arrow-right"></i></a></div>
                         <div class="swiper swiper-arts">
                             <div class="swiper-wrapper">
                                 @foreach($arts_books as $book)
@@ -127,8 +128,9 @@
                                         <a href="{{ route('bookPage', ['slug' => $book->slug]) }}?sid={{ $book->subjectCategories->first()->subject_cat_id ?? '' }}">
                                             <div class="card-container" title ="{{ $book->title }}">
                                                 <img src="{{ Str::startsWith($book->cover_file_path, ['http://', 'https://']) ? $book->cover_file_path : asset('storage/books/' . $book->cover_file_path) }}"
-                                                alt=" cover">
+                                                alt="{{ $book->title }} cover">
                                                 <h3>{{ $book->main_title }}</h3>
+                                                <p class="card-author">{{ $book->author }}</p>
                                             </div>
                                         </a>
                                     </div>
@@ -141,7 +143,7 @@
                     </div>
 
                     <div class="category_page">
-                        <h1>Fiction</h1>
+                        <div class="carousel-head"><h1>Fiction</h1><a href="{{ route('collection') }}" class="see-all">See all <i class="fa-solid fa-arrow-right"></i></a></div>
                         <div class="swiper swiper-fiction">
                             <div class="swiper-wrapper">
                                 @foreach($fiction_books as $book)
@@ -149,8 +151,9 @@
                                         <a href="{{ route('bookPage', ['slug' => $book->slug]) }}?sid={{ $book->subjectCategories->first()->subject_cat_id ?? '' }}">
                                             <div class="card-container" title ="{{ $book->title }}">
                                                 <img src="{{ Str::startsWith($book->cover_file_path, ['http://', 'https://']) ? $book->cover_file_path : asset('storage/books/' . $book->cover_file_path) }}"
-                                                alt=" cover">
+                                                alt="{{ $book->title }} cover">
                                                 <h3>{{ $book->main_title }}</h3>
+                                                <p class="card-author">{{ $book->author }}</p>
                                             </div>
                                         </a>
                                     </div>
@@ -183,9 +186,9 @@
 
             new Swiper(swiperEl, {
 
-                slidesPerView: 4,  //Shows 4 books at a time
-                slidesPerGroup: 4, //Moves 4 books per navigation click 
-                spaceBetween: 0, //Reduce space between slides
+                slidesPerView: 2,
+                slidesPerGroup: 2,
+                spaceBetween: 16,
                 initialSlide: 0,
         
                 navigation: {
@@ -197,26 +200,14 @@
                     clickable: true,
                 },
                 breakpoints: {
-                    1024:{
-                        slidesPerView: 4,
-                        slidesPerGroup: 4,
-                        centeredSlides: false,
-                    },
-                    768:{
-                        slidesPerView: 2,
-                        slidesPerGroup: 2,
-                        centeredSlides: false,
-                    },
-                    0:{
-                        slidesPerView: 1,
-                        slidesPerGroup: 1,
-                        centeredSlides: true, //This keeps the book centered for mobile view
-                    },
+                    1280: { slidesPerView: 6, slidesPerGroup: 6, spaceBetween: 20 },
+                    1024: { slidesPerView: 5, slidesPerGroup: 5, spaceBetween: 20 },
+                    768:  { slidesPerView: 4, slidesPerGroup: 4, spaceBetween: 18 },
+                    480:  { slidesPerView: 3, slidesPerGroup: 3, spaceBetween: 16 },
                 }
             });
         });
 
-        console.log(swipers); // Check if Swiper initializes
     });
     </script>
 
