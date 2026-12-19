@@ -37,5 +37,6 @@
             </div>
         </div>
     </footer>
+    <link href="/css/responsive.css?v={{ env('VERCEL_GIT_COMMIT_SHA') ? substr(env('VERCEL_GIT_COMMIT_SHA'), 0, 8) : filemtime(public_path('css/responsive.css')) }}" rel="stylesheet">
 </body>
 </html>

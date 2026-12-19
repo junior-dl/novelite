@@ -1,0 +1,241 @@
+/*
+ * Mobile and tablet layout. Loaded last (from the footer partial) so it wins
+ * over the older page stylesheets.
+ */
+
+/* ================= Header ================= */
+@media (max-width: 960px) {
+    body header .larger-screen .center-items,
+    body header .larger-screen .right-items {
+        display: none !important;
+    }
+
+    body header .larger-screen {
+        justify-content: space-between !important;
+        flex-wrap: nowrap;
+    }
+
+    body header .menu-button {
+        display: flex !important;
+        align-items: center;
+        margin-left: auto;
+    }
+
+    body header .menu-button a {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        padding: 0 !important;
+        border-radius: 12px;
+    }
+
+    body header .menu-button a:hover,
+    body header .menu-button a:active {
+        background: rgb(255 255 255 / 0.08);
+    }
+}
+
+@media (max-width: 600px) {
+    body header .full-logo .logo {
+        width: 44px !important;
+        height: 44px !important;
+    }
+
+    body header .full-logo .title {
+        font-size: 1.45rem !important;
+        letter-spacing: 0.12em;
+    }
+
+    body header .container {
+        padding-left: 14px !important;
+        padding-right: 10px !important;
+    }
+}
+
+/* Slide-out menu */
+body header .sidebar {
+    position: fixed !important;
+    inset: 0 0 0 auto;
+    width: min(320px, 86vw) !important;
+    height: 100dvh !important;
+    padding: 0.75rem 0 1.5rem !important;
+    gap: 0.15rem;
+    overflow-y: auto;
+    box-shadow: -24px 0 60px rgb(0 0 0 / 0.35);
+    z-index: 1000;
+}
+
+body header .sidebar > li:first-child {
+    display: flex;
+    justify-content: flex-end;
+    padding: 0 0.75rem 0.5rem;
+}
+
+body header .sidebar > li:first-child a {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0 !important;
+}
+
+body header .sidebar > li > a,
+body header .sidebar > li > p {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    margin: 0;
+    padding: 0 1.5rem !important;
+    font-size: 1.05rem;
+    color: var(--background-color);
+    text-decoration: none;
+}
+
+body header .sidebar .bb_dropdown ul {
+    margin: 0;
+    padding: 0 0 0.4rem;
+}
+
+body header .sidebar .bb_dropdown a {
+    display: block;
+    padding: 0.7rem 1.5rem 0.7rem 2.5rem !important;
+    font-size: 0.98rem;
+    color: var(--background-color);
+    opacity: 0.85;
+}
+
+body header .sidebar > li:has(button) {
+    padding: 0 1.5rem;
+}
+
+body header .sidebar > li:has(button):first-of-type,
+body header .sidebar > li:has(button) {
+    margin-top: 0.6rem;
+}
+
+body header .sidebar button {
+    width: 100% !important;
+    margin: 0 !important;
+    min-height: 46px;
+    font-size: 1rem;
+    border-radius: 999px;
+}
+
+/* ================= Page shell ================= */
+@media (max-width: 760px) {
+    main {
+        padding: 12px 0 0 !important;
+    }
+
+    main .container {
+        padding: 12px 12px 0 !important;
+    }
+
+    main .main_section {
+        padding: 18px 16px !important;
+        border-radius: 0 48px 0 0 !important;
+    }
+
+    main .breadcrumbs {
+        padding-left: 4px;
+        font-size: 0.92rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    main h1 {
+        overflow-wrap: anywhere;
+    }
+}
+
+@media (max-width: 420px) {
+    main .container {
+        padding: 10px 8px 0 !important;
+    }
+
+    main .main_section {
+        padding: 16px 12px !important;
+    }
+}
+
+/* ================= Home carousels ================= */
+@media (max-width: 760px) {
+    main .category_page {
+        padding: 1.1rem 0.9rem 0.25rem !important;
+        border-radius: 18px !important;
+    }
+
+    main .category_page .swiper {
+        padding: 0 0 2rem !important;
+    }
+
+    /* The old carousel CSS centred slides with flex, which pushed cards out of their slot */
+    main .category_page .swiper-slide {
+        display: block !important;
+    }
+
+    main .category_page .swiper-slide img,
+    main .category_page .swiper img {
+        width: 100% !important;
+        height: auto !important;
+    }
+
+    main .category_page .card-container h3 {
+        padding: 0.75rem 0.8rem 0.15rem !important;
+        font-size: 0.95rem !important;
+    }
+
+    main .category_page .card-container .card-author {
+        padding: 0 0.8rem 0.85rem !important;
+        font-size: 0.82rem;
+    }
+
+    main .carousel-head h2 {
+        font-size: 1.35rem !important;
+    }
+}
+
+/* ================= Book grids ================= */
+@media (max-width: 760px) {
+    main .book-collections,
+    main .trending_content {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 14px !important;
+    }
+}
+
+/* ================= Forms, tables, media ================= */
+@media (max-width: 760px) {
+    main img,
+    main video {
+        max-width: 100%;
+    }
+
+    main table {
+        max-width: 100%;
+    }
+
+    main input,
+    main select,
+    main textarea {
+        font-size: 16px; /* stops iOS zooming into fields */
+    }
+
+    main .nl-pager {
+        gap: 0.5rem;
+    }
+
+    main .nl-pager__btn {
+        padding: 0.55rem 0.9rem !important;
+    }
+}
+
+/* ================= Footer ================= */
+@media (max-width: 760px) {
+    body footer .container {
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+    }
+}
