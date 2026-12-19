@@ -829,3 +829,8 @@ body main {
 body footer {
     margin-top: 0;
 }
+
+/* Panels size to their content (old min-height left big empty gaps on short pages) */
+main .main_section {
+    min-height: 0 !important;
+}
