@@ -26,7 +26,7 @@
             };
             $languageNames = ['en' => 'English', 'fr' => 'French', 'de' => 'German', 'es' => 'Spanish', 'it' => 'Italian',
                 'pt' => 'Portuguese', 'nl' => 'Dutch', 'fi' => 'Finnish', 'sv' => 'Swedish', 'la' => 'Latin',
-                'zh' => 'Chinese', 'ja' => 'Japanese', 'ru' => 'Russian', 'el' => 'Greek', 'tl' => 'Tagalog'];
+                'zh' => 'Chinese', 'ja' => 'Japanese', 'ru' => 'Russian', 'el' => 'Greek', 'tl' => 'Tagalog', 'eo' => 'Esperanto', 'pl' => 'Polish', 'da' => 'Danish', 'hu' => 'Hungarian', 'cy' => 'Welsh'];
         @endphp
 
         <main>
@@ -194,6 +194,81 @@
                 </div>
             </div>
         </main>
+        <script>
+            // Replace the native <select>s in the filter panel with themed dropdowns.
+            // The real <select> stays in the form (visually hidden) so submitting works the same.
+            document.querySelectorAll('.as-field select').forEach((select) => {
+                const wrap = document.createElement('div');
+                wrap.className = 'as-dd';
+                const label = document.querySelector(`label[for="${select.id}"]`);
+
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.className = 'as-dd__button';
+                button.setAttribute('aria-haspopup', 'listbox');
+                button.setAttribute('aria-expanded', 'false');
+                if (label) button.setAttribute('aria-label', label.textContent.trim());
+
+                const list = document.createElement('ul');
+                list.className = 'as-dd__list';
+                list.setAttribute('role', 'listbox');
+
+                const render = () => {
+                    const current = select.options[select.selectedIndex];
+                    button.innerHTML = `<span>${current.dataset.label || current.text.replace(/\s*\(\d+\)$/, '')}</span><i class="fa-solid fa-chevron-down"></i>`;
+                };
+
+                [...select.options].forEach((opt, i) => {
+                    const li = document.createElement('li');
+                    li.setAttribute('role', 'option');
+                    li.tabIndex = -1;
+                    const m = opt.text.match(/^(.*?)\s*\((\d+)\)$/);
+                    li.innerHTML = m
+                        ? `<span>${m[1]}</span><span class="as-dd__count">${m[2]}</span>`
+                        : `<span>${opt.text}</span>`;
+                    if (i === select.selectedIndex) li.setAttribute('aria-selected', 'true');
+                    li.addEventListener('click', () => choose(i));
+                    li.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(i); }
+                        if (e.key === 'ArrowDown') { e.preventDefault(); li.nextElementSibling?.focus(); }
+                        if (e.key === 'ArrowUp') { e.preventDefault(); (li.previousElementSibling || button).focus(); }
+                        if (e.key === 'Escape') { close(); button.focus(); }
+                    });
+                    list.appendChild(li);
+                });
+
+                const open = () => {
+                    document.querySelectorAll('.as-dd.is-open').forEach((d) => d !== wrap && d.classList.remove('is-open'));
+                    wrap.classList.add('is-open');
+                    button.setAttribute('aria-expanded', 'true');
+                    (list.querySelector('[aria-selected="true"]') || list.firstElementChild).focus();
+                };
+                const close = () => {
+                    wrap.classList.remove('is-open');
+                    button.setAttribute('aria-expanded', 'false');
+                };
+                const choose = (i) => {
+                    if (select.selectedIndex !== i) {
+                        select.selectedIndex = i;
+                        select.dispatchEvent(new Event('change', { bubbles: true }));
+                    }
+                    close();
+                    render();
+                };
+
+                button.addEventListener('click', () => (wrap.classList.contains('is-open') ? close() : open()));
+                button.addEventListener('keydown', (e) => {
+                    if (e.key === 'ArrowDown') { e.preventDefault(); open(); }
+                });
+                document.addEventListener('click', (e) => { if (!wrap.contains(e.target)) close(); });
+
+                select.classList.add('as-dd__native');
+                select.tabIndex = -1;
+                select.parentNode.insertBefore(wrap, select);
+                wrap.append(button, list, select);
+                render();
+            });
+        </script>
     @endsection
 </body>
 

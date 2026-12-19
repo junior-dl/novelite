@@ -82,7 +82,7 @@ class Book extends Model
     {
         $names = ['en' => 'English', 'fr' => 'French', 'de' => 'German', 'es' => 'Spanish', 'it' => 'Italian',
                   'pt' => 'Portuguese', 'nl' => 'Dutch', 'fi' => 'Finnish', 'sv' => 'Swedish', 'la' => 'Latin',
-                  'zh' => 'Chinese', 'ja' => 'Japanese', 'ru' => 'Russian', 'el' => 'Greek', 'tl' => 'Tagalog'];
+                  'zh' => 'Chinese', 'ja' => 'Japanese', 'ru' => 'Russian', 'el' => 'Greek', 'tl' => 'Tagalog', 'eo' => 'Esperanto', 'pl' => 'Polish', 'da' => 'Danish', 'hu' => 'Hungarian', 'cy' => 'Welsh'];
         return $names[$this->language] ?? strtoupper((string) $this->language);
     }
 
