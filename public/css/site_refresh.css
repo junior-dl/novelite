@@ -819,3 +819,13 @@ body header .full-logo .title {
     line-height: 1;
     white-space: nowrap;
 }
+
+/* Breathing room between the white content panel and the footer */
+body > main,
+body main {
+    padding-bottom: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+body footer {
+    margin-top: 0;
+}
