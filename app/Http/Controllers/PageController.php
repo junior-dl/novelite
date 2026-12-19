@@ -139,7 +139,7 @@ class PageController extends Controller
     {
         $books = collect(); // Initialize an empty collection of books
         $searchTerm = $request->input('q');
-        $subject = $request->input('subject');
+        $subject = is_string($request->input('subject')) ? $request->input('subject') : null;
 
         if ($subject) {
             // Exact Gutenberg subject heading, e.g. "Dragons -- Fiction"

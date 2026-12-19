@@ -22,7 +22,7 @@
                     <a href="{{ route('advancedSearch') }}">Advanced Search</a>
                     @if ($searchTerm)
                         <span> / </span>
-                        <span>Results for "{{ $searchTerm }}"</span>
+                        <span>{{ !empty($subject) ? $subject : 'Results for "' . $searchTerm . '"' }}</span>
                     @endif
                 </div>
 
