@@ -246,7 +246,17 @@
                                 </form>
                             </div>
                         @else
-                            <p><a href="{{ route('login') }}">Log in</a> to leave a review.</p>
+                            <div class="empty-card">
+                                <div class="empty-icon"><i class="fa-regular fa-pen-to-square"></i></div>
+                                <div class="empty-text">
+                                    <h3>Read this one?</h3>
+                                    <p>Log in to rate it and share what you thought with other readers.</p>
+                                </div>
+                                <div class="empty-actions">
+                                    <a href="{{ route('login') }}" class="pill pill-solid">Log in</a>
+                                    <a href="{{ route('signup') }}" class="pill pill-outline">Create an account</a>
+                                </div>
+                            </div>
                         @endauth
                     </div>
 
@@ -256,7 +266,7 @@
 
                     {{-- CUSTOMER REVIEWS ----------------------- --}}
                     <div class="reviews">
-                        <h2>Customer Reviews</h2>
+                        <h2>Reader Reviews</h2>
 
                         @if ($reviews && $reviews->count() > 0)
                             @foreach ($book->reviews->sortByDesc('created_at') as $review)
@@ -310,7 +320,19 @@
                                 </div>
                             @endforeach
                         @else
-                            <p>No reviews yet. Be the first to review this book!</p>
+                            <div class="empty-card empty-card--quiet">
+                                <div class="empty-icon"><i class="fa-regular fa-comments"></i></div>
+                                <div class="empty-text">
+                                    <h3>No reviews yet</h3>
+                                    <p>
+                                        @auth
+                                            Be the first to tell others what you thought of <em>{{ $book->main_title }}</em>.
+                                        @else
+                                            Nobody has reviewed <em>{{ $book->main_title }}</em> yet. Borrow it and be the first.
+                                        @endauth
+                                    </p>
+                                </div>
+                            </div>
                         @endif
                     </div>
                 </div>

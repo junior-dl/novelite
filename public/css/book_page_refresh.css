@@ -202,7 +202,8 @@ main .main_section .review-form {
 main .main_section .description h2,
 main .main_section .related-subjects h2,
 main .main_section .recommendations h2,
-main .main_section .review-form h2 {
+main .main_section .review-form h2,
+main .main_section .reviews h2 {
     display: flex !important;
     align-items: center;
     gap: 0.75rem;
@@ -217,7 +218,8 @@ main .main_section .review-form h2 {
 main .main_section .description h2::after,
 main .main_section .related-subjects h2::after,
 main .main_section .recommendations h2::after,
-main .main_section .review-form h2::after {
+main .main_section .review-form h2::after,
+main .main_section .reviews h2::after {
     content: "";
     flex: 1;
     height: 1px;
@@ -355,6 +357,97 @@ main .main_section .review-form .star {
     font-size: 1.8rem;
     color: var(--secondary-color);
     cursor: pointer;
+}
+
+/* ---------- Empty states (logged out / no reviews) ---------- */
+main .main_section .reviews {
+    margin-bottom: 2.75rem;
+}
+
+main .main_section .empty-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.1rem 1.5rem;
+    padding: 1.4rem 1.6rem;
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+}
+
+main .main_section .empty-card--quiet {
+    background: transparent;
+    border-style: dashed;
+}
+
+main .main_section .empty-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 48px;
+    height: 48px;
+    font-size: 1.25rem;
+    color: var(--accent-color);
+    background: var(--secondary-color);
+    border-radius: 50%;
+}
+
+main .main_section .empty-card--quiet .empty-icon {
+    color: var(--secondary-color);
+    background: var(--soft);
+}
+
+main .main_section .empty-text {
+    flex: 1 1 260px;
+}
+
+main .main_section .empty-text h3 {
+    margin: 0 0 0.2rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+main .main_section .empty-text p {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--muted);
+}
+
+main .main_section .empty-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+main .main_section .pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.65rem 1.3rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 999px;
+    transition: background 0.15s, color 0.15s;
+}
+
+main .main_section .pill-solid {
+    color: var(--accent-color);
+    background: var(--primary-color);
+}
+
+main .main_section .pill-solid:hover {
+    background: var(--secondary-color);
+}
+
+main .main_section .pill-outline {
+    color: var(--secondary-color);
+    border: 1px solid color-mix(in srgb, var(--secondary-color) 45%, transparent);
+}
+
+main .main_section .pill-outline:hover {
+    background: var(--soft);
 }
 
 /* ---------- Description + side panel ---------- */
