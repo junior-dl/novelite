@@ -15,6 +15,5 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->trustProxies(at: "*");
     })
     ->withExceptions(function (Exceptions $exceptions) {
-        // Vercel (and most hosts) sit behind a proxy: trust it so URLs and cookies use https.
-        $middleware->trustProxies(at: "*");
+        //
     })->create();
