@@ -70,12 +70,12 @@
                     {{-- Team --}}
                     <section class="ab-team">
                         <h2>The team</h2>
-                        <p class="ab-team__sub">The people who built NoveLite.</p>
+                        <p class="ab-team__sub">NoveLite started as our school project (CCS8). We've kept improving it since.</p>
                         <div class="ab-team__grid">
                             @foreach ([
-                                ['Jon Patric Garganian', 'Founder & CEO', 'profile1.jpg'],
-                                ['Justine Limguis', 'CTO', 'profile2.jpg'],
-                                ['Drahcir Riegnier Santos', 'Head of Content', 'profile3.jpg'],
+                                ['Jon Patric Garganian', 'Team lead', 'profile1.jpg'],
+                                ['Justine Limguis', 'Developer', 'profile2.jpg'],
+                                ['Drahcir Riegnier Santos', 'Developer', 'profile3.jpg'],
                             ] as [$name, $role, $photo])
                                 <article class="ab-member">
                                     <img src="{{ asset('assets/' . $photo) }}" alt="Portrait of {{ $name }}" loading="lazy">

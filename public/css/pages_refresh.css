@@ -410,17 +410,14 @@ main .ab-team__sub {
 }
 
 main .ab-team__grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem clamp(1.5rem, 5vw, 4rem);
 }
 
 main .ab-member {
-    padding: 1.5rem 1rem;
+    padding: 0.5rem 1rem;
     text-align: center;
-    background: var(--accent-color);
-    border: 1px solid var(--pg-line);
-    border-radius: 18px;
 }
 
 main .ab-member img {
