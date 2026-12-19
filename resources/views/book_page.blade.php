@@ -173,7 +173,26 @@
                     <div class="description-row">
                         <div class="description">
                             <h2>Description</h2>
-                            <p>{{ $book->description ?: 'No description available yet.' }}</p>
+                            @if (trim($book->description) !== '')
+                                <p>{{ $book->description }}</p>
+                            @else
+                                @php $subjectHints = collect($book->subjects ?? [])->take(3)->map(fn ($s) => Str::lower($s)); @endphp
+                                <div class="desc-empty">
+                                    <i class="fa-solid fa-feather-pointed"></i>
+                                    <div>
+                                        <p class="desc-empty__title">We don't have a summary for this one yet.</p>
+                                        <p class="desc-empty__text">
+                                            <em>{{ $book->main_title }}</em> by {{ $book->author }}@if ($book->first_published_year), first published in {{ $book->first_published_year }}@endif.
+                                            @if ($subjectHints->isNotEmpty())
+                                                Readers file it under {{ $subjectHints->join(', ', ' and ') }}.
+                                            @endif
+                                        </p>
+                                        @auth
+                                            <a href="#reviews" class="desc-empty__link">Read it already? Tell others what it's about <i class="fa-solid fa-arrow-down"></i></a>
+                                        @endauth
+                                    </div>
+                                </div>
+                            @endif
                         </div>
 
                         <aside class="book-facts">
@@ -224,7 +243,7 @@
                         </div>
                     @endif
 
-                    <div class="reviews-row">
+                    <div class="reviews-row" id="reviews">
                     {{-- RATINGS AND REVIEW --------------------- --}}
                     <div class="review-form mt-5">
                         <h2>Leave a Review</h2>
