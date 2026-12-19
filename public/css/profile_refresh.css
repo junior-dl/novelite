@@ -1,0 +1,567 @@
+/* =========================================================
+   Profile page — theme variables from main.css
+   ========================================================= */
+
+main .pf {
+    --pf-soft: color-mix(in srgb, var(--secondary-color) 8%, transparent);
+    --pf-line: color-mix(in srgb, var(--primary-color) 12%, transparent);
+    --pf-muted: color-mix(in srgb, var(--primary-color) 62%, transparent);
+    color: var(--primary-color);
+}
+
+main .pf h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+main .pf h2 i {
+    font-size: 1rem;
+    color: var(--secondary-color);
+}
+
+/* Flash */
+main .pf-flash {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 1.25rem;
+    padding: 0.8rem 1rem;
+    color: #1f6b43;
+    background: #e8f5ee;
+    border: 1px solid #bfe3cd;
+    border-radius: 12px;
+}
+
+main .pf-flash--error {
+    color: #8e2a1f;
+    background: #fbeceb;
+    border-color: #f1c7c3;
+}
+
+/* ---------- Hero ---------- */
+main .pf-hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem 2rem;
+    margin-bottom: 2.5rem;
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    padding-right: clamp(1.5rem, 6vw, 5rem);
+    background:
+        radial-gradient(110% 160% at 0% 0%, color-mix(in srgb, var(--secondary-color) 16%, var(--accent-color)) 0%, transparent 60%),
+        color-mix(in srgb, var(--secondary-color) 9%, var(--accent-color));
+    border: 1px solid color-mix(in srgb, var(--secondary-color) 14%, transparent);
+    border-radius: 22px;
+}
+
+main .pf-avatar {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 112px;
+    height: 112px;
+    padding: 0;
+    overflow: visible;
+    font: inherit;
+    font-size: 2.75rem;
+    font-weight: 700;
+    color: var(--accent-color);
+    background: linear-gradient(150deg, var(--secondary-color), var(--primary-color));
+    border: 4px solid var(--accent-color);
+    border-radius: 50%;
+    box-shadow: 0 12px 28px -14px color-mix(in srgb, var(--primary-color) 70%, transparent);
+    cursor: pointer;
+}
+
+main .pf-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+main .pf-avatar__edit {
+    position: absolute;
+    right: -2px;
+    bottom: -2px;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    font-size: 0.85rem;
+    color: var(--secondary-color);
+    background: var(--accent-color);
+    border: 1px solid var(--pf-line);
+    border-radius: 50%;
+    transition: transform 0.15s;
+}
+
+main .pf-avatar:hover .pf-avatar__edit {
+    transform: scale(1.08);
+}
+
+main .pf-hero__info {
+    flex: 1 1 260px;
+    min-width: 0;
+}
+
+main .pf-hero__info h1 {
+    margin: 0 0 0.35rem;
+    font-size: clamp(1.7rem, 3vw, 2.3rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--primary-color);
+    overflow-wrap: anywhere;
+}
+
+main .pf-hero__meta {
+    margin: 0;
+    color: var(--pf-muted);
+}
+
+main .pf-dot {
+    margin: 0 0.35rem;
+}
+
+main .pf-stats {
+    display: flex;
+    gap: 0.75rem;
+}
+
+main .pf-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 92px;
+    padding: 0.85rem 1rem;
+    text-decoration: none;
+    color: var(--primary-color);
+    background: var(--accent-color);
+    border: 1px solid var(--pf-line);
+    border-radius: 16px;
+    transition: border-color 0.15s, transform 0.15s;
+}
+
+main a.pf-stat:hover {
+    border-color: var(--secondary-color);
+    transform: translateY(-2px);
+}
+
+main .pf-stat strong {
+    font-size: 1.6rem;
+    line-height: 1.1;
+}
+
+main .pf-stat span {
+    font-size: 0.8rem;
+    color: var(--pf-muted);
+}
+
+/* ---------- Shelves ---------- */
+main .pf-shelf {
+    margin-bottom: 2.5rem;
+    scroll-margin-top: calc(var(--nl-sticky-top, 1rem) + 0.5rem);
+}
+
+main .pf-shelf__head {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+main .pf-shelf__head::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--pf-line);
+}
+
+main .pf-shelf__count {
+    padding: 0.1rem 0.6rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--secondary-color);
+    background: var(--pf-soft);
+    border-radius: 999px;
+}
+
+main .pf-empty {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    padding: 1.25rem 1.5rem;
+    color: var(--pf-muted);
+    border: 1px dashed var(--pf-line);
+    border-radius: 16px;
+}
+
+main .pf-empty > i {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    color: var(--secondary-color);
+    background: var(--pf-soft);
+    border-radius: 50%;
+}
+
+main .pf-empty p {
+    flex: 1 1 240px;
+    margin: 0;
+}
+
+/* ---------- Buttons ---------- */
+main .pf-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.6rem 1.15rem;
+    font: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    white-space: nowrap;
+    text-decoration: none;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+main .pf-btn--solid {
+    color: var(--accent-color);
+    background: var(--primary-color);
+}
+
+main .pf-btn--solid:hover {
+    background: var(--secondary-color);
+}
+
+main .pf-btn--ghost {
+    color: var(--secondary-color);
+    background: transparent;
+    border-color: color-mix(in srgb, var(--secondary-color) 35%, transparent);
+}
+
+main .pf-btn--ghost:hover {
+    background: var(--pf-soft);
+}
+
+main .pf-btn--soft {
+    color: var(--secondary-color);
+    background: var(--pf-soft);
+}
+
+main .pf-btn--soft:hover {
+    color: var(--accent-color);
+    background: var(--secondary-color);
+}
+
+main .pf-btn--danger {
+    color: #b03a2e;
+    background: transparent;
+    border-color: #e9b8b2;
+}
+
+main .pf-btn--danger:hover {
+    color: #fff;
+    background: #b03a2e;
+    border-color: #b03a2e;
+}
+
+/* ---------- Settings ---------- */
+main .pf-settings {
+    scroll-margin-top: calc(var(--nl-sticky-top, 1rem) + 0.5rem);
+}
+
+main .pf-settings > h2 {
+    margin-bottom: 1rem;
+}
+
+main .pf-rows {
+    overflow: hidden;
+    background: var(--accent-color);
+    border: 1px solid var(--pf-line);
+    border-radius: 18px;
+}
+
+main .pf-row {
+    padding: 1.1rem 1.4rem;
+    border-bottom: 1px solid var(--pf-line);
+}
+
+main .pf-row:last-child {
+    border-bottom: none;
+}
+
+main .pf-row__view {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+main .pf-label {
+    display: block;
+    margin-bottom: 0.2rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--pf-muted);
+}
+
+main .pf-value {
+    display: block;
+    font-size: 1rem;
+    color: var(--primary-color);
+    overflow-wrap: anywhere;
+}
+
+main .pf-row__edit {
+    display: none;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+main .pf-row.is-editing .pf-row__view {
+    display: none;
+}
+
+main .pf-row.is-editing .pf-row__edit {
+    display: flex;
+}
+
+main .pf-row__edit input,
+main .pf-modal input[type="url"] {
+    width: 100%;
+    height: 46px;
+    padding: 0 0.95rem;
+    font: inherit;
+    color: var(--primary-color);
+    background: var(--accent-color);
+    border: 1px solid var(--pf-line);
+    border-radius: 12px;
+}
+
+main .pf-row__edit input:focus,
+main .pf-modal input[type="url"]:focus {
+    outline: none;
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--secondary-color) 14%, transparent);
+}
+
+main .pf-two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.65rem;
+}
+
+main .pf-row__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-top: 0.25rem;
+}
+
+/* Theme swatches */
+main .pf-themes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-top: 0.85rem;
+}
+
+main .pf-theme {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.5rem 1rem 0.5rem 0.55rem;
+    font-size: 0.92rem;
+    font-weight: 600;
+    border: 1px solid var(--pf-line);
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+main .pf-theme input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+main .pf-theme__swatch {
+    width: 26px;
+    height: 26px;
+    background: linear-gradient(135deg, var(--c1) 50%, var(--c2) 50%);
+    border: 2px solid var(--accent-color);
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px var(--pf-line);
+}
+
+main .pf-theme:has(input:checked) {
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--secondary-color) 16%, transparent);
+}
+
+main .pf-theme input:focus-visible ~ .pf-theme__swatch {
+    outline: 2px solid var(--secondary-color);
+    outline-offset: 2px;
+}
+
+/* Danger zone */
+main .pf-danger {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1.25rem;
+    padding: 1.1rem 1.4rem;
+    border: 1px solid #f1c7c3;
+    border-radius: 18px;
+    background: #fdf6f5;
+}
+
+main .pf-danger strong {
+    color: #8e2a1f;
+}
+
+main .pf-danger p {
+    margin: 0.2rem 0 0;
+    font-size: 0.9rem;
+    color: var(--pf-muted);
+}
+
+/* ---------- Picture dialog ---------- */
+main .pf-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+    background: rgba(20, 8, 16, 0.55);
+    backdrop-filter: blur(3px);
+}
+
+main .pf-modal[hidden] {
+    display: none;
+}
+
+main .pf-modal__card {
+    position: relative;
+    width: min(440px, 100%);
+    padding: 1.75rem;
+    color: var(--primary-color);
+    background: var(--accent-color);
+    border-radius: 20px;
+    box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.5);
+}
+
+main .pf-modal__card h3 {
+    margin: 0 0 1.1rem;
+    font-size: 1.25rem;
+}
+
+main .pf-modal__card form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+main .pf-modal__close {
+    position: absolute;
+    top: 0.9rem;
+    right: 0.9rem;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    color: var(--pf-muted);
+    background: transparent;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+main .pf-modal__close:hover {
+    background: color-mix(in srgb, var(--secondary-color) 10%, transparent);
+}
+
+main .pf-drop {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.1rem 1.2rem;
+    border: 1.5px dashed color-mix(in srgb, var(--secondary-color) 45%, transparent);
+    border-radius: 14px;
+    cursor: pointer;
+}
+
+main .pf-drop:hover {
+    background: color-mix(in srgb, var(--secondary-color) 6%, transparent);
+}
+
+main .pf-drop > i {
+    font-size: 1.6rem;
+    color: var(--secondary-color);
+}
+
+main .pf-drop small {
+    color: color-mix(in srgb, var(--primary-color) 62%, transparent);
+}
+
+main .pf-drop input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+main .pf-or {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.82rem;
+    color: color-mix(in srgb, var(--primary-color) 55%, transparent);
+}
+
+main .pf-or::before,
+main .pf-or::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: color-mix(in srgb, var(--primary-color) 12%, transparent);
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 760px) {
+    main .pf-hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    main .pf-stats {
+        width: 100%;
+        justify-content: center;
+    }
+
+    main .pf-stat {
+        flex: 1;
+        min-width: 0;
+    }
+
+    main .pf-two {
+        grid-template-columns: 1fr;
+    }
+}

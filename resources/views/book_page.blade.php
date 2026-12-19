@@ -228,11 +228,12 @@
                             <form class="review-card" method="POST" action="{{ route('books.reviews.submit', ['book' => $book->book_id]) }}">
                                 @csrf
                                 <div class="review-card__head">
-                                    @php
-                                        $me = Auth::user();
-                                        $pp = $me->profile_picture_path;
-                                    @endphp
-                                    <img class="review-card__avatar" src="{{ filter_var($pp, FILTER_VALIDATE_URL) ? $pp : asset($pp) }}" alt="">
+                                    @php $me = Auth::user(); @endphp
+                                    @if ($me->avatar_url)
+                                        <img class="review-card__avatar" src="{{ $me->avatar_url }}" alt="">
+                                    @else
+                                        <span class="review-card__avatar review-card__avatar--initial">{{ $me->initial }}</span>
+                                    @endif
                                     <div>
                                         <p class="review-card__name">{{ $me->username }}</p>
                                         <p class="review-card__hint">Reviewing <em>{{ $book->main_title }}</em></p>

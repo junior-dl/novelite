@@ -5,265 +5,234 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Profile | NoveLite</title>
-
-    {{-- CSS --}}
-    <link href="/css/user_account_page.css" rel="stylesheet">
-    <link href="/css/user_account_page_responsive.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="/css/profile_refresh.css" rel="stylesheet">
 </head>
 
 <body>
     @extends('layouts.layout')
 
     @section('content')
-    <main>
-        <div class="container">
-            {{-- BREADCRUMBS ------------------------- --}}
-            <div class="breadcrumbs">
-                {{-- <a href="{{ route('home') }}">Home</a> / --}}
-                <span>My Account </span>
-            </div>
+        <main>
+            <div class="container">
+                <div class="breadcrumbs">
+                    <a href="{{ route('home') }}">Home</a>
+                    <span> / </span>
+                    <span class="breadcrumb-current">Profile</span>
+                </div>
 
-            {{-- MAIN SECTION ------------------------- --}}
-            <div class="main_section">
-                {{-- SECTION 1 -------------------------- --}}
-                <div class="section1">
-                    <div class="ss1">
+                <div class="main_section pf">
 
-                        {{-- PROFILE IMAGE -------------------------- --}}
-                        <div class="image">
-                            {{-- !! check if the profile picture is a URL --}}
-                            @php
-                                $profilePicture = $user->profile_picture_path;
-                                $isUrl = filter_var($profilePicture, FILTER_VALIDATE_URL);
-                            @endphp
+                    @if (session('success'))
+                        <div class="pf-flash" role="status"><i class="fa-solid fa-circle-check"></i> {{ session('success') }}</div>
+                    @endif
+                    @if ($errors->any())
+                        <div class="pf-flash pf-flash--error" role="alert"><i class="fa-solid fa-circle-exclamation"></i> {{ $errors->first() }}</div>
+                    @endif
 
-                            <img src="{{ $isUrl ? $profilePicture : asset( $profilePicture) }}" alt="Profile Picture" class="profile_image" id="profileImage">
+                    {{-- ================= HERO ================= --}}
+                    <section class="pf-hero">
+                        <button type="button" class="pf-avatar" onclick="pfOpen('pf-photo')" aria-label="Change profile picture">
+                            @if ($user->avatar_url)
+                                <img src="{{ $user->avatar_url }}" alt="">
+                            @else
+                                <span>{{ $user->initial }}</span>
+                            @endif
+                            <span class="pf-avatar__edit"><i class="fa-solid fa-camera"></i></span>
+                        </button>
 
-                            {{-- show the button when hovering over the profile picture --}}
-                            <div class="edit-profile-picture-overlay">
-                                <button type="button" class="edit-btn" onclick="openProfilePictureModal()">
-                                    <i class="fa-solid fa-pen-to-square"></i> Edit
-                                </button>
-                            </div>
+                        <div class="pf-hero__info">
+                            <h1>{{ $user->username }}</h1>
+                            <p class="pf-hero__meta">
+                                <i class="fa-regular fa-envelope"></i> {{ $user->email }}
+                                @if ($user->created_at)
+                                    <span class="pf-dot">·</span> Joined {{ $user->created_at->format('F Y') }}
+                                @endif
+                            </p>
                         </div>
 
-                        {{-- The Modal for Profile Picture Upload --}}
-                        <div id="profilePictureModal" class="modal">
-                            <div class="modal-content">
-                                <span class="close-button" onclick="closeProfilePictureModal()">&times;</span>
-                                <h2>Edit Profile Picture</h2>
-                                <form action="{{ route('account.updateProfilePicture') }}" method="POST" enctype="multipart/form-data">
+                        <div class="pf-stats">
+                            <a href="#borrowed" class="pf-stat"><strong>{{ $borrowed->count() }}</strong><span>Borrowed</span></a>
+                            <a href="#to-read" class="pf-stat"><strong>{{ $toRead->count() }}</strong><span>To read</span></a>
+                            <div class="pf-stat"><strong>{{ $reviewCount }}</strong><span>{{ Str::plural('Review', $reviewCount) }}</span></div>
+                        </div>
+                    </section>
+
+                    {{-- ================= BOOKS ================= --}}
+                    @foreach ([
+                        ['id' => 'borrowed', 'title' => 'Borrowed books', 'icon' => 'fa-book-open', 'items' => $borrowed,
+                         'empty' => 'Books you borrow show up here, ready to download.'],
+                        ['id' => 'to-read', 'title' => 'To read', 'icon' => 'fa-heart', 'items' => $toRead,
+                         'empty' => 'Tap “Add to read list” on any book to save it for later.'],
+                    ] as $shelf)
+                        <section class="pf-shelf" id="{{ $shelf['id'] }}">
+                            <div class="pf-shelf__head">
+                                <h2><i class="fa-solid {{ $shelf['icon'] }}"></i> {{ $shelf['title'] }}</h2>
+                                <span class="pf-shelf__count">{{ $shelf['items']->count() }}</span>
+                            </div>
+
+                            @if ($shelf['items']->count())
+                                <div class="book-collections">
+                                    @foreach ($shelf['items'] as $item)
+                                        @php $b = $item->book; @endphp
+                                        <a href="{{ route('bookPage', ['slug' => $b->slug]) }}" class="book-link">
+                                            <div class="card-container" title="{{ $b->title }}">
+                                                <div class="book-details">
+                                                    <img src="{{ Str::startsWith($b->cover_file_path, ['http://', 'https://']) ? $b->cover_file_path : asset('storage/books/' . $b->cover_file_path) }}"
+                                                        alt="{{ $b->title }} cover" class="image" loading="lazy">
+                                                    <h1>{{ $b->main_title }}</h1>
+                                                    <p class="card-author">{{ $b->author }}</p>
+                                                </div>
+                                            </div>
+                                        </a>
+                                    @endforeach
+                                </div>
+                            @else
+                                <div class="pf-empty">
+                                    <i class="fa-solid {{ $shelf['icon'] }}"></i>
+                                    <p>{{ $shelf['empty'] }}</p>
+                                    <a href="{{ route('advancedSearch') }}" class="pf-btn pf-btn--soft">Browse books</a>
+                                </div>
+                            @endif
+                        </section>
+                    @endforeach
+
+                    {{-- ================= SETTINGS ================= --}}
+                    <section class="pf-settings" id="settings">
+                        <h2><i class="fa-solid fa-gear"></i> Account settings</h2>
+
+                        <div class="pf-rows">
+                            {{-- Username --}}
+                            <div class="pf-row" data-row="username">
+                                <div class="pf-row__view">
+                                    <div><span class="pf-label">Username</span><span class="pf-value">{{ $user->username }}</span></div>
+                                    <button type="button" class="pf-btn pf-btn--ghost" onclick="pfEdit('username')"><i class="fa-solid fa-pen"></i> Edit</button>
+                                </div>
+                                <form class="pf-row__edit" method="POST" action="{{ route('account.updateUsername') }}">
                                     @csrf
-
-                                    <div>
-                                        <label for="profile_picture_upload">Upload Image:</label>
-                                        <input type="file" name="profile_picture_upload" id="profile_picture_upload" accept="image/*">
-                                        {{-- <small class="form-text text-muted">Choose an image file from your computer.</small> --}}
+                                    <label class="pf-label" for="pf-username">Username</label>
+                                    <input id="pf-username" type="text" name="username" value="{{ $user->username }}" required>
+                                    <div class="pf-row__actions">
+                                        <button type="button" class="pf-btn pf-btn--ghost" onclick="pfCancel('username')">Cancel</button>
+                                        <button type="submit" class="pf-btn pf-btn--solid">Save</button>
                                     </div>
+                                </form>
+                            </div>
 
-                                    <div style="margin-top: 10px;">
-                                        <label for="profile_picture_url">Or enter image URL:</label>
-                                        <input type="text" name="profile_picture_url" id="profile_picture_url" placeholder="Enter image URL">
-                                        <small class="form-text text-muted">Paste the URL of an image online.</small>
+                            {{-- Email --}}
+                            <div class="pf-row" data-row="email">
+                                <div class="pf-row__view">
+                                    <div><span class="pf-label">Email</span><span class="pf-value">{{ $user->email }}</span></div>
+                                    <button type="button" class="pf-btn pf-btn--ghost" onclick="pfEdit('email')"><i class="fa-solid fa-pen"></i> Edit</button>
+                                </div>
+                                <form class="pf-row__edit" method="POST" action="{{ route('account.updateEmail') }}">
+                                    @csrf
+                                    <label class="pf-label" for="pf-email">Email</label>
+                                    <input id="pf-email" type="email" name="email" value="{{ $user->email }}" required>
+                                    <div class="pf-row__actions">
+                                        <button type="button" class="pf-btn pf-btn--ghost" onclick="pfCancel('email')">Cancel</button>
+                                        <button type="submit" class="pf-btn pf-btn--solid">Save</button>
                                     </div>
+                                </form>
+                            </div>
 
-                                    <div style="margin-top: 15px;">
-                                        <button type="submit" class="edit-btn"><i class="fa-solid fa-save"></i> Save</button>
-                                        <button type="button" class="edit-btn" onclick="closeProfilePictureModal()"><i class="fa-solid fa-xmark"></i> Cancel</button>
+                            {{-- Password --}}
+                            <div class="pf-row" data-row="password">
+                                <div class="pf-row__view">
+                                    <div><span class="pf-label">Password</span><span class="pf-value">••••••••</span></div>
+                                    <button type="button" class="pf-btn pf-btn--ghost" onclick="pfEdit('password')"><i class="fa-solid fa-pen"></i> Change</button>
+                                </div>
+                                <form class="pf-row__edit" method="POST" action="{{ route('account.updatePassword') }}">
+                                    @csrf
+                                    <span class="pf-label">Change password</span>
+                                    <input type="password" name="current_password" placeholder="Current password" autocomplete="current-password" required>
+                                    <div class="pf-two">
+                                        <input type="password" name="new_password" placeholder="New password" autocomplete="new-password" required>
+                                        <input type="password" name="new_password_confirmation" placeholder="Confirm new password" autocomplete="new-password" required>
                                     </div>
+                                    <div class="pf-row__actions">
+                                        <button type="button" class="pf-btn pf-btn--ghost" onclick="pfCancel('password')">Cancel</button>
+                                        <button type="submit" class="pf-btn pf-btn--solid">Update password</button>
+                                    </div>
+                                </form>
+                            </div>
+
+                            {{-- Theme --}}
+                            <div class="pf-row">
+                                <div class="pf-row__view">
+                                    <div><span class="pf-label">Theme</span><span class="pf-value">Colors used across NoveLite</span></div>
+                                </div>
+                                <form method="POST" action="{{ route('theme.change') }}" class="pf-themes">
+                                    @csrf
+                                    @foreach (['default' => ['Default', '#412234', '#EAD7D7'], 'calm' => ['Calm', '#006D77', '#D7E5E4'], 'cozy' => ['Cozy', '#A35D25', '#EADFCC']] as $key => [$name, $c1, $c2])
+                                        <label class="pf-theme">
+                                            <input type="radio" name="theme" value="{{ $key }}" @checked($theme === $key) onchange="this.form.submit()">
+                                            <span class="pf-theme__swatch" style="--c1: {{ $c1 }}; --c2: {{ $c2 }}"></span>
+                                            <span>{{ $name }}</span>
+                                        </label>
+                                    @endforeach
                                 </form>
                             </div>
                         </div>
 
-                        {{-- USERNAME -------------------------- --}}
-                        <div id="usernameSection">
-                            <div id="usernameDisplay">
-                                <p class="user_name" id="usernameField">{{ $user->username }}</p>
-
-                                <button type="button" class="edit-btn" onclick="toggleEdit('username')"><i class="fa-solid fa-pen-to-square"></i> Edit Username</button>
+                        {{-- Danger zone --}}
+                        <div class="pf-danger">
+                            <div>
+                                <strong>Delete account</strong>
+                                <p>Removes your profile, reviews, borrowed books and read list. This can't be undone.</p>
                             </div>
-
-                            <form action="{{ route('account.updateUsername') }}" method="POST" id="usernameForm" style="display:none;">
+                            <form method="POST" action="{{ route('account.delete') }}"
+                                onsubmit="return confirm('Delete your NoveLite account? This removes your reviews, borrowed books and read list, and can\'t be undone.');">
                                 @csrf
-
-                                <input type="text" name="username" value="{{ $user->username }}" class="usernameInput">
-                                <button type="submit" class="edit-btn"><i class="fa-solid fa-save"></i> Save</button>
-                                <button type="button" class="edit-btn" onclick="cancelEdit('username')"><i class="fa-solid fa-xmark"></i> Cancel</button>
+                                @method('DELETE')
+                                <button type="submit" class="pf-btn pf-btn--danger"><i class="fa-regular fa-trash-can"></i> Delete account</button>
                             </form>
                         </div>
-
-                        {{-- LOGOUT -------------------------- --}}
-                        {{-- <form action="{{ route('logout') }}" method="POST" style="display:inline;">
-                            @csrf
-                            <button class="logOut"><i class="fa-solid fa-right-from-bracket"></i> Log out</button>
-                        </form> --}}
-
-                        {{-- DELETE ACCOUNT -------------------------- --}}
-                        <form action="{{ route('account.delete') }}" method="POST" style="display:inline;">
-                            @csrf
-                            @method('DELETE')
-                            <button class="deleteAccount"><i class="fa-regular fa-circle-xmark"></i> Delete Account</button>
-                        </form>
-                        {{-- THEME CHANGER ------------------------------}}
-                        <form method="POST" action="{{ route('theme.change') }}">
-                            @csrf
-                            <label>Theme:</label>
-                            <select name="theme" onchange="this.form.submit()" class="theme-select">
-                                <option value="default" {{ session('theme') === null ? 'selected' : '' }}>Default</option>
-                                <option value="calm" {{ session('theme') === 'calm' ? 'selected' : '' }}>Calm</option>
-                                <option value="cozy" {{ session('theme') === 'cozy' ? 'selected' : '' }}>Cozy</option>
-                            </select>
-                        </form>
-                    </div>
-
-
-                    <div class="ss2">
-                        <h1 class="header">Personal Information</h1>
-
-                        {{-- EMAIL-------------------------- --}}
-                        <div class="email" id="emailSection">
-                            <div id="emailDisplay">
-                                <div class="emailField">
-                                    <p class="field_header">Email</p>
-                                    <p id="emailField">{{ $user->email }}</p>
-                                </div>
-                                <button type="button" class="edit-btn" onclick="toggleEdit('email')"><i class="fa-solid fa-pen-to-square"></i> Edit</button>
-                            </div>
-                            <form action="{{ route('account.updateEmail') }}" method="POST" id="emailForm" style="display:none;">
-                                @csrf
-                                <p class="field_header" style="display:inline-block">Email</p>
-                                <input type="email" name="email" value="{{ $user->email }}">
-                                <button type="submit" class="edit-btn"><i class="fa-solid fa-save"></i> Save</button>
-                                <button type="button" class="edit-btn" onclick="cancelEdit('email')"><i class="fa-solid fa-xmark"></i> Cancel</button>
-                            </form>
-                        </div>
-
-                        {{-- PASSWORD -------------------------- --}}
-                        <div class="password" id="passwordSection">
-                            <div id="passwordDisplay">
-                                <div class="passwordField">
-                                    <p class="field_header">Password</p>
-                                    <p id="passwordField" class="passwordField">{{ str_repeat('•', strlen($user->password)) }}</p>
-                                </div>
-                                <button type="button" class="edit-btn" onclick="toggleEdit('password')"><i class="fa-solid fa-pen-to-square"></i> Edit</button>
-                            </div>
-                            <form action="{{ route('account.updatePassword') }}" method="POST" id="passwordForm" style="display:none;">
-                                @csrf
-                                <p class="field_header">Password</p>
-                                <input type="password" name="current_password" placeholder="Current Password" required>
-                                <input type="password" name="new_password" placeholder="New Password" required>
-                                <input type="password" name="new_password_confirmation" placeholder="Confirm New Password" required>
-                                <button type="submit" class="edit-btn"><i class="fa-solid fa-save"></i> Save</button>
-                                <button type="button" class="edit-btn" onclick="cancelEdit('password')"><i class="fa-solid fa-xmark"></i> Cancel</button>
-                            </form>
-                        </div>
-                    </div>
-                </div>
-
-
-                {{-- SECTION 2 -------------------------- --}}
-                <div class="section2">
-                    {{-- To Read List --}}
-                    <div class="toReadList">
-                        <h1 class="header">To Read List</h1>
-
-                        {{-- Cards --}}
-                        @foreach($user->toReadList as $toRead)
-                            <a href="{{ route('bookPage', ['slug' => $toRead->book->slug]) }}" class="item_card_link">
-                                <div class="card">
-                                    <div class="image">
-                                        <img src="{{ asset($toRead->book->cover_file_path) }}" alt="">
-                                    </div>
-                                    <div class="details">
-                                        <div class="book_details">
-                                            <p class="title">{{ $toRead->book->main_title }}</p>
-                                            <p class="author">{{ $toRead->book->author }}</p>
-                                        </div>
-                                        {{-- <button>Borrow</button> --}}
-                                    </div>
-                                </div>
-                            </a>
-                        @endforeach
-                    </div>
-
-                    {{-- Borrowed Books --}}
-                    <div class="borrowedBooks">
-                        <h1 class="header">Borrowed Books</h1>
-
-                        {{-- Cards --}}
-                        @foreach ($user->borrowedBooks as $borrowed)
-                        <a href="{{ route('bookPage', ['slug' => $borrowed->book->slug]) }}" class="item_card_link">
-                            <div class="card">
-                                <div class="image">
-                                    <img src="{{ asset($borrowed->book->cover_file_path) }}" alt="">
-                                </div>
-                                <div class="details">
-                                    <p class="title">{{ $borrowed->book->main_title }}</p>
-                                    <p class="author">{{ $borrowed->book->author }}</p>
-                                </div>
-                            </div>
-                        </a>
-                        @endforeach
-                    </div>
+                    </section>
                 </div>
             </div>
-        </div>
-    </main>
+
+            {{-- Profile picture dialog --}}
+            <div class="pf-modal" id="pf-photo" role="dialog" aria-modal="true" aria-labelledby="pf-photo-title" hidden>
+                <div class="pf-modal__card">
+                    <button type="button" class="pf-modal__close" onclick="pfClose('pf-photo')" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+                    <h3 id="pf-photo-title">Profile picture</h3>
+                    <form method="POST" action="{{ route('account.updateProfilePicture') }}" enctype="multipart/form-data">
+                        @csrf
+                        <label class="pf-drop">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                            <span><strong>Upload an image</strong><br><small>JPG or PNG, up to 2 MB</small></span>
+                            <input type="file" name="profile_picture_upload" accept="image/*" onchange="this.closest('.pf-drop').querySelector('small').textContent = this.files[0]?.name || ''">
+                        </label>
+                        <div class="pf-or"><span>or</span></div>
+                        <input type="url" name="profile_picture_url" placeholder="Paste an image link">
+                        <div class="pf-row__actions">
+                            <button type="button" class="pf-btn pf-btn--ghost" onclick="pfClose('pf-photo')">Cancel</button>
+                            <button type="submit" class="pf-btn pf-btn--solid">Save picture</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+
+        <script>
+            function pfEdit(row) {
+                document.querySelectorAll('.pf-row.is-editing').forEach((r) => r.classList.remove('is-editing'));
+                const el = document.querySelector(`.pf-row[data-row="${row}"]`);
+                el.classList.add('is-editing');
+                el.querySelector('.pf-row__edit input')?.focus();
+            }
+            function pfCancel(row) {
+                document.querySelector(`.pf-row[data-row="${row}"]`).classList.remove('is-editing');
+            }
+            function pfOpen(id) { document.getElementById(id).hidden = false; }
+            function pfClose(id) { document.getElementById(id).hidden = true; }
+            document.getElementById('pf-photo').addEventListener('click', (e) => {
+                if (e.target.id === 'pf-photo') pfClose('pf-photo');
+            });
+            document.addEventListener('keydown', (e) => { if (e.key === 'Escape') pfClose('pf-photo'); });
+        </script>
     @endsection
-
-    <script>
-        function toggleEdit(field) {
-        const form = document.getElementById(field + 'Form');
-        const displayDiv = document.getElementById(field + 'Display');
-        const displayChildren = displayDiv.querySelectorAll(':scope > *'); // Select direct children
-
-        if (form.style.display === 'none' || form.style.display === '') {
-            form.style.display = 'block';
-            displayChildren.forEach(child => {
-                if (child !== form) {
-                    child.style.display = 'none';
-                }
-            });
-        } else {
-            form.style.display = 'none';
-            displayChildren.forEach(child => {
-                child.style.display = 'block';
-            });
-        }
-    }
-
-    function cancelEdit(field) {
-        const form = document.getElementById(field + 'Form');
-        const displayDiv = document.getElementById(field + 'Display');
-        const displayChildren = displayDiv.querySelectorAll(':scope > *'); // Select direct children
-
-        form.style.display = 'none';
-        displayChildren.forEach(child => {
-            child.style.display = 'block';
-        });
-    }
-
-    function openProfilePictureModal() {
-        const modal = document.getElementById("profilePictureModal");
-        modal.style.display = "block";
-    }
-
-    function closeProfilePictureModal() {
-        const modal = document.getElementById("profilePictureModal");
-        modal.style.display = "none";
-    }
-
-    // Close the modal if the user clicks outside of it
-    window.onclick = function(event) {
-        const modal = document.getElementById("profilePictureModal");
-        if (event.target === modal) {
-            modal.style.display = "none";
-        }
-    }
-    </script>
-
-
 </body>
 
 </html>

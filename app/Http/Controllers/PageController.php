@@ -142,9 +142,13 @@ class PageController extends Controller
     public function accountPage()
     {
         $user = Auth::user();
-        // $user = User::find(1);
 
-        return view('user_account_page', compact('user'));
+        $toRead = $user->toReadList()->with('book')->orderByDesc('date_added')->get()->filter(fn ($r) => $r->book);
+        $borrowed = $user->borrowedBooks()->with('book')->orderByDesc('date_borrowed')->get()->filter(fn ($r) => $r->book);
+        $reviewCount = $user->reviews()->count();
+        $theme = session('theme') ?? request()->cookie('theme', 'default');
+
+        return view('user_account_page', compact('user', 'toRead', 'borrowed', 'reviewCount', 'theme'));
     }
 
     public function advancedSearch(Request $request)

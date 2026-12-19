@@ -66,7 +66,7 @@
                 </li> -->
 
                 @if(Auth::check())
-                    <li><button onclick="window.location.href='{{route('accountPage')}}'">My Account</button></li>
+                    <li><button onclick="window.location.href='{{route('accountPage')}}'">Profile</button></li>
                     
                     <li>
                         <form id ="logout" method="POST" action ="{{ route('logout') }}">
@@ -110,7 +110,7 @@
 
                 <div class="right-items">
                     @if(Auth::check())
-                        <li class="hideOnMobile"><button onclick="window.location.href='{{route('accountPage')}}'">My Account</button></li>
+                        <li class="hideOnMobile"><button onclick="window.location.href='{{route('accountPage')}}'">Profile</button></li>
                         
                         <!--The form is for the Logout as it generally good security practice to maintain routing for logout through POST -->
                         <form method="POST" action = "{{ route('logout') }}" >

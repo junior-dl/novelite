@@ -56,7 +56,22 @@ class User extends Authenticatable
 
     public function reviews(): HasMany
     {
-        return $this->hasMany(Review::class);
+        return $this->hasMany(Review::class, 'user_id', 'user_id');
+    }
+
+    /** Null when the user still has a placeholder picture (show their initial instead). */
+    public function getAvatarUrlAttribute(): ?string
+    {
+        $p = (string) $this->profile_picture_path;
+        if ($p === '' || str_contains($p, 'placehold.co') || str_contains($p, 'sample_pp')) {
+            return null;
+        }
+        return filter_var($p, FILTER_VALIDATE_URL) ? $p : asset($p);
+    }
+
+    public function getInitialAttribute(): string
+    {
+        return mb_strtoupper(mb_substr((string) $this->username, 0, 1)) ?: '?';
     }
 
 
