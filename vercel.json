@@ -1,4 +1,7 @@
 {
+  "regions": [
+    "sin1"
+  ],
   "framework": null,
   "outputDirectory": "public",
   "functions": {
@@ -8,9 +11,18 @@
     }
   },
   "routes": [
-    { "src": "/(css|assets|imgSaves)/(.*)", "dest": "/$1/$2" },
-    { "src": "/(favicon\\.ico|robots\\.txt)", "dest": "/$1" },
-    { "src": "/(.*)", "dest": "/api/index.php" }
+    {
+      "src": "/(css|assets|imgSaves)/(.*)",
+      "dest": "/$1/$2"
+    },
+    {
+      "src": "/(favicon\\.ico|robots\\.txt)",
+      "dest": "/$1"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/api/index.php"
+    }
   ],
   "env": {
     "APP_ENV": "production",
