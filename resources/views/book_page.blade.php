@@ -346,67 +346,23 @@
     {{-- Script to initialize swiperJS --}}
     <script>
         document.addEventListener("DOMContentLoaded", function() {
-            const swiper = new Swiper('.swiper', {
-                slidesPerView: 4, // Shows 4 books at a time on larger screens
-                slidesPerGroup: 4, // Moves 4 books per navigation click on larger screens
-                spaceBetween: 0, // Reduce space between slides on larger screens
-                initialSlide: 0,
-                loop: false, // Set to true if you want the slider to loop
-
+            const swiper = new Swiper('.recommendations .swiper', {
+                slidesPerView: 2,
+                slidesPerGroup: 2,
+                spaceBetween: 16,
                 navigation: {
-                    nextEl: '.swiper-button-next',
-                    prevEl: '.swiper-button-prev',
+                    nextEl: '.recommendations .swiper-button-next',
+                    prevEl: '.recommendations .swiper-button-prev',
                 },
                 pagination: {
-                    el: '.swiper-pagination',
+                    el: '.recommendations .swiper-pagination',
                     clickable: true,
                 },
-                // Responsive breakpoints
                 breakpoints: {
-                    // when window width is < 320px
-                    0: { // Key of 0 will apply to the smallest screens
-                        slidesPerView: 1,
-                        slidesPerGroup: 1,
-                        spaceBetween: 5 // Example: tighter spacing on very small screens
-                    },
-                    // when window width is <= 320px
-                    320: {
-                        slidesPerView: 1,
-                        slidesPerGroup: 1,
-                        spaceBetween: 10
-                    },
-                    // when window width is <= 414px (adjust as needed for typical small phones)
-                    414: {
-                        slidesPerView: 1,
-                        slidesPerGroup: 1,
-                        spaceBetween: 10
-                    },
-                    // when window width is <= 640px (typical smaller tablets/larger phones)
-                    640: {
-                        slidesPerView: 1,
-                        slidesPerGroup: 1,
-                        spaceBetween: 10
-                    },
-                    // when window width is <= 768px (typical tablets)
-                    768: {
-                        slidesPerView: 2,
-                        slidesPerGroup: 2,
-                        spaceBetween: 15
-                    },
-                    // when window width is <= 1024px (smaller desktops/larger tablets)
-                    1024: {
-                        slidesPerView: 3,
-                        slidesPerGroup: 3,
-                        spaceBetween: 25
-                    },
-                    // when window width is <= 1300px (larger desktops)
-                    1300: {
-                        slidesPerView: 4,
-                        slidesPerGroup: 4,
-                        spaceBetween: 30
-                    },
-                    // No need for a default as the initial settings cover larger screens
-                }
+                    1100: { slidesPerView: 5, slidesPerGroup: 5, spaceBetween: 20 },
+                    860:  { slidesPerView: 4, slidesPerGroup: 4, spaceBetween: 18 },
+                    560:  { slidesPerView: 3, slidesPerGroup: 3, spaceBetween: 16 },
+                },
             });
 
             console.log(swiper); // Check if Swiper initializes
