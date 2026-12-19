@@ -17,6 +17,7 @@
     <link href="/css/bookPage.css" rel="stylesheet">
     <link href="/css/bookPageResponsiveLayout.css" rel="stylesheet">
     <link href="/css/book_page_carousel.css" rel="stylesheet">
+    <link href="/css/book_page_refresh.css" rel="stylesheet">
 
     <title>{{ $book->title }} | NoveLite</title>
 </head>
@@ -58,9 +59,17 @@
                             @endif
                             <div class="author">by <span class="authorName">{{ $book->author }}</span></div>
 
+                            @if ($relatedSubjects->count() > 0)
+                                <div class="genre-chips">
+                                    @foreach ($relatedSubjects as $chip)
+                                        <a class="genre-chip" href="{{ route('collection.show', ['slug' => $chip->slug]) }}">{{ $chip->subject_name }}</a>
+                                    @endforeach
+                                </div>
+                            @endif
+
                             {{-- PRODUCT DETAILS ---------- --}}
                             <div class="product-details">
-                                <h2>Product Details</h2>
+                                <h2>Details</h2>
                                 <table>
 
                                     @if ($book->publisher)
@@ -85,7 +94,7 @@
                                     @if ($book->language)
                                         <tr>
                                             <th>Language</th>
-                                            <td>{{ $book->language }}</td>
+                                            <td>{{ $book->language_name }}</td>
                                         </tr>
                                     @endif
                                     @if ($book->isbn)
@@ -154,23 +163,6 @@
                         <h2>Description</h2>
                         <p>{{ $book->description }}</p>
                     </div>
-
-                    {{-- RELATED SUBJECTS ------------------------ --}}
-                    @if ($relatedSubjects->count() > 0)
-                        <div class="related-subjects">
-                            <h2>Related Subjects</h2>
-                            <div class="buttons">
-                                @foreach ($relatedSubjects as $relatedSubject)
-                                    <a href="{{ route('collection.show', ['slug' => $relatedSubject->slug]) }}">
-                                        <button>
-                                            <div>{{ $relatedSubject->subject_name }}</div>
-                                            <i class="fa-solid fa-chevron-right"></i>
-                                        </button>
-                                    </a>
-                                @endforeach
-                            </div>
-                        </div>
-                    @endif
 
                     {{-- BOOK RECOMMENDATIONS -------------------- --}}
                     @if ($recommendations->count() > 0)

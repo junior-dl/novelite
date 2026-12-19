@@ -1,0 +1,381 @@
+/* =========================================================
+   Book page refresh — same palette (uses the theme variables
+   from main.css, so the alternate themes keep working).
+   Loaded last; overrides bookPage.css.
+   ========================================================= */
+
+main .main_section {
+    --radius: 18px;
+    --soft: color-mix(in srgb, var(--secondary-color) 8%, transparent);
+    --line: color-mix(in srgb, var(--primary-color) 12%, transparent);
+    --muted: color-mix(in srgb, var(--primary-color) 62%, transparent);
+    color: var(--primary-color);
+}
+
+/* ---------- Hero: cover + details ---------- */
+main .main_section .main_book_details {
+    display: grid;
+    grid-template-columns: minmax(220px, 320px) 1fr;
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    align-items: start;
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    margin-bottom: 2.5rem;
+    background: linear-gradient(135deg,
+            color-mix(in srgb, var(--background-color) 55%, var(--accent-color)) 0%,
+            var(--accent-color) 70%);
+    border-radius: var(--radius);
+}
+
+main .main_section .book_cover_image {
+    width: 100%;
+    border: none;
+    padding: 0;
+    background: none;
+}
+
+main .main_section .book_cover_image .image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border: none;
+    border-radius: 10px;
+    box-shadow:
+        0 1px 2px color-mix(in srgb, var(--primary-color) 20%, transparent),
+        0 18px 40px -12px color-mix(in srgb, var(--primary-color) 45%, transparent);
+}
+
+main .main_section .book_details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding-top: 0.25rem;
+}
+
+main .main_section .book-title {
+    margin: 0;
+    font-size: clamp(1.9rem, 3.2vw, 2.75rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--primary-color);
+}
+
+main .main_section .book-subtitle {
+    margin: -0.35rem 0 0;
+    font-size: 1.05rem;
+    line-height: 1.45;
+    color: var(--muted);
+    opacity: 1;
+}
+
+main .main_section .author {
+    font-size: 1rem;
+    color: var(--muted);
+}
+
+main .main_section .author .authorName {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--secondary-color);
+}
+
+/* Genre chips under the author */
+main .main_section .genre-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+main .main_section .genre-chip {
+    padding: 0.3rem 0.85rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-decoration: none;
+    color: var(--secondary-color);
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    transition: background 0.15s, color 0.15s;
+}
+
+main .main_section .genre-chip:hover {
+    color: var(--accent-color);
+    background: var(--secondary-color);
+}
+
+/* Details as a compact grid instead of a table look */
+main .main_section .product-details h2 {
+    margin: 0.4rem 0 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+main .main_section .product-details table {
+    border-collapse: collapse;
+    width: auto;
+}
+
+main .main_section .product-details th,
+main .main_section .product-details td {
+    padding: 0.45rem 1.5rem 0.45rem 0;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.95rem;
+}
+
+main .main_section .product-details th {
+    font-weight: 400;
+    color: var(--muted);
+}
+
+main .main_section .product-details td {
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+/* ---------- Actions ---------- */
+main .main_section .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+}
+
+main .main_section .actions form {
+    margin: 0;
+}
+
+main .main_section .actions .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1.6rem;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform 0.12s, box-shadow 0.12s, background 0.12s;
+}
+
+main .main_section .actions .borrow-btn,
+main .main_section .actions .download-btn {
+    color: var(--accent-color);
+    background: var(--primary-color);
+    border: 1px solid var(--primary-color);
+    box-shadow: 0 6px 16px -6px color-mix(in srgb, var(--primary-color) 60%, transparent);
+}
+
+main .main_section .actions .borrow-btn:hover,
+main .main_section .actions .download-btn:hover {
+    background: var(--secondary-color);
+    transform: translateY(-1px);
+}
+
+main .main_section .actions .add_to_wishlist,
+main .main_section .actions .added_to_wishlist {
+    color: var(--secondary-color);
+    background: transparent;
+    border: 1px solid color-mix(in srgb, var(--secondary-color) 45%, transparent);
+}
+
+main .main_section .actions .add_to_wishlist:hover {
+    background: var(--soft);
+}
+
+main .main_section .actions .added_to_wishlist {
+    color: var(--accent-color);
+    background: var(--secondary-color);
+}
+
+/* ---------- Sections ---------- */
+main .main_section .description,
+main .main_section .related-subjects,
+main .main_section .recommendations,
+main .main_section .review-form {
+    margin-bottom: 2.75rem;
+}
+
+main .main_section .description h2,
+main .main_section .related-subjects h2,
+main .main_section .recommendations h2,
+main .main_section .review-form h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0 0 1rem;
+    font-size: 1.5rem;
+    font-style: normal;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--primary-color);
+}
+
+main .main_section .description h2::after,
+main .main_section .related-subjects h2::after,
+main .main_section .recommendations h2::after,
+main .main_section .review-form h2::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+}
+
+main .main_section .description p {
+    max-width: 75ch;
+    margin: 0;
+    padding: 0;
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: color-mix(in srgb, var(--primary-color) 88%, transparent);
+    border: none;
+    background: none;
+}
+
+/* Related subjects: chips already show genres up top, keep these as soft cards */
+main .main_section .related-subjects .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+main .main_section .related-subjects .buttons a {
+    text-decoration: none;
+}
+
+main .main_section .related-subjects .buttons button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    min-width: 200px;
+    padding: 0.9rem 1.1rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+}
+
+main .main_section .related-subjects .buttons button:hover {
+    color: var(--accent-color);
+    background: var(--secondary-color);
+}
+
+/* Recommendation cards */
+main .main_section .recommendations .card-link {
+    display: block;
+    overflow: hidden;
+    text-decoration: none;
+    background: var(--accent-color);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+main .main_section .recommendations .card-link:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px -14px color-mix(in srgb, var(--primary-color) 50%, transparent);
+}
+
+main .main_section .recommendations .card-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border: none;
+    border-radius: 0;
+}
+
+main .main_section .recommendations .c-description {
+    padding: 0.75rem 0.9rem 0.9rem;
+}
+
+main .main_section .recommendations .c-title {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin: 0 0 0.25rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--primary-color);
+}
+
+main .main_section .recommendations .c-author {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+/* Review form */
+main .main_section .review-container {
+    padding: 1.5rem;
+    background: var(--soft);
+    border-radius: var(--radius);
+}
+
+main .main_section .review-form textarea {
+    width: 100%;
+    min-height: 120px;
+    padding: 0.85rem 1rem;
+    font: inherit;
+    color: var(--primary-color);
+    background: var(--accent-color);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    resize: vertical;
+}
+
+main .main_section .review-form textarea:focus {
+    outline: 2px solid color-mix(in srgb, var(--secondary-color) 50%, transparent);
+    outline-offset: 1px;
+}
+
+main .main_section .review-form .btn {
+    margin-top: 0.75rem;
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    color: var(--accent-color);
+    background: var(--primary-color);
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+main .main_section .review-form .star {
+    font-size: 1.8rem;
+    color: var(--secondary-color);
+    cursor: pointer;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 760px) {
+    main .main_section .main_book_details {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+    }
+
+    main .main_section .book_cover_image {
+        max-width: 240px;
+    }
+
+    main .main_section .book_details {
+        align-items: center;
+    }
+
+    main .main_section .genre-chips,
+    main .main_section .actions {
+        justify-content: center;
+    }
+}

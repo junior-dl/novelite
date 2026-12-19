@@ -78,6 +78,14 @@ class Book extends Model
         return isset($parts[1]) ? trim($parts[1]) : null;
     }
 
+    public function getLanguageNameAttribute(): string
+    {
+        $names = ['en' => 'English', 'fr' => 'French', 'de' => 'German', 'es' => 'Spanish', 'it' => 'Italian',
+                  'pt' => 'Portuguese', 'nl' => 'Dutch', 'fi' => 'Finnish', 'sv' => 'Swedish', 'la' => 'Latin',
+                  'zh' => 'Chinese', 'ja' => 'Japanese', 'ru' => 'Russian', 'el' => 'Greek', 'tl' => 'Tagalog'];
+        return $names[$this->language] ?? strtoupper((string) $this->language);
+    }
+
     public function reviews(): HasMany
     {
         return $this->hasMany(Review::class, 'book_id', 'book_id');
