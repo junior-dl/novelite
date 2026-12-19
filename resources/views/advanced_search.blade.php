@@ -29,7 +29,7 @@
                 <div class="main_section">
 
                     <div class="search-header">
-                        <h1>Results</h1>
+                        <h1>{{ !empty($subject) ? 'Books about “' . $subject . '”' : 'Results' }}</h1>
                         <div class="searchBar">
                             <button class="menu"><i class="fa-solid fa-bars"></i></button>
                             <form action="{{ route('advancedSearch') }}" method="GET">

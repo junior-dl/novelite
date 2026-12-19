@@ -139,9 +139,18 @@ class PageController extends Controller
     {
         $books = collect(); // Initialize an empty collection of books
         $searchTerm = $request->input('q');
+        $subject = $request->input('subject');
 
-        if ($searchTerm) {
-            $books = Book::where('title', 'like', '%' . $searchTerm . '%')->paginate(12);
+        if ($subject) {
+            // Exact Gutenberg subject heading, e.g. "Dragons -- Fiction"
+            $books = Book::whereRaw('subjects @> ?::jsonb', [json_encode([$subject])])
+                ->orderByDesc('download_count')
+                ->paginate(12)
+                ->withQueryString();
+        } elseif ($searchTerm) {
+            $books = Book::where('title', 'ilike', '%' . $searchTerm . '%')
+                ->paginate(12)
+                ->withQueryString();
         }
 
         // Fetch all unique formats for the filter
@@ -157,7 +166,7 @@ class PageController extends Controller
             ->distinct()
             ->get();
 
-        return view('advanced_search', compact('books', 'formats', 'languages', 'subjects', 'searchTerm'));
+        return view('advanced_search', compact('books', 'formats', 'languages', 'subjects', 'searchTerm', 'subject'));
     }
 
     //FREQUENTLY ASKED QUESTIONS PAGE

@@ -168,7 +168,6 @@
                         <aside class="book-facts">
                             <h3>About this book</h3>
                             <dl>
-                                <div><dt>Downloads on Gutenberg</dt><dd>{{ number_format((float) ($book->download_count ?? 0)) }}</dd></div>
                                 <div><dt>Borrowed on NoveLite</dt><dd>{{ $book->times_borrowed }} {{ Str::plural('time', $book->times_borrowed) }}</dd></div>
                             </dl>
                             @php $subjects = is_array($book->subjects) ? $book->subjects : []; @endphp
@@ -176,7 +175,7 @@
                                 <h4>Subjects</h4>
                                 <ul>
                                     @foreach (array_slice($subjects, 0, 6) as $subject)
-                                        <li>{{ $subject }}</li>
+                                        <li><a href="{{ route('advancedSearch', ['subject' => $subject]) }}">{{ $subject }}</a></li>
                                     @endforeach
                                 </ul>
                             @endif
