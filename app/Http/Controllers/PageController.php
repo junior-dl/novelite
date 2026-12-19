@@ -46,13 +46,25 @@ class PageController extends Controller
     //LOGIN PAGE
     public function login()
     {
-        return view('login');
+        $covers = $this->authCovers();
+        return view('login', compact('covers'));
     }
 
     //SIGNUP PAGE
     public function signup()
     {
-        return view('signup');
+        $covers = $this->authCovers();
+        return view('signup', compact('covers'));
+    }
+
+    // A few popular covers for the login/signup side panel
+    private function authCovers()
+    {
+        return Book::whereNotNull('cover_file_path')
+            ->where('cover_file_path', 'like', 'http%')
+            ->orderByDesc('download_count')
+            ->limit(3)
+            ->get(['book_id', 'title', 'cover_file_path']);
     }
 
     //POPULAR/TRENDING BOOKS PAGE
@@ -73,13 +85,13 @@ class PageController extends Controller
 
         $credentials = $request->only('email', 'password');
 
-        if (Auth::attempt($credentials)) {
+        if (Auth::attempt($credentials, $request->boolean('remember'))) {
             $request->session()->regenerate();
             return redirect()->route('home')->with('success', 'You are logged in!');
         }
 
-        return back()->withErrors([
-            'email' => 'Invalid login credentials.',
+        return back()->withInput($request->only('email', 'remember'))->withErrors([
+            'email' => 'That email and password don\'t match an account.',
         ]);
     }
 

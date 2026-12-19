@@ -1,102 +1,90 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NoveLite</title>
-
-    <!--CSS for login/signup pages -->
-    <link href="/css/authentication.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <title>Create an account | NoveLite</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link href="/css/auth_refresh.css" rel="stylesheet">
 </head>
-
 <body>
     @extends('layouts.layout')
-
     @section('content')
-    <main>
-        <div class="auth_container">
-            <div class="authentication_section">
-                <div class="left_side">
-                    <h1>Sign up</h1>
-                    <div class="subtext">
-                        Sign up for a NoveLite account to access free digital content
-                        from Novel Library
+        <main>
+            <div class="auth-wrap">
+                <div class="auth-card">
+                    @include('partials.auth_side', [
+                        'heading' => 'Join NoveLite',
+                        'lead' => 'A free account opens up the whole library.',
+                    ])
+
+                    <div class="auth-form">
+                        <h2>Create an account</h2>
+                        <p class="auth-form__sub">Already have one? <a href="{{ route('login') }}">Log in</a></p>
+
+                        <form method="POST" action="{{ route('handleSignup') }}" novalidate>
+                            @csrf
+
+                            <div class="auth-field">
+                                <label for="username">Username</label>
+                                <div class="auth-input @error('username') has-error @enderror">
+                                    <i class="fa-regular fa-user"></i>
+                                    <input type="text" id="username" name="username" value="{{ old('username') }}"
+                                        placeholder="Pick a username" autocomplete="username" required autofocus>
+                                </div>
+                                @error('username') <p class="auth-error">{{ $message }}</p> @enderror
+                            </div>
+
+                            <div class="auth-field">
+                                <label for="email">Email address</label>
+                                <div class="auth-input @error('email') has-error @enderror">
+                                    <i class="fa-regular fa-envelope"></i>
+                                    <input type="email" id="email" name="email" value="{{ old('email') }}"
+                                        placeholder="you@example.com" autocomplete="email" required>
+                                </div>
+                                @error('email') <p class="auth-error">{{ $message }}</p> @enderror
+                            </div>
+
+                            <div class="auth-row">
+                                <div class="auth-field">
+                                    <label for="password">Password</label>
+                                    <div class="auth-input @error('password') has-error @enderror">
+                                        <i class="fa-solid fa-lock"></i>
+                                        <input type="password" id="password" name="password" placeholder="At least 6 characters"
+                                            autocomplete="new-password" minlength="6" required>
+                                        <button type="button" class="auth-eye" data-target="password" aria-label="Show password">
+                                            <i class="fa-regular fa-eye"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="auth-field">
+                                    <label for="password_confirmation">Confirm password</label>
+                                    <div class="auth-input">
+                                        <i class="fa-solid fa-lock"></i>
+                                        <input type="password" id="password_confirmation" name="password_confirmation"
+                                            placeholder="Type it again" autocomplete="new-password" required>
+                                        <button type="button" class="auth-eye" data-target="password_confirmation" aria-label="Show password">
+                                            <i class="fa-regular fa-eye"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="auth-strength" aria-live="polite">
+                                <div class="auth-strength__bar"><span></span></div>
+                                <p class="auth-strength__text">Use 6 or more characters. Mixing in numbers and symbols makes it stronger.</p>
+                            </div>
+                            @error('password') <p class="auth-error">{{ $message }}</p> @enderror
+                            @error('signup') <p class="auth-error">{{ $message }}</p> @enderror
+
+                            <button type="submit" class="auth-submit">Create account</button>
+                        </form>
                     </div>
                 </div>
-                <div class="right_side">
-                    <h1>NoveLite Account</h1>
-                    <form method="POST" action="{{ route('handleSignup') }}">
-                        @csrf
-                        <label>Username</label>
-                        <input type="text" name="username" placeholder="Username" required>
-
-                        <label>Email Address</label>
-                        <input type="email" name="email" placeholder="Email Address" required>
-
-                        <label>Password</label>
-                        <div class="password-container">
-                            <input type="password" name="password" id="password" placeholder="Password" required>
-                            <i class="fa-solid fa-eye" onclick="togglePassword()" id="toggleIcon" style="position: absolute; right: 15px; top: 55%; transform: translateY(-50%); cursor: pointer;"></i>
-                        </div>
-
-                        <label>Confirm Password</label>
-                        <div class="password-container">
-                            <input type="password" name="password_confirmation" id="confirm_password"  placeholder="Re-type Password" required>
-                            <i class="fa-solid fa-eye" onclick="toggleConfirmPassword()" id="confirm_toggleIcon" style="position: absolute; right: 15px; top: 55%; transform: translateY(-50%); cursor: pointer;"></i>
-                        </div>
-                        
-                        @if ($errors->has('username'))
-                            <div class="error-message">
-                                <p>{{ $errors->first('username') }}</p>
-                            </div>
-                        @elseif ($errors->has('email'))
-                            <div class="error-message">
-                                <p>{{ $errors->first('email') }}</p>
-                            </div>
-                        @elseif ($errors->has('password'))
-                            <div class="error-message">
-                                <p>{{ $errors->first('password') }}</p>
-                            </div>
-                        @elseif ($errors->has('signup'))
-                            <div class="error-message">
-                                <p>{{ $errors->first('signup') }}</p>
-                            </div>
-                        @endif
-
-                        <button type="submit">Sign Up</button>
-
-                        <span class="bottom-text">Already have an account? <a href="{{route('login')}}">Log In</a> here.</span>
-                    </form>
-                </div>
-            </div>    
-        </div>
-    </main>
+            </div>
+        </main>
+        @include('partials.auth_script')
     @endsection
-
-    <!--JavaScript for password visibility -->
-    <script>
-        function togglePassword() {
-            const passwordField = document.getElementById("password");
-            const toggleIcon = document.getElementById("toggleIcon");
-            const isPassword = passwordField.type === "password";
-
-            passwordField.type = isPassword ? "text" : "password";
-            toggleIcon.classList.toggle("fa-eye");
-            toggleIcon.classList.toggle("fa-eye-slash");
-        }
-
-        function toggleConfirmPassword() {
-            const passwordField = document.getElementById("confirm_password");
-            const toggleIcon = document.getElementById("confirm_toggleIcon");
-            const isPassword = passwordField.type === "password";
-
-            passwordField.type = isPassword ? "text" : "password";
-            toggleIcon.classList.toggle("fa-eye");
-            toggleIcon.classList.toggle("fa-eye-slash");
-        }
-    </script>
 </body>
-
 </html>
