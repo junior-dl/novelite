@@ -20,10 +20,10 @@
                 </div>
 
                 <div class="main_section pg">
-                    <header class="pg-head">
+                    <div class="pg-head">
                         <h1>Get in touch</h1>
                         <p>Questions, feedback or a bug to report? Pick the quickest route below.</p>
-                    </header>
+                    </div>
 
                     {{-- Quick routes (all real, on-site) --}}
                     <div class="pg-routes">

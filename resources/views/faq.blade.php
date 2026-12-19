@@ -37,10 +37,10 @@
                 </div>
 
                 <div class="main_section pg">
-                    <header class="pg-head">
+                    <div class="pg-head">
                         <h1>Frequently asked questions</h1>
                         <p>Quick answers about accounts, borrowing and downloads.</p>
-                    </header>
+                    </div>
 
                     <div class="fq-layout">
                         <div class="fq-groups">

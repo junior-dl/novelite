@@ -4,6 +4,10 @@
 
 main .pg,
 main .auth-wrap {
+    /* auth_refresh.css variables, so its inputs work outside .auth-wrap too */
+    --au-soft: color-mix(in srgb, var(--secondary-color) 8%, transparent);
+    --au-line: color-mix(in srgb, var(--primary-color) 14%, transparent);
+    --au-muted: color-mix(in srgb, var(--primary-color) 62%, transparent);
     --pg-soft: color-mix(in srgb, var(--secondary-color) 8%, transparent);
     --pg-line: color-mix(in srgb, var(--primary-color) 12%, transparent);
     --pg-muted: color-mix(in srgb, var(--primary-color) 62%, transparent);
