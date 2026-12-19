@@ -58,6 +58,79 @@
                         </div>
                     </section>
 
+                    @if ($isAdmin)
+                        @php
+                            $openMessages = $messages->whereNull('handled_at')->count();
+                            $openRequests = $requests->whereNull('handled_at')->count();
+                        @endphp
+                        <nav class="pf-tabs" aria-label="Profile sections">
+                            <a href="{{ route('accountPage') }}" class="pf-tab {{ $tab === 'library' ? 'is-active' : '' }}"><i class="fa-solid fa-book-bookmark"></i> My library</a>
+                            <a href="{{ route('accountPage', ['tab' => 'messages']) }}" class="pf-tab {{ $tab === 'messages' ? 'is-active' : '' }}">
+                                <i class="fa-regular fa-envelope"></i> Messages
+                                @if ($openMessages)<span class="pf-tab__badge">{{ $openMessages }}</span>@endif
+                            </a>
+                            <a href="{{ route('accountPage', ['tab' => 'requests']) }}" class="pf-tab {{ $tab === 'requests' ? 'is-active' : '' }}">
+                                <i class="fa-solid fa-book-medical"></i> Book requests
+                                @if ($openRequests)<span class="pf-tab__badge">{{ $openRequests }}</span>@endif
+                            </a>
+                        </nav>
+                    @endif
+
+                    @if ($tab === 'messages')
+                        <section class="pf-inbox">
+                            <h2><i class="fa-regular fa-envelope"></i> Contact messages</h2>
+                            @forelse ($messages as $m)
+                                <article class="pf-item {{ $m->handled_at ? 'is-done' : '' }}">
+                                    <header class="pf-item__head">
+                                        <div>
+                                            <strong>{{ $m->subject }}</strong>
+                                            <p class="pf-item__meta">
+                                                {{ $m->name }} · <a href="mailto:{{ $m->email }}">{{ $m->email }}</a>
+                                                @if ($m->user_id) · <span class="pf-chip">Member</span> @endif
+                                                · {{ optional($m->created_at)->diffForHumans() }}
+                                            </p>
+                                        </div>
+                                        <form method="POST" action="{{ route('admin.toggle', ['type' => 'messages', 'id' => $m->id]) }}">
+                                            @csrf
+                                            <button type="submit" class="pf-btn {{ $m->handled_at ? 'pf-btn--ghost' : 'pf-btn--soft' }}">
+                                                @if ($m->handled_at) <i class="fa-solid fa-rotate-left"></i> Reopen @else <i class="fa-solid fa-check"></i> Mark done @endif
+                                            </button>
+                                        </form>
+                                    </header>
+                                    <p class="pf-item__body">{{ $m->message }}</p>
+                                </article>
+                            @empty
+                                <div class="pf-empty"><i class="fa-regular fa-envelope-open"></i><p>No messages yet. Anything sent from the Contact page shows up here.</p></div>
+                            @endforelse
+                        </section>
+                    @elseif ($tab === 'requests')
+                        <section class="pf-inbox">
+                            <h2><i class="fa-solid fa-book-medical"></i> Book requests</h2>
+                            @forelse ($requests as $r)
+                                <article class="pf-item {{ $r->handled_at ? 'is-done' : '' }}">
+                                    <header class="pf-item__head">
+                                        <div>
+                                            <strong>{{ $r->title }}</strong> <span class="pf-item__by">by {{ $r->author }}</span>
+                                            <p class="pf-item__meta">
+                                                <span class="pf-chip">{{ $r->genre }}</span>
+                                                · <a href="mailto:{{ $r->email }}">{{ $r->email }}</a>
+                                                · {{ optional($r->created_at)->diffForHumans() }}
+                                            </p>
+                                        </div>
+                                        <form method="POST" action="{{ route('admin.toggle', ['type' => 'requests', 'id' => $r->id]) }}">
+                                            @csrf
+                                            <button type="submit" class="pf-btn {{ $r->handled_at ? 'pf-btn--ghost' : 'pf-btn--soft' }}">
+                                                @if ($r->handled_at) <i class="fa-solid fa-rotate-left"></i> Reopen @else <i class="fa-solid fa-check"></i> Mark done @endif
+                                            </button>
+                                        </form>
+                                    </header>
+                                    @if ($r->info)<p class="pf-item__body">{{ $r->info }}</p>@endif
+                                </article>
+                            @empty
+                                <div class="pf-empty"><i class="fa-solid fa-book-medical"></i><p>No book requests yet.</p></div>
+                            @endforelse
+                        </section>
+                    @else
                     {{-- ================= BOOKS ================= --}}
                     @foreach ([
                         ['id' => 'borrowed', 'title' => 'Borrowed books', 'icon' => 'fa-book-open', 'items' => $borrowed,
@@ -189,6 +262,7 @@
                             </form>
                         </div>
                     </section>
+                    @endif
                 </div>
             </div>
 

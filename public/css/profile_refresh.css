@@ -570,3 +570,105 @@ main .pf-or::after {
         grid-template-columns: 1fr;
     }
 }
+
+/* ---------- Admin tabs & inbox ---------- */
+main .pf-tabs {
+    display: flex;
+    gap: 0.4rem;
+    margin: 0 0 1.75rem;
+    padding: 0.35rem;
+    width: fit-content;
+    max-width: 100%;
+    overflow-x: auto;
+    background: var(--pf-soft);
+    border-radius: 999px;
+}
+
+main .pf-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55rem 1.1rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    white-space: nowrap;
+    color: var(--pf-muted);
+    text-decoration: none;
+    border-radius: 999px;
+    transition: background 0.15s, color 0.15s;
+}
+
+main .pf-tab:hover { color: var(--primary-color); }
+
+main .pf-tab.is-active {
+    color: var(--accent-color);
+    background: var(--primary-color);
+}
+
+main .pf-tab__badge {
+    min-width: 1.4rem;
+    padding: 0.05rem 0.4rem;
+    font-size: 0.75rem;
+    text-align: center;
+    color: var(--primary-color);
+    background: var(--background-color);
+    border-radius: 999px;
+}
+
+main .pf-inbox {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+
+main .pf-item {
+    padding: 1.1rem 1.3rem;
+    background: #fff;
+    border: 1px solid var(--pf-line);
+    border-left: 4px solid var(--secondary-color);
+    border-radius: 14px;
+}
+
+main .pf-item.is-done {
+    opacity: 0.6;
+    border-left-color: var(--pf-line);
+}
+
+main .pf-item__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+main .pf-item__head strong { font-size: 1.05rem; }
+
+main .pf-item__by { color: var(--pf-muted); }
+
+main .pf-item__meta {
+    margin: 0.3rem 0 0;
+    font-size: 0.88rem;
+    color: var(--pf-muted);
+}
+
+main .pf-item__meta a { color: var(--secondary-color); }
+
+main .pf-item__body {
+    margin: 0.8rem 0 0;
+    line-height: 1.6;
+    white-space: pre-line;
+}
+
+main .pf-chip {
+    display: inline-block;
+    padding: 0.05rem 0.55rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--secondary-color);
+    background: var(--pf-soft);
+    border-radius: 999px;
+}
+
+@media (max-width: 640px) {
+    main .pf-item__head { flex-direction: column; }
+}

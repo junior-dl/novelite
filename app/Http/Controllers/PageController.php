@@ -161,7 +161,12 @@ class PageController extends Controller
         $reviewCount = $user->reviews()->count();
         $theme = session('theme') ?? request()->cookie('theme', 'default');
 
-        return view('user_account_page', compact('user', 'toRead', 'borrowed', 'reviewCount', 'theme'));
+        $isAdmin = (bool) $user->is_admin;
+        $tab = $isAdmin && in_array(request('tab'), ['messages', 'requests'], true) ? request('tab') : 'library';
+        $messages = $isAdmin ? \App\Models\ContactMessage::orderByRaw('handled_at IS NOT NULL')->orderByDesc('created_at')->get() : collect();
+        $requests = $isAdmin ? \App\Models\BookRequest::orderByRaw('handled_at IS NOT NULL')->orderByDesc('created_at')->get() : collect();
+
+        return view('user_account_page', compact('user', 'toRead', 'borrowed', 'reviewCount', 'theme', 'isAdmin', 'tab', 'messages', 'requests'));
     }
 
     public function advancedSearch(Request $request)

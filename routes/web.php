@@ -61,6 +61,9 @@ Route::prefix('book')->group(function () {
 
 // ACCOUNT
 Route::get('/account_page', [PageController::class, 'accountPage'])->name('accountPage')->middleware('auth');
+Route::post('/admin/{type}/{id}/toggle', [\App\Http\Controllers\AdminInboxController::class, 'toggle'])
+    ->whereIn('type', ['messages', 'requests'])->whereNumber('id')
+    ->name('admin.toggle')->middleware('auth');
 
 
 Route::middleware('auth')->group(function () {
