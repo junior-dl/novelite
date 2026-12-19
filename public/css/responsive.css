@@ -260,13 +260,9 @@ body header .sidebar button {
     }
 }
 
-/* Dim the page behind the open menu */
-body:has(header .sidebar[style*="flex"])::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: 999;
-    background: rgb(20 8 16 / 0.45);
+/* Dim the page behind the open menu (a shadow can't block taps, unlike an overlay) */
+body header .sidebar[style*="flex"] {
+    box-shadow: 0 0 0 100vmax rgb(20 8 16 / 0.45), -24px 0 60px rgb(0 0 0 / 0.35) !important;
 }
 
 /* Old responsive sheet pins the Borrow button to 5rem, clipping its label */
@@ -284,4 +280,9 @@ main .main_section .actions .btn.unavailable-btn {
         padding-left: 18px !important;
         padding-right: 12px !important;
     }
+}
+
+body header .sidebar .dropdown_container > p {
+    cursor: pointer;
+    user-select: none;
 }
