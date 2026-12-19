@@ -62,7 +62,8 @@
                         <article class="ab-card">
                             <span class="ab-card__icon"><i class="fa-solid fa-scroll"></i></span>
                             <h2>Where the books come from</h2>
-                            <p>Our catalogue comes from <a href="https://www.gutenberg.org" target="_blank" rel="noopener">Project Gutenberg</a>, a volunteer effort that has digitised tens of thousands of public-domain works. Covers, summaries and EPUB files link back to Gutenberg.</p>
+                            <p>Every title comes from <a href="https://www.gutenberg.org" target="_blank" rel="noopener">Project Gutenberg</a>, a volunteer effort that has digitised over 70,000 public-domain works. Covers, summaries and EPUB downloads link straight back to Gutenberg.</p>
+                            <p>NoveLite shares its catalogue with <strong>Bookverse</strong>, our sister reading app, so the collection grows as readers there discover new books.</p>
                             <p>Missing something? <a href="{{ route('request_book') }}">Request a book</a> and we'll look for it.</p>
                         </article>
                     </section>
