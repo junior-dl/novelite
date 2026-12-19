@@ -269,7 +269,10 @@ class PageController extends Controller
         $reviews = $book->reviews;
 
         // Set the currentSubject, prioritizing sid if present
-        $currentSubject = SubjectCategory::find($request->query('sid')) ?? $book->subjectCategories->first() ?? new SubjectCategory();
+        // Only trust ?sid= if the book is actually in that subject (stale links shouldn't mislabel it)
+        $currentSubject = $book->subjectCategories->firstWhere('subject_cat_id', (int) $request->query('sid'))
+            ?? $book->subjectCategories->first()
+            ?? null;
 
         // Get related subjects based on the book's category
         $relatedSubjects = $book->subjectCategories;

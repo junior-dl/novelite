@@ -36,10 +36,9 @@
                         <a href="{{ route('collection.show', ['slug' => $currentSubject->slug]) }}">
                             <span>{{ $currentSubject->subject_name }}</span>
                         </a>
-                    @else
-                        <span>Subject not Found</span>
+                        <span> / </span>
                     @endif
-                    <span> / </span><span class="breadcrumb-current" title="{{ $book->title }}">{{ $book->main_title }}</span>
+                    <span class="breadcrumb-current" title="{{ $book->title }}">{{ $book->main_title }}</span>
                 </div>
 
                 {{-- MAIN SECTION ------------------------- --}}
