@@ -303,3 +303,24 @@ body header .sidebar .bb_dropdown ul {
 body header .sidebar .bb_dropdown li {
     background: transparent !important;
 }
+
+/* ================= Footer logo ================= */
+/* The old footer stretched the logo to 80% of a wide column, pushing the tagline far down */
+body footer .container .logo_container img {
+    width: 100% !important;
+    max-width: 320px;
+    height: auto;
+}
+
+@media (max-width: 760px) {
+    body footer .container .logo_container img {
+        max-width: 240px;
+    }
+
+    body footer .footer-bottom__inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.35rem;
+        text-align: left;
+    }
+}

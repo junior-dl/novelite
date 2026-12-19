@@ -11,7 +11,7 @@
         <div class="container">
             <div class="logo_container">
                 <img src="/assets/logo2.svg" alt="Logo" class="logo">
-                <p class="footer-tagline">A free online library of public-domain classics. Borrow, read and review.</p>
+                <p class="footer-tagline">Discover classic books, borrow the free ones, and share what you thought of them.</p>
             </div>
             <div class="footer_third">
                 <h1>Discover</h1>
@@ -33,7 +33,7 @@
         <div class="footer-bottom">
             <div class="footer-bottom__inner">
                 <span>&copy; {{ date('Y') }} NoveLite</span>
-                <span>Books courtesy of <a href="https://www.gutenberg.org" target="_blank" rel="noopener">Project Gutenberg</a></span>
+                <span>Free ebooks from <a href="https://www.gutenberg.org" target="_blank" rel="noopener">Project Gutenberg</a> and the <a href="https://archive.org" target="_blank" rel="noopener">Internet Archive</a></span>
             </div>
         </div>
     </footer>
