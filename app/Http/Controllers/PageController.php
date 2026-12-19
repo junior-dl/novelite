@@ -42,6 +42,7 @@ class PageController extends Controller
     {
         return [
             'books' => Book::count(),
+            'downloadable' => Book::where('is_available', true)->count(),
             'genres' => SubjectCategory::has('books')->count(),
             'languages' => Book::distinct()->count('language'),
         ];

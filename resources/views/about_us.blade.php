@@ -41,10 +41,10 @@
 
                     {{-- Live numbers --}}
                     <section class="ab-stats" aria-label="NoveLite in numbers">
-                        <div class="ab-stat"><strong>{{ number_format($stats['books']) }}</strong><span>free books</span></div>
+                        <div class="ab-stat"><strong>{{ number_format($stats['books']) }}</strong><span>books listed</span></div>
                         <div class="ab-stat"><strong>{{ $stats['genres'] }}</strong><span>genres to explore</span></div>
                         <div class="ab-stat"><strong>{{ $stats['languages'] }}</strong><span>languages</span></div>
-                        <div class="ab-stat"><strong>Free</strong><span>to borrow, always</span></div>
+                        <div class="ab-stat"><strong>{{ number_format($stats['downloadable']) }}</strong><span>free to borrow</span></div>
                     </section>
 
                     {{-- What / where from --}}
@@ -62,8 +62,8 @@
                         <article class="ab-card">
                             <span class="ab-card__icon"><i class="fa-solid fa-scroll"></i></span>
                             <h2>Where the books come from</h2>
-                            <p>Every title comes from <a href="https://www.gutenberg.org" target="_blank" rel="noopener">Project Gutenberg</a>, a volunteer effort that has digitised over 70,000 public-domain works. Covers, summaries and EPUB downloads link straight back to Gutenberg.</p>
-                            <p>NoveLite shares its catalogue with <strong>Bookverse</strong>, our sister reading app, so the collection grows as readers there discover new books.</p>
+                            <p>NoveLite shares its catalogue with <strong>Bookverse</strong>, our sister reading app. Book details are gathered from <a href="https://www.gutenberg.org" target="_blank" rel="noopener">Project Gutenberg</a>, Open Library and Google Books, and the collection grows as readers there discover new titles.</p>
+                            <p>Free downloads come from Project Gutenberg and the Internet Archive. A few listed books are still under copyright, so you can read about them, save them and review them, but not borrow them.</p>
                             <p>Missing something? <a href="{{ route('request_book') }}">Request a book</a> and we'll look for it.</p>
                         </article>
                     </section>

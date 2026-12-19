@@ -37,6 +37,7 @@ class Book extends Model
     protected $casts = [
         'published_date' => 'date',
         'subjects' => 'array',
+        'is_available' => 'boolean',
         // Add other casting rules
     ];
 

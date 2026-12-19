@@ -129,6 +129,14 @@ class BookController extends Controller
         Log::info('User ID borrowing book: ' . $user_id);
 
 
+        $book = Book::find($id);
+        if (!$book || !$book->is_available) {
+            return redirect()->back()->withErrors(['borrow' => 'This book has no free download, so it can\'t be borrowed.']);
+        }
+        if (BorrowedBook::where('book_id', $id)->where('user_id', $user_id)->exists()) {
+            return redirect()->back()->with('success', 'You already borrowed this book. It\'s ready to download.');
+        }
+
         // Add to 'borrowed_book'
         BorrowedBook::create([
             'book_id' => $id,

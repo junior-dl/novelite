@@ -78,6 +78,12 @@
                                             <td>{{ $book->publisher }}</td>
                                         </tr>
                                     @endif
+                                    @if ($book->first_published_year)
+                                        <tr>
+                                            <th>First published</th>
+                                            <td>{{ $book->first_published_year }}</td>
+                                        </tr>
+                                    @endif
                                     @if ($book->published_date)
                                         <tr>
                                             <th>Published Date</th>
@@ -85,10 +91,10 @@
                                             </td>
                                         </tr>
                                     @endif
-                                    @if ($book->format)
+                                    @if (true)
                                         <tr>
                                             <th>Format</th>
-                                            <td>{{ $book->format }}</td>
+                                            <td>{{ $book->format ?: 'No free file' }}</td>
                                         </tr>
                                     @endif
                                     @if ($book->language)
@@ -114,16 +120,21 @@
 
                             {{-- ACTION BUTTONS FOR BORROW AND WISHLIST --}}
                             {{-- ACTION BUTTONS FOR BORROW AND WISHLIST --}}
+                            @if ($errors->has('borrow'))
+                                <p class="borrow-note borrow-note--error"><i class="fa-solid fa-circle-exclamation"></i> {{ $errors->first('borrow') }}</p>
+                            @elseif (session('success') && !old('review'))
+                                <p class="borrow-note"><i class="fa-solid fa-circle-check"></i> {{ session('success') }}</p>
+                            @endif
                             <div class="actions">
-                                @if (Auth::check() && $userHasBorrowed)
-                                    <!--user has to be logged in and has borrowed a book in order to see download -->
-                                    <!-- Show the download button instead of borrow button -->
-                                    <a href="{{ $book->book_file_path }}"
-                                        class="btn download-btn" download>
-                                        <i class="fa-solid fa-download"></i> Download
+                                @if (!$book->is_available)
+                                    <span class="btn unavailable-btn" title="Still under copyright, so there's no free file">
+                                        <i class="fa-solid fa-lock"></i> Not available to borrow
+                                    </span>
+                                @elseif (Auth::check() && $userHasBorrowed)
+                                    <a href="{{ $book->book_file_path }}" class="btn download-btn" target="_blank" rel="noopener">
+                                        <i class="fa-solid fa-download"></i> Download {{ $book->format }}
                                     </a>
                                 @else
-                                    <!-- Show the borrow button -->
                                     <form action="{{ route('book.borrow', ['id' => $book->book_id]) }}" method="POST">
                                         @csrf
                                         <button type="submit" class="btn borrow-btn">Borrow</button>
@@ -175,7 +186,7 @@
                                 <h4>Subjects</h4>
                                 <ul>
                                     @foreach (array_slice($subjects, 0, 6) as $subject)
-                                        <li><a href="{{ route('advancedSearch', ['subject' => $subject]) }}">{{ $subject }}</a></li>
+                                        <li><a href="{{ route('advancedSearch', ['subject' => $subject]) }}">{{ Str::ucfirst($subject) }}</a></li>
                                     @endforeach
                                 </ul>
                             @endif

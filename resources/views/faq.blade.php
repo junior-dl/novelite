@@ -19,10 +19,10 @@
                     ['Can I delete my account?', 'Yes. In your <strong>Profile</strong>, scroll to the bottom and use <em>Delete account</em>. You\'ll be asked to confirm, because it permanently removes your reviews, borrowed books and read list.'],
                 ],
                 'Books & reading' => [
-                    ['Are the books really free?', 'Yes. Every book on NoveLite is in the public domain and comes from <a href="https://www.gutenberg.org" target="_blank" rel="noopener">Project Gutenberg</a>, so it\'s free to read and share.'],
+                    ['Are the books really free?', 'Yes. Every book you can borrow is in the public domain, with free files from <a href="https://www.gutenberg.org" target="_blank" rel="noopener">Project Gutenberg</a> or the Internet Archive. A few listed books are still under copyright. They show <em>Not available to borrow</em>, but you can still save and review them.'],
                     ['Do I need an account to read?', 'You can browse, search and read descriptions without one. To <strong>borrow and download</strong> a book, save it to your read list, or leave a review, you\'ll need a free account.'],
                     ['How do I download a book?', 'Open a book and press <strong>Borrow</strong>. The button turns into <strong>Download</strong> and the book is saved under <em>Borrowed books</em> in your Profile.'],
-                    ['Which file formats are available?', 'Downloads are <strong>EPUB</strong>, which works in Apple Books, Google Play Books, most e-readers and free apps like Calibre.'],
+                    ['Which file formats are available?', 'Most downloads are <strong>EPUB</strong>, which works in Apple Books, Google Play Books, most e-readers and free apps like Calibre. A few are PDF. The book page shows which one you\'ll get.'],
                     ['How do I save a book for later?', 'Press <strong>Add to read list</strong> on any book page. You\'ll find it under <em>To read</em> in your Profile.'],
                     ['Can I request a book that isn\'t here?', 'Yes. Use <a href="' . route('request_book') . '">Request a Book</a>. We add public-domain titles, so very recent books usually aren\'t possible.'],
                 ],

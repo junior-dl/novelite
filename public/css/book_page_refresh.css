@@ -975,3 +975,28 @@ main .main_section .review-card__avatar--initial {
     color: var(--accent-color);
     background: linear-gradient(150deg, var(--secondary-color), var(--primary-color));
 }
+
+/* Books with no free file (e.g. still under copyright) */
+main .main_section .actions .unavailable-btn {
+    color: var(--muted);
+    background: var(--soft);
+    border: 1px dashed var(--line);
+    cursor: not-allowed;
+}
+
+main .main_section .borrow-note {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0.6rem 0.9rem;
+    font-size: 0.92rem;
+    color: #1f6b43;
+    background: #e8f5ee;
+    border-radius: 10px;
+}
+
+main .main_section .borrow-note--error {
+    color: #8e2a1f;
+    background: #fbeceb;
+}
