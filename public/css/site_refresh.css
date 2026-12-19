@@ -285,14 +285,29 @@ body header {
     box-shadow: 0 6px 24px -12px rgba(0, 0, 0, 0.45);
 }
 
+body header .larger-screen .center-items {
+    gap: clamp(1.25rem, 2.5vw, 2.5rem);
+    align-items: center;
+}
+
 body header .larger-screen .center-items > li {
     position: relative;
+    display: flex;
+    align-items: center;
+}
+
+body header .larger-screen .right-items {
+    gap: 0.75rem;
+    align-items: center;
 }
 
 body header .larger-screen .center-items > li > a,
 body header .larger-screen .center-items > li > p {
     position: relative;
-    padding: 0.4rem 0.1rem;
+    height: auto;
+    padding: 0.4rem 0;
+    white-space: nowrap;
+    text-decoration: none !important;
     opacity: 0.85;
     transition: opacity 0.15s;
 }
@@ -310,7 +325,7 @@ body header .larger-screen .center-items > li > p::after {
     position: absolute;
     left: 0;
     right: 0;
-    bottom: -2px;
+    bottom: 0;
     height: 2px;
     background: currentColor;
     border-radius: 2px;
