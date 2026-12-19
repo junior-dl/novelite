@@ -24,9 +24,12 @@ class PageController extends Controller
     //HOMEPAGE
     public function home()
     {
-        $trending_books = Book::with('subjectCategories:subject_category.subject_cat_id')->orderByDesc('download_count')->limit(18)->get();
-        $arts_books = Book::with('subjectCategories:subject_category.subject_cat_id')->whereHas('subjectCategories', fn ($q) => $q->where('category', 'arts'))->orderByDesc('download_count')->limit(18)->get();
-        $fiction_books = Book::with('subjectCategories:subject_category.subject_cat_id')->whereHas('subjectCategories', fn ($q) => $q->where('category', 'fiction'))->orderByDesc('download_count')->limit(18)->get();
+        // The three rows change only when Bookverse imports books, so keep them for 10 minutes.
+        [$trending_books, $arts_books, $fiction_books] = \Illuminate\Support\Facades\Cache::remember('home:rows:v1', 600, fn () => [
+            Book::with('subjectCategories:subject_category.subject_cat_id')->orderByDesc('download_count')->limit(18)->get(),
+            Book::with('subjectCategories:subject_category.subject_cat_id')->whereHas('subjectCategories', fn ($q) => $q->where('category', 'arts'))->orderByDesc('download_count')->limit(18)->get(),
+            Book::with('subjectCategories:subject_category.subject_cat_id')->whereHas('subjectCategories', fn ($q) => $q->where('category', 'fiction'))->orderByDesc('download_count')->limit(18)->get(),
+        ]);
 
         return view('home', compact('trending_books', 'arts_books', 'fiction_books'));
     }
