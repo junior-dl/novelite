@@ -58,7 +58,7 @@ class PageController extends Controller
     //POPULAR/TRENDING BOOKS PAGE
     public function trending_books()
     {
-        $trending_books = Book::orderByDesc('download_count')->limit(8)->get();
+        $trending_books = Book::orderByDesc('download_count')->limit(24)->get();
 
         return view('trending_page', compact('trending_books'));
     }
