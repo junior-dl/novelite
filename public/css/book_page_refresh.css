@@ -1049,3 +1049,12 @@ main .main_section .desc-empty__link {
 }
 
 main .main_section .desc-empty__link:hover { text-decoration: underline; }
+
+/* Old stylesheet fixes the Borrow button at 80px on narrow screens, which clips its label */
+main .main_section .actions .borrow-btn,
+main .main_section .actions .download-btn,
+main .main_section .actions .unavailable-btn {
+    width: auto;
+    min-width: 0;
+    white-space: nowrap;
+}
