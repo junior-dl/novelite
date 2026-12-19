@@ -92,8 +92,8 @@
 
                 <div class="center-items">
                     <!-- BROWSE BOOKS Container -->
-                    <li class="hideOnMobile"><a href="{{route('home')}}">Home</a></li>
-                    <li class="hideOnMobile">
+                    <li class="hideOnMobile {{ request()->routeIs('home') ? 'is-active' : '' }}"><a href="{{route('home')}}">Home</a></li>
+                    <li class="hideOnMobile {{ request()->routeIs('collection*', 'advancedSearch', 'bookPage') ? 'is-active' : '' }}">
                         <p>Browse Books&nbsp;{{-- - --}}&nbsp;<i class="fa-solid fa-caret-down"></i></p>
                         {{-- drop down --}}
                         <div class="bb_dropdown">
@@ -103,8 +103,8 @@
                             </ul>
                         </div>
                     </li>
-                    <li class="hideOnMobile"><a href="{{route('trending_books')}}">Popular/Trending Books</a></li>
-                    <li class="hideOnMobile"><a href="{{route('request_book')}}">Request a Book</a></li>
+                    <li class="hideOnMobile {{ request()->routeIs('trending_books') ? 'is-active' : '' }}"><a href="{{route('trending_books')}}">Popular/Trending Books</a></li>
+                    <li class="hideOnMobile {{ request()->routeIs('request_book') ? 'is-active' : '' }}"><a href="{{route('request_book')}}">Request a Book</a></li>
 
                 </div>
 
@@ -118,8 +118,8 @@
                             <li class="hideOnMobile"><button type="submit">Logout</button></li>
                         </form>
                     @else
-                        <li class="hideOnMobile"><button onclick="window.location.href='{{route('login')}}'">Log In</button></li>
-                        <li class="hideOnMobile"><button onclick="window.location.href='{{route('signup')}}'">Create an Account</button></li>
+                        <li class="hideOnMobile"><button class="btn-ghost" onclick="window.location.href='{{route('login')}}'">Log In</button></li>
+                        <li class="hideOnMobile"><button class="btn-solid" onclick="window.location.href='{{route('signup')}}'">Create an Account</button></li>
                     @endif
                 </div>
 

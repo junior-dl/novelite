@@ -187,8 +187,17 @@ class PageController extends Controller
     //COLLECTION SUBJECTS PAGE
     public function collection()
     {
-        $subjects = Collection_Page::all();
-        return view('collection', compact('subjects'));
+        // Grouped, with live book counts (empty subjects stay listed but muted)
+        $groups = SubjectCategory::query()
+            ->whereNotNull('group_name')
+            ->withCount('books')
+            ->orderBy('sort_order')
+            ->get()
+            ->groupBy('group_name');
+
+        $totalBooks = Book::count();
+
+        return view('collection', compact('groups', 'totalBooks'));
     }
 
     // COLLECTION RESULTS

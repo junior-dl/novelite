@@ -11,11 +11,12 @@
         <div class="container">
             <div class="logo_container">
                 <img src="/assets/logo2.svg" alt="Logo" class="logo">
+                <p class="footer-tagline">A free online library of public-domain classics. Borrow, read and review.</p>
             </div>
             <div class="footer_third">
                 <h1>Discover</h1>
                 <a href="{{route('home')}}">Home</a>
-                <a a href="{{route('collection')}}">Collection Subjects</a>
+                <a href="{{route('collection')}}">Collection Subjects</a>
                 <a href="{{route('advancedSearch')}}">Advanced Search</a>
             </div>
             <div class="footer_third">
@@ -26,6 +27,13 @@
             <div class="footer_third">
                 <h1>Help</h1>
                 <a href="{{route('faq')}}">FAQs</a>
+                <a href="{{route('request_book')}}">Request a Book</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-bottom__inner">
+                <span>&copy; {{ date('Y') }} NoveLite</span>
+                <span>Books courtesy of <a href="https://www.gutenberg.org" target="_blank" rel="noopener">Project Gutenberg</a></span>
             </div>
         </div>
     </footer>
