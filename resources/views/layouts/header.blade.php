@@ -133,6 +133,30 @@
     </header>
 
     <script>
+        // Hide the header while scrolling down, show it again on scroll up
+        (function () {
+            const header = document.querySelector('header');
+            if (!header) return;
+            let lastY = window.scrollY;
+            let ticking = false;
+
+            window.addEventListener('scroll', () => {
+                if (ticking) return;
+                ticking = true;
+                requestAnimationFrame(() => {
+                    const y = window.scrollY;
+                    const sidebarOpen = document.querySelector('.sidebar')?.style.display === 'flex';
+                    if (y > lastY && y > header.offsetHeight && !sidebarOpen) {
+                        header.classList.add('header--hidden');
+                    } else if (y < lastY - 4 || y <= header.offsetHeight) {
+                        header.classList.remove('header--hidden');
+                    }
+                    lastY = y;
+                    ticking = false;
+                });
+            }, { passive: true });
+        })();
+
         function showSidebar() {
             const sidebar = document.querySelector('.sidebar');
             if (sidebar) {

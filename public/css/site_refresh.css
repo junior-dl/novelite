@@ -283,6 +283,26 @@ body header {
     top: 0;
     z-index: 100;
     box-shadow: 0 6px 24px -12px rgba(0, 0, 0, 0.45);
+    transition: transform 0.28s ease;
+    will-change: transform;
+}
+
+/* Hidden while scrolling down, back on scroll up (see header.blade.php) */
+body header.header--hidden {
+    transform: translateY(-100%);
+}
+
+/* Browse Books dropdown: centred under its label */
+body header .larger-screen .center-items > li > .bb_dropdown {
+    top: 100%;
+    left: 50%;
+    width: 230px;
+    padding: 10px 0 0;
+    transform: translateX(-50%);
+}
+
+body header .bb_dropdown li {
+    padding: 0;
 }
 
 body header .larger-screen .center-items {
@@ -373,7 +393,10 @@ body header .bb_dropdown ul {
 
 body header .bb_dropdown li a {
     display: block;
-    padding: 0.55rem 0.8rem;
+    width: 100%;
+    height: auto;
+    padding: 0.6rem 0.85rem;
+    text-decoration: none !important;
     border-radius: 8px;
 }
 
