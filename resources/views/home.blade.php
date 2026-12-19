@@ -26,7 +26,7 @@
                 <div class="main_section">
                     <section class="section1">
                         <div class="s1-1">
-                            <video controls>
+                            <video controls preload="metadata" playsinline poster="{{ asset('assets/video-poster.jpg') }}">
                                 <source src="{{asset('assets/NoveLiteVideo.mp4') }}" type="video/mp4">
                             </video>
                         </div>
