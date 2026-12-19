@@ -8,7 +8,7 @@
     <title>NoveLite</title>
 
     <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
-    <link rel="icon" type="image/svg+xml" href="{{ asset('assets/logo.svg') }}">
+    <link rel="icon" type="image/png" sizes="512x512" href="{{ asset('assets/favicon-512.png') }}">
     <link rel="apple-touch-icon" href="{{ asset('assets/apple-touch-icon.png') }}">
 
     <link href="/css/main.css" rel="stylesheet">
