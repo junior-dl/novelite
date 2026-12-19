@@ -20,7 +20,7 @@
                         <h1>Help us grow the shelves</h1>
                         <p class="auth-side__lead">Can't find a book? Tell us what you'd love to read and we'll try to add it.</p>
                         <ul class="auth-perks">
-                            <li><i class="fa-solid fa-scroll"></i> We add public-domain titles, mostly from Project Gutenberg</li>
+                            <li><i class="fa-solid fa-scroll"></i> We look for free copies on Project Gutenberg and the Internet Archive</li>
                             <li><i class="fa-solid fa-magnifying-glass"></i> <span><a href="{{ route('advancedSearch') }}">Search first</a> in case it's already here</span></li>
                             <li><i class="fa-solid fa-envelope-open-text"></i> We'll email you if it gets added</li>
                         </ul>

@@ -34,7 +34,7 @@
                             </form>
                         </div>
                     </div>
-                    <p class="collection-intro">{{ number_format($totalBooks) }} free public-domain books, sorted into subjects. Pick one to start browsing.</p>
+                    <p class="collection-intro">{{ number_format($totalBooks) }} books, sorted into subjects. Pick one to start browsing.</p>
 
                     <section class="subject-groups">
                         @foreach ($groups as $groupName => $subjects)

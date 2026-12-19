@@ -24,7 +24,7 @@
                         <div>
                             <span class="ab-eyebrow">About NoveLite</span>
                             <h1>Great books, free for everyone.</h1>
-                            <p>NoveLite is a free online library of public-domain classics. Browse by genre, borrow and download EPUBs, keep a read list, and share reviews with other readers.</p>
+                            <p>NoveLite is a free online library of classic books. Browse by genre, borrow and download the free ones, keep a read list, and share reviews with other readers.</p>
                             <div class="ab-actions">
                                 <a href="{{ route('advancedSearch') }}" class="pg-btn pg-btn--solid"><i class="fa-solid fa-magnifying-glass"></i> Start browsing</a>
                                 @guest
