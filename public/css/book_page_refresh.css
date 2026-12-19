@@ -18,12 +18,11 @@ main .main_section .main_book_details {
     grid-template-columns: minmax(220px, 320px) 1fr;
     gap: clamp(1.5rem, 4vw, 3.5rem);
     align-items: start;
-    padding: clamp(1.5rem, 3vw, 2.5rem);
+    padding: 0 0 2.5rem;
     margin-bottom: 2.5rem;
-    background: linear-gradient(135deg,
-            color-mix(in srgb, var(--background-color) 55%, var(--accent-color)) 0%,
-            var(--accent-color) 70%);
-    border-radius: var(--radius);
+    background: none;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
 }
 
 main .main_section .book_cover_image {
@@ -36,8 +35,7 @@ main .main_section .book_cover_image {
 main .main_section .book_cover_image .image {
     display: block;
     width: 100%;
-    aspect-ratio: 2 / 3;
-    object-fit: cover;
+    height: auto;
     border: none;
     border-radius: 10px;
     box-shadow:
@@ -290,7 +288,8 @@ main .main_section .recommendations .card-image {
     display: block;
     width: 100%;
     aspect-ratio: 2 / 3;
-    object-fit: cover;
+    object-fit: contain;
+    background: var(--soft);
     border: none;
     border-radius: 0;
 }

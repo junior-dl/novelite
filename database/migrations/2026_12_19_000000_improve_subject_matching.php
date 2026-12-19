@@ -17,7 +17,7 @@ ALTER TABLE novelite.subject_category ADD COLUMN keywords text[] NOT NULL DEFAUL
 ALTER TABLE novelite.subject_category ADD COLUMN heading_only boolean NOT NULL DEFAULT false;
 UPDATE novelite.subject_category SET keywords = ARRAY[subject_name];
 UPDATE novelite.subject_category s SET keywords = v.k FROM (VALUES
-  ('fantasy', ARRAY['Fantasy','Fantasy fiction','Fairy tales','Dragons','Magic']),
+  ('fantasy', ARRAY['Fantasy','Fantasy fiction','Fairy tales','Dragons -- Fiction','Magic -- Fiction']),
   ('historical-fiction', ARRAY['Historical fiction','History -- Fiction']),
   ('horror', ARRAY['Horror','Horror tales','Ghost stories','Supernatural']),
   ('humor', ARRAY['Humor','Humorous stories','Wit and humor','Satire']),
